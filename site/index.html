@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAPH · 贵州大学葛翔课题组论文知识网络</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-area">
+        <div class="brand-logo" aria-hidden="true">G</div>
+        <div class="brand-text">
+          <h1 class="brand-title">GRAPH · 贵州大学葛翔课题组</h1>
+          <p class="brand-sub">Ge-group Research Archive &amp; Publication Hub <span id="paperCountBadge" class="count-pill"></span></p>
+        </div>
+      </div>
+
+      <!-- 4-View Tactile Interactive Switcher Cards -->
+      <nav class="view-switcher" role="tablist" aria-label="图谱分类视图">
+        <button class="view-btn active" data-view="themes" role="tab" aria-selected="true">
+          <span class="view-ico">🎯</span>
+          <span class="view-txt">研究主题</span>
+        </button>
+        <button class="view-btn" data-view="timeline" role="tab" aria-selected="false">
+          <span class="view-ico">📅</span>
+          <span class="view-txt">发表时间轴</span>
+        </button>
+        <button class="view-btn" data-view="materials" role="tab" aria-selected="false">
+          <span class="view-ico">🧪</span>
+          <span class="view-txt">研究材料体系</span>
+        </button>
+        <button class="view-btn" data-view="methods" role="tab" aria-selected="false">
+          <span class="view-ico">⚙️</span>
+          <span class="view-txt">核心方法 / 构型</span>
+        </button>
+      </nav>
+
+      <div class="header-links">
+        <a id="linkXmol" href="https://www.x-mol.com/groups/Ge_Xiang/publications" target="_blank" rel="noopener" class="ext-link ext-xmol">X-MOL</a>
+        <a id="linkScholar" href="https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en" target="_blank" rel="noopener" class="ext-link">Scholar</a>
+        <a id="linkRG" href="https://www.researchgate.net/profile/Xiang_Ge" target="_blank" rel="noopener" class="ext-link">RG</a>
+        <a id="linkOrcid" href="https://orcid.org/0000-0001-7932-5606" target="_blank" rel="noopener" class="ext-link">ORCID</a>
+        <a id="linkGitHub" href="https://github.com/Xiang-Ge-gzu/GRAPH" target="_blank" rel="noopener" class="ext-link ext-gh">GitHub</a>
+      </div>
+    </header>
+
+    <!-- Filter & Search Bar -->
+    <section class="toolbar" aria-label="筛选与搜索">
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="搜索论文英文/中文标题、作者、材料、方法或点评..." autocomplete="off" />
+      </div>
+
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-pill pill-all active" data-filter="all">
+          <span class="pill-ico">✨</span>全部 <span class="pill-n" id="cntAll">0</span>
+        </button>
+        <button class="filter-pill pill-thoughts" data-filter="thoughts">
+          <span class="pill-ico">✍️</span>课题组点评 <span class="pill-n" id="cntThoughts">0</span>
+        </button>
+        <button class="filter-pill pill-undergrad" data-filter="undergrad">
+          <span class="pill-ico">🎓</span>本科生一作 <span class="pill-n" id="cntUndergrad">0</span>
+        </button>
+        <button class="filter-pill pill-wechat" data-filter="wechat">
+          <span class="pill-ico">📰</span>公众号报道 <span class="pill-n" id="cntWechat">0</span>
+        </button>
+        <button class="filter-pill pill-cited" data-filter="cited50">
+          <span class="pill-ico">🔥</span>被引 50+ <span class="pill-n" id="cntCited">0</span>
+        </button>
+        <button class="filter-pill pill-cross" data-filter="cross">
+          <span class="pill-ico">🔀</span>跨领域桥梁 <span class="pill-n" id="cntCross">0</span>
+        </button>
+      </div>
+
+      <div class="canvas-actions">
+        <button id="btnToggleExpandAll" class="icon-btn icon-btn-accent hidden" title="一键展开或收起全部大类下的细分小类">⊞ 展开全部小类</button>
+        <button id="btnListToggle" class="icon-btn" title="论文目录列表">☰ 目录</button>
+        <button id="btnZoomIn" class="icon-btn" title="放大">＋</button>
+        <button id="btnZoomOut" class="icon-btn" title="缩小">－</button>
+        <button id="btnResetView" class="icon-btn" title="重置视图居中">⌖ 居中</button>
+      </div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- Optional Left Quick Directory Drawer -->
+      <aside id="listSidebar" class="list-sidebar hidden" aria-label="论文目录">
+        <div class="sidebar-header">
+          <strong>论文索引目录</strong>
+          <button id="btnCloseList" class="close-sm" aria-label="关闭目录">×</button>
+        </div>
+        <div id="paperListBody" class="sidebar-list"></div>
+      </aside>
+
+      <!-- Interactive Vector Graph Canvas -->
+      <div id="graphContainer" class="graph-container">
+        <svg id="graphSvg" class="graph-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs id="svgDefs">
+            <marker id="arrowDefault" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94a3b8"></path>
+            </marker>
+            <marker id="arrowActive" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"></path>
+            </marker>
+          </defs>
+          <g id="viewport">
+            <g id="layerBackdrop"></g>
+            <g id="layerEdges"></g>
+            <g id="layerNodes"></g>
+          </g>
+        </svg>
+
+        <!-- Hover Tooltip -->
+        <div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+      </div>
+
+      <!-- Right Slide-Over Progressive Disclosure Reading Drawer -->
+      <aside id="detailDrawer" class="detail-drawer hidden" aria-label="论文详情笔记">
+        <div class="drawer-header">
+          <div class="drawer-meta-top" id="drawerMetaTop"></div>
+          <button id="btnCloseDrawer" class="close-btn" aria-label="关闭详情">×</button>
+        </div>
+        <div id="drawerBody" class="drawer-body"></div>
+      </aside>
+    </main>
+
+    <!-- Bottom Badge-Only Legend Bar (Large Clear Font, Zero Domain Color Clutter) -->
+    <footer class="bottom-badge-bar" aria-label="徽章图例说明">
+      <div class="badge-legend-group">
+        <span class="badge-legend-title">徽章说明</span>
+        <span class="badge-legend-item bl-thoughts"><span class="bl-ico">✍️</span>课题组亲笔点评</span>
+        <span class="badge-legend-item bl-undergrad"><span class="bl-ico">🎓</span>本科生一作</span>
+        <span class="badge-legend-item bl-wechat"><span class="bl-ico">📰</span>公众号 / 媒体报道</span>
+        <span class="badge-legend-item bl-cited"><span class="bl-ico">🔥</span>学术被引 50+</span>
+        <span class="badge-legend-item bl-cross"><span class="bl-ico">🔀</span>跨领域桥梁（双色渐变）</span>
+        <span class="badge-legend-item bl-combo"><span class="bl-ico">✨</span>多徽章叠加 = 复合流光特效</span>
+      </div>
+      <div class="bottom-tip">滚轮缩放 · 拖拽平移 · 点击论文卡片查看渐进式笔记</div>
+    </footer>
+  </div>
+
+  <!-- Local zero-CDN generated data -->
+  <script src="./data/graph_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: ✍️ 课题组论文点评 / 批注投稿
+description: 为课题组已发表论文补充导师点评、一作心得、实验踩坑记录或延伸思考（经导师确认后合并展示到图谱网页）
+title: "[论文批注] "
+labels: ["paper-annotation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为贵州大学葛翔课题组论文知识网络贡献一手见解！填写后提交即可，导师审核合入后网页会自动点亮该论文的 **✍️ 课题组点评** 徽章并置顶高亮展示。
+  - type: input
+    id: paper_name
+    attributes:
+      label: 对应论文（年份 / 一作 / 期刊或标题）
+      placeholder: 例如：2026 郭启会 J. Energy Storage 正负极不对称自放电
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: 您的身份
+      options:
+        - 导师
+        - 一作
+        - 共同作者
+        - 课题组成员
+    validations:
+      required: true
+  - type: input
+    id: author_name
+    attributes:
+      label: 您的姓名
+      placeholder: 例如：杨绿野 / 郭启会
+    validations:
+      required: true
+  - type: textarea
+    id: comment_body
+    attributes:
+      label: 亲笔思考 / 批注正文
+      description: 可写研究初衷、最核心的科学直觉、实验关键细节、避坑经验或后续延伸方向
+      placeholder: 例如：这套 Swagelok 三电极装置装配时隔膜压紧力非常关键...
+    validations:
+      required: true

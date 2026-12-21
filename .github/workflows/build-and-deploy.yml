@@ -1,0 +1,60 @@
+name: Build & Deploy Paper Knowledge Graph
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'content/**'
+      - 'site/**'
+      - 'scripts/build_site.ps1'
+      - '.github/workflows/build-and-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build graph_data.js from Obsidian Markdown notes
+        shell: pwsh
+        run: |
+          ./scripts/build_site.ps1 -RepoUrl "https://github.com/${{ github.repository }}" -Branch "${{ github.ref_name }}"
+
+      - name: Commit updated graph_data if changed (keeps Aliyun ESA / Tencent EdgeOne in sync)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet site/data/graph_data.js site/data/graph_data.json; then
+            git add site/data/graph_data.js site/data/graph_data.json
+            git commit -m "chore: auto-rebuild paper graph data [skip ci]"
+            git push
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site/ artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

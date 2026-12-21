@@ -1,0 +1,32 @@
+name: Semi-Annual Citation Refresh
+
+on:
+  schedule:
+    # Automatically runs twice a year: Jan 1 and Jul 1 at 02:00 UTC
+    - cron: '0 2 1 1,7 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-citations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Refresh citation counts via OpenAlex / Crossref / Semantic Scholar
+        shell: pwsh
+        run: |
+          ./scripts/refresh_citations.ps1
+
+      - name: Commit updated citations & rebuilt site data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet content/papers site/data; then
+            git add content/papers site/data
+            git commit -m "chore: semi-annual automatic citation refresh"
+            git push
+          fi
