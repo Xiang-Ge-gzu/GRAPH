@@ -35,12 +35,12 @@
 
 #### 👨‍🏫 方式一：导师 / 仓库协作者直编（推荐葛老师、杨绿野老师使用，无需安装任何软件）
 1. **打开目标论文源码**：在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)中点击目标论文卡片 → 点击详情页右上角 **`✍️ 在 GitHub 写点评`** 按钮（或在本仓库 `content/papers/` 目录点开对应 `.md` 文件并点右上角铅笔图标 ✏️）。
-2. **写入亲笔点评**：找到文件前部的 `## ✍️ 课题组亲笔思考与批注` 区块，在 `<!-- AUTHOR_THOUGHTS_START -->` 与 `<!-- AUTHOR_THOUGHTS_END -->` 之间新增一行（保留已有他人的行，每人一行）：
+2. **写入亲笔点评（极简免记语法！）**：找到 `<!-- AUTHOR_THOUGHTS_START -->` 与 `<!-- AUTHOR_THOUGHTS_END -->` 之间，**直接像微信聊天一样写 `姓名：内容` 即可**（日期、星号、方括号全都不必敲；保留已有他人的行，每人一行）：
    ```markdown
-   - **[导师 · 杨绿野]**（2026-12-21）：从全纤维素水凝胶与柔性器件协同的视角看，这项工作为宽温域可穿戴储能提供了关键思路。
-   - **[导师 · 葛翔]**（2026-12-21）：这是课题组在共轭构型解耦自放电机理上的关键一步……
+   葛翔：这是课题组在共轭构型解耦自放电机理上的关键一步……
+   杨绿野：从全纤维素水凝胶与柔性器件协同的视角看，这项工作为宽温域可穿戴储能提供了关键思路。
    ```
-   > **提示**：写完后请确保您的那一行**不在** `<!-- ... -->` 注释符号里面；`导师` 身份会自动渲染为**暖琥珀金色置顶焦点卡**。
+   > **提示**：写完后确保您的那一行**不在** `<!-- ... -->` 注释符号里面；写 `葛翔：` / `杨绿野：` 会自动识别为**暖琥珀金色导师置顶卡**；也支持顺手加日期（如 `葛翔（2026-12-21）：...`）或完全不加前缀直接写文字！
 3. **保存自动上线**：点击右上角绿色 **`Commit changes...`** → 再次点击 **`Commit changes`**。
    - **GitHub Actions 会在约 30 秒内自动重新编译并更新公网网页**，全程无需手动操作。
 
@@ -49,10 +49,7 @@
   1. 在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)点开对应论文卡片 → 点击 **`💬 表单提批注`**（或点仓库顶部 **Issues → New issue → ✍️ 课题组论文点评 / 批注投稿**）。
   2. 填写论文名称、身份（`一作` / `共同作者` / `课题组成员`）、姓名以及实验心得 / 避坑记录 / 延伸思考，点击 **`Submit new issue`** 等待导师审阅合入（学生身份渲染为**青蓝色批注卡**）。
 - **方法 B：网页在线编辑提交 Pull Request（推荐熟悉 GitHub 的同学）**
-  1. 点击论文卡片上的 **`✍️ 在 GitHub 写点评`**，在 `<!-- AUTHOR_THOUGHTS_START -->` 下新增一行：
-     ```markdown
-     - **[一作 · 姓名]**（2026-12-21）：分享本篇实验最关键的工艺细节、踩坑经验或表征技巧……
-     ```
+  1. 点击论文卡片上的 **`✍️ 在 GitHub 写点评`**，在 `<!-- AUTHOR_THOUGHTS_START -->` 下直接写一行 `姓名：内容`（例如 `郭启会：分享本篇实验最关键的工艺细节或踩坑经验……`）。
   2. 点击右上角绿色 **`Commit changes...`** → **`Propose changes`** → **`Create pull request`**，导师审阅点击 **`Merge pull request`** 后约 30 秒自动上线。
 
 #### 🔒 本地隐私说明
@@ -83,9 +80,9 @@
 
 #### Option 1: Direct Web Edit for Advisors / Collaborators (Zero Local Setup)
 1. Click a paper card on the [Live Site](https://xiang-ge-gzu.github.io/GRAPH/) → click **`✍️ 在 GitHub 写点评`** (or open any `.md` note in `content/papers/` and click the pencil icon ✏️).
-2. Under `## ✍️ 课题组亲笔思考与批注`, add one line between `<!-- AUTHOR_THOUGHTS_START -->` and `<!-- AUTHOR_THOUGHTS_END -->` (keep existing lines intact, outside `<!-- ... -->` comments):
+2. Under `## ✍️ 课题组亲笔思考与批注`, add one simple line between `<!-- AUTHOR_THOUGHTS_START -->` and `<!-- AUTHOR_THOUGHTS_END -->` (outside `<!-- ... -->` comments; no Markdown syntax needed):
    ```markdown
-   - **[导师 · Lvye Yang]**（2026-12-21）：Key takeaway or follow-up reflection...
+   杨绿野：Key takeaway or follow-up reflection...
    ```
 3. Click **`Commit changes...`** → **`Commit changes`**. GitHub Actions automatically rebuilds and publishes the live site within ~30 seconds.
 

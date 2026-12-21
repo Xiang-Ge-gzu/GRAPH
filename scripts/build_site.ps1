@@ -146,22 +146,52 @@ function Parse-AuthorThoughts {
     $inner = [regex]::Replace($inner, '<!--[\s\S]*?-->', '')
     $inner = Strip-ObsidianComments $inner
 
+    $advisorNames = @('葛翔', '杨绿野', '葛老师', '杨老师', 'Xiang Ge', 'Lvye Yang')
+    $nonNamePrefix = '^(注意|提示|结论|核心|思路|背景|问题|亮点|总结|参考|备注|实验|方法|机理|优点|缺点|局限|未来|说明|补充|要点|启示|点评|批注)$'
+
     $lines = $inner -split "`r?`n"
     foreach ($line in $lines) {
         $t = $line.Trim()
         if ($t -eq "") { continue }
-        # Pattern: - **[角色 · 姓名]**（日期）：内容  or  - **[角色 · 姓名]**：内容
-        if ($t -match '^[-\*]\s*\*\*\[([^\]]+)\]\*\*(?:[（(]([^）)]+)[）)])?\s*[:：]\s*(.+)$') {
+
+        $matched = $false
+        $who = ""
+        $dateStr = ""
+        $content = ""
+
+        # Format 1: Structured - **[角色 · 姓名]**（日期）：内容  (tolerates · ・ 。 . | / - space)
+        if ($t -match '^(?:[-\*]\s*)?\*\*\[([^\]]+)\]\*\*(?:[（(]([^）)]+)[）)])?\s*[:：]\s*(.+)$') {
             $who = $matches[1].Trim()
             $dateStr = if ($matches[2]) { $matches[2].Trim() } else { "" }
             $content = $matches[3].Trim()
-            $role = "课题组成员"
+            $matched = $true
+        }
+        # Format 2: Ultra-simple natural style: 葛翔：内容 / 杨绿野（2026-12-21）：内容 / - 一作 郭启会：内容
+        elseif ($t -match '^(?:[-\*]\s*)?(?:\*\*)?([^:：，,；;！？?!]{1,18}?)(?:\*\*)?(?:[（(]([^）)]+)[）)])?\s*[:：]\s*(.+)$') {
+            $candWho = ($matches[1] -replace '[\[\]]', '').Trim()
+            $candDate = if ($matches[2]) { $matches[2].Trim() } else { "" }
+            $candContent = $matches[3].Trim()
+            $isKnownOrRole = ($candWho -match '(葛翔|杨绿野|葛老师|杨老师|导师|一作|共同作者|成员|教授|PI|Xiang Ge|Lvye Yang)')
+            $isShortZhName = ($candWho -match '^[\u4e00-\u9fa5]{2,4}$') -and ($candWho -notmatch $nonNamePrefix)
+            if ($isKnownOrRole -or $isShortZhName) {
+                $who = $candWho
+                $dateStr = $candDate
+                $content = $candContent
+                $matched = $true
+            }
+        }
+
+        if ($matched) {
+            $role = ""
             $author = $who
-            if ($who -match '^(.+?)\s*[·・|/]\s*(.+)$') {
+            if ($who -match '^(.+?)\s*[·・。\.|/\-\s]+\s*(.+)$' -and $who -notmatch '^(Xiang Ge|Lvye Yang)$') {
                 $role = $matches[1].Trim()
                 $author = $matches[2].Trim()
             }
-            $isAdvisor = ($role -match '导师|PI|教授|讲师') -or ($author -in @('葛翔', '杨绿野'))
+            $isAdvisor = ($role -match '导师|PI|教授|讲师') -or ($author -in $advisorNames)
+            if ([string]::IsNullOrWhiteSpace($role)) {
+                $role = if ($isAdvisor) { "导师" } else { "成员" }
+            }
             $thoughts += [ordered]@{
                 author = $author
                 role = $role
@@ -170,7 +200,7 @@ function Parse-AuthorThoughts {
                 text = $content
             }
         } else {
-            # Fallback for free-form handwritten thought
+            # Format 3: Pure free-form prose (zero syntax required!)
             $cleanLine = ($t -replace '^[-\*]\s*', '').Trim()
             if ($cleanLine -ne "") {
                 $thoughts += [ordered]@{

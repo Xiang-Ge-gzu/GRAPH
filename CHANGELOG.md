@@ -5,6 +5,18 @@
 
 ---
 
+## [v2.1.1] - 2026-12-21（批注解析升级为极简免符号自然写法）
+
+### 中文更新摘要
+- **批注语法大幅简化**：升级 `scripts/build_site.ps1` 的亲笔点评解析器，现在直接在批注区写 `葛翔：内容`、`杨绿野：内容`、`姓名：内容`、或完全不加前缀直接写文字，均可自动识别导师/成员身份并正确渲染金色/青蓝色置顶卡片（100% 兼容原有 `- **[导师 · 姓名]**（日期）：内容` 完整格式，也容错中文句号 `。` 与空格）；同步更新 `README.md` 协作指引。
+- **补充 Google / Bing 站点验证文件**：完成 Google Search Console 与 Bing Webmaster Tools 所有权验证。
+
+### English Summary
+- **Frictionless Natural-Language Insights Parser**: Upgraded `scripts/build_site.ps1` to accept plain `Name: insight` lines (e.g., `葛翔：...`, `杨绿野：...`) and prefix-free prose while staying 100% backward-compatible with structured tags.
+- **Search Verification**: Added Google Search Console & Bing Webmaster verification files.
+
+---
+
 ## [v2.1.0] - 2026-12-21（搜索引擎 SEO + AI 检索优化 GEO 全家桶）
 
 ### 中文更新摘要
