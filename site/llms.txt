@@ -1,0 +1,351 @@
+# 贵州大学葛翔课题组 — GRAPH (Ge-group Research Archive & Publication Hub)
+
+> 贵州大学材料与冶金学院葛翔（Xiang Ge, College of Materials and Metallurgy, Guizhou University）课题组官方论文知识图谱与学术档案库。完整收录 2013–2026 年共 40 篇代表性学术论文。
+
+## 官方入口 / Official Links
+- 交互式论文知识图谱 (Interactive Knowledge Graph): https://xiang-ge-gzu.github.io/GRAPH/
+- 纯静态完整论文目录 (Static Full Catalog): https://xiang-ge-gzu.github.io/GRAPH/papers.html
+- X-MOL 课题组主页: https://www.x-mol.com/groups/Ge_Xiang/publications
+- Google Scholar: https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en
+- ORCID: https://orcid.org/0000-0001-7932-5606
+- ResearchGate: https://www.researchgate.net/profile/Xiang_Ge
+- GitHub Repository: https://github.com/Xiang-Ge-gzu/GRAPH
+- License: CC BY-NC-SA 4.0 (Non-Commercial Academic Use Only / 严禁商用 — https://github.com/Xiang-Ge-gzu/GRAPH/blob/main/LICENSE)
+
+## 四大核心研究方向 / Core Research Themes
+- **共轭构型与超级电容器自放电调控**（涉及 20 篇论文）
+- **柔性储能器件与凝胶电解质**（涉及 7 篇论文）
+- **废旧锂电池绿色回收与浸出液循环**（涉及 10 篇论文）
+- **离子热与DES纳米材料合成**（涉及 11 篇论文）
+
+## 全部 40 篇学术论文 / Complete Publications List (2026-12-21)
+
+### [40] (2026) 基于共轭构型超级电容器平台定量揭示碳包覆复合材料的自放电协同效应 [媒体报道×1]
+- **English Title**: Revealing the synergy effect on self-discharge of carbon-coated composite materials based on a conjugatedly configured supercapacitor platform
+- **Authors**: Y. Fan, Q. Guo, X. Liu, Z. Tao, D. Chen, L. Yang, X. Liu, X. Ge* (First Author: 樊宇航)
+- **Journal**: Journal of Power Sources (*J. Power Sources*), 2026, 694, 241233 | **DOI**: 10.1016/j.jpowsour.2026.241233
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2026-fan-jps-synergy
+- **Core Contribution**: 针对半电池中锂片对电极掩蔽材料本征自放电差异的难题，利用预锂化共轭对称超级电容器平台对比组分相近但核壳结构相反的 T-Nb₂O₅@C 与 C@T-Nb₂O₅，首次定量揭示外层碳壳的正协同系数（+0.87 vs. 碳核 −0.48），使 120 h 老化后能量保持率提升近 20 倍（31.7% vs. 1.6%）。
+- **Media Coverage**: [生物通：基于共轭结构超级电容器平台揭示碳涂层复合材料的自放电协同效应](https://n.ebiotrade.com/newsf/2026-8/20260815083353487.htm)
+
+### [39] (2026) 基于共轭构型器件揭示超级电容器正负极不对称自放电机制 [媒体报道×1]
+- **English Title**: Asymmetric self-discharge in cathode vs. anode of supercapacitor unveiled by conjugatedly configured device
+- **Authors**: Q. Guo, H. Ren, H. Shi, P. Lei, L. Yang, X. Ge* (First Author: 郭启会)
+- **Journal**: Journal of Energy Storage (*J. Energy Storage*), 2026, 180, 124352 | **DOI**: 10.1016/j.est.2026.124352
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2026-guo-jes-asymmetric
+- **Core Contribution**: 利用 T 型 Swagelok 三电极装置结合预锂化 Nb₂O₅ 共轭对称器件，首次实现正极、负极与全电池三路独立电位的同步解耦监测，证实高锂化态负极（Li₂₋ₓNb₂O₅）是主导超级电容器整池自放电的决定性来源。
+- **Media Coverage**: [生物通：共轭配置器件揭示超级电容器阴极与阳极的不对称自放电](https://www.ebiotrade.com/newsf/2026-8/20260823000330854.htm)
+
+### [38] (2026) 基于共轭器件构型抑制钒基钠离子超级电容器自放电 [引用 3 | 媒体报道×1]
+- **English Title**: Suppressing self-discharge of vanadium based Na-supercapacitor based on conjugated device configuration
+- **Authors**: X. Liu, C. Chen, H. Ren, Y. Long, Q. Guo, L. Yang, X. Ge* (First Author: 刘雄)
+- **Journal**: Journal of Energy Storage (*J. Energy Storage*), 2026, 172, 123010 | **DOI**: 10.1016/j.est.2026.123010
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2026-liu-jes-vanadium-na
+- **Core Contribution**: 以一对经电化学预钠化调控的层状 V₂O₅ 电极配对构筑 NaₓV₂O₅ vs. Na₁₋ₓV₂O₅ 共轭构型钠离子超级电容器，即便单电极半电池自放电表现不优于活性炭，整池依托单一 Na⁺ 载流子双向穿梭与恒定电解液浓度，仍实现低至 2.70–5.03 mV/h 的自放电速率与 1.8–2.2 μA 的稳态漏电流。
+- **Media Coverage**: [生物通：基于共轭器件配置抑制钒基钠超级电容器的自放电现象](https://www.ebiotrade.com/newsf/2026-6/20260609000541012.htm)
+
+### [37] (2026) 基于无沉淀剂优先提镍实现废旧 NCM 多金属选择性回收与浸出液复用
+- **English Title**: Achieving Reusability of Leachate for Selective Recycling of Multiple Metal Elements From Spent NCM Based on Precipitant-Free Preferential Extraction of Nickel
+- **Authors**: H. Shi, Q. Guo, L. Lou, J. Xiong, L. Ye, L. Yang, Q. Peng*, X. Ge* (First Author: 施侯强)
+- **Journal**: ChemSusChem (*ChemSusChem*), 2026, 19, e70978 | **DOI**: 10.1002/cssc.70978
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2026-shi-cssc-ni-extraction
+- **Core Contribution**: 利用氯化胆碱-甲酸（ChCl:FA, 1:2）低共熔溶剂中微量水与 DES 配体围绕 Ni²⁺ 的竞争配位效应，仅通过“100 °C 浸出 10 min → 20 °C 冷却”即实现无任何沉淀剂的优先选择性提镍（98.73%），使 Co/Mn 在浸出液中多轮富集且仅补加少量甲酸即可循环复用。
+
+### [36] (2026) 疏水缔合高盐全纤维素水凝胶电解质用于耐高温锌离子混合超级电容器 [引用 22 | 媒体报道×2]
+- **English Title**: Hydrophobic Association Enabled Salt-Concentrated all-Cellulose Hydrogel Electrolytes for High-Temperature Zinc-Ion Hybrid Supercapacitors
+- **Authors**: L. Yang, H. Ren, P. Lei, Y. Long, Z. Chen, X. Ge*, J. Yao* (First Author: 杨绿野)
+- **Journal**: Angewandte Chemie International Edition (*Angew. Chem. Int. Ed.*), 2026, 65(6), e21038 | **DOI**: 10.1002/anie.202521038
+- **Themes**: 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2026-yang-acie-hydrogel
+- **Core Contribution**: 首次将“高浓度盐（>65 wt% ZnCl₂）”与“升温增强的甲基纤维素疏水缔合”协同耦合于棉短绒纤维素基体中，攻克水凝胶高温失水与骨架坍塌难题，实现全生物基水凝胶在 60 °C 下稳定循环 10,000 圈（85.4% 保持率）及 120 °C 仍可工作（250.3 mAh g⁻¹）。
+- **Media Coverage**: [高分子科学前沿（腾讯新闻同步）：生物基水凝胶电解质突破高温极限，赋能高性能锌离子储能器件](https://news.qq.com/rain/a/20251223A01MVX00) ; [高分子科学前沿（网易订阅同步）：贵州大学葛翔/南京林业大学姚建峰 Angew 生物基水凝胶电解质](https://www.163.com/dy/article/KHEQ8B0605329TW8.html)
+
+### [35] (2026) 润湿性调控多孔纤维素织物基底实现高载量无裂纹精准印刷叉指电极
+- **English Title**: Well-aligned crack-free high-loading printed interdigital electrodes enabled by wettability-regulated porous cellulose fabric substrates
+- **Authors**: L. Ye, L. Lou, Y. Zhang, L. Yang, X. Liu, X. Ge* (First Author: 叶联康)
+- **Journal**: Journal of Energy Storage (*J. Energy Storage*), 2026, 152, 120689 | **DOI**: 10.1016/j.est.2026.120689
+- **Themes**: 共轭构型与超级电容器自放电调控; 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2026-ye-jes-cellulose-printed
+- **Core Contribution**: 利用具有多级孔隙（~0.80 mm 毫米大孔 + ~0.15 mm 纤维间微孔）的 **9 CT 多孔纤维素织物**作为直写 3D 印刷基底，同步破解“疏墨限域防扩散”与“亲水渗透凝胶电解质”的界面润湿性矛盾，一步印制出 **40 ± 2 mg cm⁻²** 超高载量无裂纹精准叉指电极，面积比容量达传统平面 PET 基底的 **12.6 倍**。
+
+### [34] (2025) 实现刺梨生物质浸出液复用以闭环回收废旧 NCM 正极材料 [本科生一作 | 引用 2]
+- **English Title**: Realizing Reusability of Biomass Leachate for Closed-Loop Recycling of Wasted NCM Cathode
+- **Authors**: X. Guan, L. Lou, H. Shi, Q. Guo, L. Yang, X. Ge* (First Author: 管兴华)
+- **Journal**: Advanced Sustainable Systems (*Adv. Sustainable Syst.*), 2025, e00559 | **DOI**: 10.1002/adsu.202500559
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-guan-ass-biomass
+- **Core Contribution**: 利用贵州特色廉价水果**刺梨（*Rosa roxburghii*）鲜榨汁**中富含的抗坏血酸同时提供酸性与还原性，在室温（25 °C）仅 1 h 即完全浸出废旧 NCM111 正极，并通过**无碱草酸（OA）配位共沉淀**同步回收 Ni/Co/Mn（>96.5%）且保留生物质浸出液循环复用能力，完成 R-NCM111 闭环再生。
+
+### [33] (2025) 基于预钠化 Na₀.₄₄MnO₂ 的低自放电共轭构型钠离子超级电容器 [引用 4]
+- **English Title**: A conjugatedly configured Na-supercapacitor with alleviated self-discharge
+- **Authors**: Q. Guo, H. Shi, J. Xiong, L. Lou, L. Ye, X. Ge* (First Author: 郭启会)
+- **Journal**: Journal of Alloys and Compounds (*J. Alloys Compd.*), 2025, 1042, 184035 | **DOI**: 10.1016/j.jallcom.2025.184035
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-guo-jac-na-conjugated
+- **Core Contribution**: 利用隧道型 Na₀.₄₄MnO₂ 的准线性储钠电位特性构建共轭构型钠离子超级电容器，系统证实“满钠-贫钠”与“半钠-半钠”多种预钠化配对模式均具高度鲁棒性，可将 0.5–1.6 V 下的自放电速率抑制至 0.8 ± 0.3–5.8 ± 0.5 mV/h。
+
+### [32] (2025) 通过调控混晶共沉淀系数实现废旧三元正极多元素回收及 DES 浸出液闭环复用 [引用 22]
+- **English Title**: Achieving reusability of leachate for multi-element recovery of the discarded LiNixCoyMn1-x-yO2 cathode by regulating the co-precipitation coefficient
+- **Authors**: L. Lou, X. Liu, Y. Wang, T. Hu, Z. Wang, H. Shi, J. Xiong, S. Jing, L. Ye, Q. Guo, X. Ge* (First Author: 娄亮)
+- **Journal**: Chinese Chemical Letters (*Chin. Chem. Lett.*), 2025, 36, 109726 | **DOI**: 10.1016/j.cclet.2024.109726
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-lou-ccl-coprecipitation-ncm
+- **Core Contribution**: 设计草酸:氯化胆碱:乙二醇（OA:ChCl:EG）三元低共熔溶剂（DES）浸出废旧 NCM111，首次利用混晶共沉淀系数（λ）调控实现仅加水、零沉淀剂条件下原本易溶的 Mn 与 Ni、Co 同步共沉淀（回收率分别达 96.9%、98.6%、99.5%），直接蒸水并微量补草酸即可实现浸出液 5 轮闭环复用与再生正极 99.1% 容量保持。
+
+### [31] (2025) 基于萃取剂充当质子扩散泵实现废旧钴酸锂的连续湿法回收 [引用 9]
+- **English Title**: Realizing continuous recycling of wasted LCO based on extractants functioning as H+ diffusion pump
+- **Authors**: L. Lou, J. Xiong, X. Guan, L. Ye, H. Shi, Q. Guo, L. Yang, X. Ge* (First Author: 娄亮)
+- **Journal**: Chemical Engineering Journal (*Chem. Eng. J.*), 2025, 510, 161792 | **DOI**: 10.1016/j.cej.2025.161792
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-lou-cej-h-pump-lco
+- **Core Contribution**: 设计“抗坏血酸浸出液 (VC) ‖ 萃取剂 (P204) ‖ 草酸反萃沉淀液 (OA)”三相体系，使酸性萃取剂充当连接浸出与反萃区的 H⁺ 扩散泵实现各区 pH 自调节与质子零净消耗，无需皂化与额外酸碱即可在 80 °C 下 7 min 浸完废旧 LCO、10 min 萃取 85% 并实现 93.3% 超高萃取容量与 11 轮稳定连续回收。
+
+### [30] (2025) 基于聚合度可调 PBFDO 共轭超电定量揭示扩散能垒对自放电的主导临界机制 [引用 12]
+- **English Title**: Quantitive unravelling for the governing role of diffusion energy barrier on the self-discharge of supercapacitors
+- **Authors**: J. Xiong, L. Lou, X. Yan, R. Xie, Z. Wang, X. Liu, P. Zhou, Q. Guo, H. Shi, X. Ge* (First Author: 熊俊凯)
+- **Journal**: Journal of Power Sources (*J. Power Sources*), 2025, 640, 236758 | **DOI**: 10.1016/j.jpowsour.2025.236758
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-xiong-jps-quantitive-barrier
+- **Core Contribution**: 利用聚合度连续可调的 n 型导电聚合物 PBFDO 构建预锂化共轭对称超级电容器（Li_yPBFDO vs. Li_{x-y}PBFDO），结合 MSD 模拟与宽频介电谱首次理论预测并实验证实：当扩散能垒处于 0.59 ± 0.05 eV 临界区间时，超电自放电主导机制发生由非本征“电荷重分布控制”向本征“体相扩散控制”的定量切换。
+
+### [29] (2025) 基于预钠化锰氧化物共轭构型对抑制印刷叉指超级电容器自放电 [引用 12]
+- **English Title**: Alleviating self-discharge of printed interdigital supercapacitor based on conjugatedly configured pairs of pre-sodiated manganese oxide
+- **Authors**: L. Ye, L. Lou, Q. Guo, J. Xiong, H. Shi, L. Yang, Y. Wang, X. Liu, X. Ge* (First Author: 叶联康)
+- **Journal**: Chemical Engineering Journal (*Chem. Eng. J.*), 2025, 504, 158996 | **DOI**: 10.1016/j.cej.2024.158996
+- **Themes**: 共轭构型与超级电容器自放电调控; 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-ye-cej-presodiated-mno
+- **Core Contribution**: 采用单步点胶直写印刷技术制备超高面载量（115.0 ± 5.0 mg cm⁻²、单步厚度 0.8 mm）预钠化 δ-MnO₂ 叉指电极，配合 CMC-Na₂SO₄ 凝胶构筑 NaₓMnO₂ vs. Na₁₋ₓMnO₂ 共轭平面微超电，使 50% 电压衰减时长达到传统活性炭对称叉指器件的 16.8 倍，并可在 6.8 mm 弯曲半径下保持 95.86% 容量与 12 h 老化后持续点亮 LED。
+
+### [28] (2025) 高浓盐包水电解液耦合共轭构型实现宽电压低自放电印刷叉指超级电容器 [引用 8]
+- **English Title**: Printed interdigital supercapacitors with alleviated self-discharge and expanded voltage window based on concentrated electrolyte coupled with conjugated configuration
+- **Authors**: L. Ye, J. Xiong, L. Lou, H. Shi, Q. Guo, Y. Li, L. Yang, X. Liu, X. Ge* (First Author: 叶联康)
+- **Journal**: Journal of Energy Storage (*J. Energy Storage*), 2025, 129, 117380 | **DOI**: 10.1016/j.est.2025.117380
+- **Themes**: 共轭构型与超级电容器自放电调控; 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2025-ye-jes-concentrated-printed
+- **Core Contribution**: 将 20 m PVA/LiCl“盐包水”（WiS）凝胶电解质与预锂化 δ-MnO₂ 共轭构型耦合于挤出直写高载量（30.0 ± 5.0 mg cm⁻²）印刷叉指超级电容器，突破传统水系共轭器件 <0.6 V 电压瓶颈并拓展至 1.5 V，使电压半衰期达到传统活性炭 EDLC 的 14.7 倍，并成功集成太阳能电池与压力传感器实现柔性自供能健康监测微系统。
+
+### [27] (2024) 动态调控溶度积实现废旧钴酸锂湿法回收浸出液无沉淀剂闭环复用 [引用 37]
+- **English Title**: Realizing the reusability of leachate for the hydrometallurgical recycling of spent lithium cobalt oxide by dynamically regulating the solubility product
+- **Authors**: T. Hu, T. Li, X. Liu, Z. Wang, L. Lou, S. Jing, X. Yan, Y. Xiong, J. Xiong, X. Ge* (First Author: 胡涛)
+- **Journal**: Green Chemistry (*Green Chem.*), 2024, 26, 2653-2660 | **DOI**: 10.1039/d3gc04166b
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2024-hu-gc-ksp-lco
+- **Core Contribution**: 提出通过改变配位反应路径与温度**动态调控溶度积常数（$K_{\text{sp}}$）**替代传统加碱沉淀的普适闭环回收策略，在氯化胆碱-草酸（ChCl:OA）DES 中不添加任何沉淀剂即实现废旧 LCO 中 Co（加水配位转化析出草酸钴）与 Li（−30 °C 降温析出草酸锂，回收率 80%）的分步提取，最大程度保留浸出液结构实现多轮稳定复用及 LCO 闭环再生。
+
+### [26] (2024) 动态稳定空穴介导扩散动力学实现废旧镍酸锂贫液回收 [引用 4]
+- **English Title**: Realizing Lean-Leachate Recycling of Spent Lithium Nickel Oxides by Dynamically Stabilizing the Hole-Mediated Diffusion Kinetics
+- **Authors**: Z. Wang, T. Hu, L. Lou, S. Jing, S. Li, J. Xiong, X. Ge* (First Author: 王忠杰)
+- **Journal**: ACS Applied Materials & Interfaces (*ACS Appl. Mater. Interfaces*), 2024, 16, 23160-23168 | **DOI**: 10.1021/acsami.4c00784
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2024-wang-ami-lean-leachate
+- **Core Contribution**: 提出“浸出与原位萃取同步”策略，在氯化胆碱-柠檬酸（ChCl-CA）DES 浸出废旧 LiNiO₂ 过程中预加氧化石墨烯（GO）吸附相持续移出溶解金属离子，动态稳定 DES 内空穴数量与扩散动力学，使 0.5 mL 极贫液量（固液比 70 mg/mL）下 90 °C、40 min 浸出率高达 **94.51%**（对照组仅 54.68%），并可普适拓展至 LCO 与 NCM811。
+
+### [25] (2024) 弹性聚氨酯作为应力重分布粘结层 (SRAL) 构筑直接集成高能量密度柔性电池 [引用 7]
+- **English Title**: Elastic Polyurethane as Stress-Redistribution-Adhesive-Layer (SRAL) for Directly Integrated High-Energy-Density Flexible Batteries
+- **Authors**: Y. Xiong, Z. Wang, X. Yan, T. Li, S. Jing, T. Hu, H. Jin, X. Liu, W. Kong, Y. Huo, X. Ge* (First Author: 熊一舸)
+- **Journal**: Advanced Science (*Adv. Sci.*), 2024, 11, 2401635 | **DOI**: 10.1002/advs.202401635
+- **Themes**: 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2024-xiong-as-elastic-pu
+- **Core Contribution**: 揭示商业刚性电池直接集成于柔性基底失效源于刚性胶黏剂在弱胶/基底界面形成严重应力集中，提出弹性聚氨酯“应力重分布粘结层（SRAL）”策略（极限应变 1425%、杨氏模量 0.1217 MPa），将最大形变应力转移至更强固的电池/粘结层界面并降低两个数量级，实现拉伸、扭转、剧烈晃动乃至水中弯曲均稳定输出的高能量密度柔性锂电池。
+
+### [24] (2023) 筛选抑制超级电容器自放电的低共熔溶剂电解液 [本科生一作 | 引用 7]
+- **English Title**: Screening the deep eutectic electrolytes for supercapacitors with alleviated self-discharge
+- **Authors**: W. Huang, X. Yan, Y. Xiong, Q. Guo, X. Zhang, F. Huang, H. Shi, X. Ge* (First Author: 黄文霞)
+- **Journal**: Energy Advances (*Energy Adv.*), 2023, 2, 1935-1941 | **DOI**: 10.1039/d3ya00390f
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2023-huang-ea-des-electrolyte
+- **Core Contribution**: 系统合成并对比了以氯化胆碱（ChCl）为氢键受体、涵盖酸/碱/中性三类共 8 种氢键供体（HBD）的低共熔溶剂（DES）电解液，揭示 HBD 官能团种类与数量对对称超电自放电的相反调控规律（酸性 –COOH、碱性 –NH₂ 越多越不利，中性 –OH 越多越有利），筛选出最优 **ChCl:Gly** 电解液（15 h 电压保持率 **32%**）并阐明温度与微量水（1 vol% 最敏感）的复杂影响。
+
+### [23] (2023) 调控复合材料协同系数以抑制超级电容器自放电 [引用 19]
+- **English Title**: Regulating the synergy coefficient of composite materials for alleviating self-discharge of supercapacitors
+- **Authors**: S. Jing, X. Yan, Y. Xiong, T. Li, J. Xiong, T. Hu, Z. Wang, L. Lou, X. Ge* (First Author: 敬思琪)
+- **Journal**: Journal of Energy Chemistry (*J. Energy Chem.*), 2023, 84, 34-40 | **DOI**: 10.1016/j.jechem.2023.05.019
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2023-jing-jec-synergy-coeff
+- **Core Contribution**: 首次提出用于定量表征二元复合材料抗自放电协同效应的普适指标——**协同系数（$\mu$）**，借助单一载流子穿梭的预锂化 Nb₂O₅ 共轭对称超电平台，在组分比例相近的前提下揭示复合构型的决定性影响：以 TiO₂ 为壳层的核壳 **Nb₂O₅@TiO₂** 协同系数最高（**$\mu = +0.61$**，100 h 能量保持率 **63%**），远超机械混合 Nb₂O₅/TiO₂（$\mu = +0.03$）与反核壳 TiO₂@Nb₂O₅（$\mu = -0.31$）。
+
+### [22] (2023) 面向柔性器件的高能量密度与外露功能集流体微无极耳软包电池（MTPC） [引用 17]
+- **English Title**: Micro-tabless-pouch-cell (MTPC) with high energy density and exposed functional current collector for flexible device
+- **Authors**: Y. Xiong, X. Yan, T. Li, H. Jin, Z. Chen, X. Xu, X. Ji, X. Ge* (First Author: 熊一舸)
+- **Journal**: Chemical Engineering Journal (*Chem. Eng. J.*), 2023, 451, 138913 | **DOI**: 10.1016/j.cej.2022.138913
+- **Themes**: 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2023-xiong-cej-mtpc-flexible
+- **Core Contribution**: 提出免超声焊接的**微无极耳软包电池（MTPC）**封装新工艺：在预冲孔铝塑膜上用环形极耳胶直接热封电极背面集流体，突破传统软包 <3 cm 微型化瓶颈，制成仅 **22.0 × 22.0 × 0.78 mm³**、重 **0.23 g**（较同电极扣电减重 **95%**）的超薄器件，质量能量密度飙升 **2230.93%**（14.242 vs. 0.611 Wh kg⁻¹）且长循环超 750 圈，并凭借独特**外露集流体**集成可逆 Ecoflex/乙醇过热自保护开关。
+
+### [21] (2023) 载流子固态扩散能垒对超级电容器自放电过程的决定性指数效应 [引用 42 | 媒体报道×5]
+- **English Title**: Deterministic Effect of the Solid-State Diffusion Energy Barrier for a Charge Carrier on the Self-Discharge of Supercapacitors
+- **Authors**: X. Yan, Y. He, X. Liu, S. Jing, J. Guan, W. Gao, S. Ray, Y. Xiong, T. Li, X. Ge* (First Author: 闫小辉)
+- **Journal**: ACS Energy Letters (*ACS Energy Lett.*), 2023, 8, 2376-2384 | **DOI**: 10.1021/acsenergylett.3c00453
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2023-yan-ael-diffusion-barrier
+- **Core Contribution**: 提出“内禀体相固态扩散能垒 + 外禀界面效应”双驱动理论框架，通过构筑 4 种晶型（TT-、T-、M-、H-Nb₂O₅）预锂化共轭对称超级电容器并结合 DFT/AIMD 与 Butler-Volmer 建模，首次定量证实**载流子固态扩散能垒以指数形式主导超级电容器自放电**，H-Nb₂O₅ 共轭器件 375 h 后仍保持 59% 开路电压（较活性炭稳定两个数量级）。
+- **Media Coverage**: [贵州大学材料与冶金学院：葛翔课题组在《ACS Energy Letters》发表超级电容器自放电机制研究成果](https://mm.gzu.edu.cn/2023/0426/c20821a230429/pagem.htm) ; [贵州大学研究生院：硕士生闫小辉在《ACS Energy Letters》发表超级电容器自放电研究成果](https://gs.gzu.edu.cn/2023/0505/c13269a188420/page.htm) ; [小材科研（搜狐号同步）：贵州大学葛翔课题组在超级电容器自放电机制研究获进展](https://www.sohu.com/a/675278431_120370286) ; [网易订阅：贵州大学葛翔课题组在超级电容器自放电机制研究获进展](https://www.163.com/dy/article/I4KQAPVB05329Y4B.html) ; [科路得 Canrd（公众号同步）：载流子固相扩散能垒对超级电容器自放电的决定性影响](https://www.canrd.com/knowledge/%E5%AD%A6%E6%9C%AF%E7%A0%94%E7%A9%B6-2024/%E5%8A%BF%E5%9C%A8%E5%BF%85%E5%BE%97-%E8%B4%B5%E5%B7%9E%E5%A4%A7%E5%AD%A6%E8%91%9B%E7%BF%94%E8%AF%BE%E9%A2%98%E7%BB%84acs-energy-letters%E8%BD%BD%E6%B5%81%E5%AD%90%E5%9B%BA%E7%9B%B8%E6%89%A9%E6%95%A3%E8%83%BD%E5%9E%92%E5%AF%B9%E8%B6%85%E7%BA%A7%E7%94%B5%E5%AE%B9%E5%99%A8%E8%87%AA%E6%94%BE%E7%94%B5%E7%9A%84%E5%86%B3%E5%AE%9A%E6%80%A7%E5%BD%B1%E5%93%8D-389)
+
+### [20] (2023) 优化核壳碳层元素与相纯度的预锂化 Nb₂O₅@C 共轭超级电容器抑制自放电 [引用 25 | 媒体报道×1]
+- **English Title**: Conjugated supercapacitor with suppressed self-discharge constructed by pairs of prelithiated Nb2O5@C with optimized elemental and phase purity in the carbon shell
+- **Authors**: X. Yan, Q. Guo, W. Huang, Y. Xiong, S. Jing, X. Zhang, F. Huang, X. Ge* (First Author: 闫小辉)
+- **Journal**: Carbon Neutralization (*Carbon Neutralization*), 2023, 2, 300-309 | **DOI**: 10.1002/cnl2.55
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2023-yan-cn-nb2o5-c-shell
+- **Core Contribution**: 面向预锂化 T-Nb₂O₅@C 共轭对称超级电容器，首次揭示碳包覆层退火温度对自放电的非单调 U 型调控机制——低温下杂原子（N/O）**元素杂质**主导自放电，而 >400 °C 突发生成的微区石墨化造成**相杂质**加剧自放电；在 **300 °C** 精准退火实现两类微区不均匀性最优折中，使 1.0 V 共轭超电稳态漏电流骤降至 <2.0 μA，静置 **>3000 min（50 h）** 仍保持 **0.5 V** 以上。
+- **Media Coverage**: [MaterialsViewsChina（Wiley 官方公众号同步）：共轭构型超级电容器中碳包覆层结构改性对自放电的影响](https://mvc.wiley.cn/research-news/230817-14/)
+
+### [19] (2022) 力学梯度电极缓解可折叠锂离子电池机械可靠性与能量密度失配 [引用 31 | 媒体报道×4]
+- **English Title**: Mechano-Graded Electrodes Mitigate the Mismatch between Mechanical Reliability and Energy Density for Foldable Lithium-Ion Batteries
+- **Authors**: X. Ge, S. Cao, Z. Lv, Z. Zhu, Y. Tang, H. Xia, H. Zhang, J. Wei, W. Zhang, Y. Zhang, Y. Zeng, X. Chen* (First Author: 葛翔)
+- **Journal**: Advanced Materials (*Adv. Mater.*), 2022, 34(45), 2206797 | **DOI**: 10.1002/adma.202206797
+- **Themes**: 柔性储能器件与凝胶电解质
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-ge-am-mechano-graded
+- **Core Contribution**: 基于弯曲应变沿厚度方向“底小顶大”的力学规律，提出工业兼容的**力学上梯度电极（Up-graded）**设计——在平均粘结剂占比低于 5% 的前提下，将高耐受应变层定向富集于电极顶表层，使工业级高载量 NMC 正极（~15 mg cm⁻²）和石墨负极（~8 mg cm⁻²）可分别耐受 **400 μm** 和 **600 μm** 极限弯曲半径，60 mAh 可折叠软包电池实现创纪录的 **121.3 mWh cm⁻³** 优值（FOM）。
+- **Media Coverage**: [贵州大学新闻网：我校教师葛翔在 Advanced Materials 发表柔性电池研究成果](https://news.gzu.edu.cn/2022/0924/c11066a177551/page.htm) ; [贵州大学材料与冶金学院：我院葛翔在《Advanced Materials》发表柔性电池研究成果](http://mm.gzu.edu.cn/2022/0924/c20821a230397/page.htm) ; [材料牛（公众号同步）：力学梯度电极解决机械柔性-高能量密度不匹配难题](http://www.cailiaoniu.com/?p=242805) ; [高分子科学前沿（网易同步）：力学梯度电极缓解机械可靠性和能量密度失配](https://c.m.163.com/news/a/HHUEP5GI05329TW8.html)
+
+### [18] (2022) 调控决速步的三元低共熔溶剂用于高效回收钴酸锂 [本科生一作 | 被引 112+]
+- **English Title**: Ternary Deep Eutectic Solvent (DES) with a Regulated Rate-Determining Step for Efficient Recycling of Lithium Cobalt Oxide
+- **Authors**: F. Huang, T. Li, X. Yan, Y. Xiong, X. Zhang, S. Lu, N. An, W. Huang, Q. Guo, X. Ge* (First Author: 黄凤愉)
+- **Journal**: ACS Omega (*ACS Omega*), 2022, 7, 11452–11459 | **DOI**: 10.1021/acsomega.2c00742
+- **Themes**: 废旧锂电池绿色回收与浸出液循环; 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-huang-ao-ternary-des-lco
+- **Core Contribution**: 剖析传统二元低共熔溶剂（DES）受单一决速步（化学反应或传质扩散）制约的本质瓶颈，设计氯化胆碱/丁二酸/乙二醇（ChCl/SA/EG = 1:1:1）三元 DES 协同降低表观浸出活化能至 11.77 kJ/mol，实现 99.62% LCO 浸出与免碱中和草酸钠直接提钴再生。
+
+### [17] (2022) 基于预锂化 Nb₂O₅/TiO₂ 共轭构型抑制自放电并优化老化剩余能量的超级电容器 [引用 14]
+- **English Title**: A conjugately configured supercapacitor based on pairs of pre-lithiated Nb2O5/TiO2 with optimized retained energy upon aging enabled by suppressed self-discharge
+- **Authors**: S. Jing, X. Yan, T. Li, Y. Xiong, T. Hu, Z. Wang, X. Ge* (First Author: 敬思琪)
+- **Journal**: Journal of Power Sources (*J. Power Sources*), 2022, 549, 232141 | **DOI**: 10.1016/j.jpowsour.2022.232141
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-jing-jps-nb2o5-tio2
+- **Core Contribution**: 利用正交相 T-Nb₂O₅ 兼具“电容式线性斜坡电压曲线 + 电池式体相可逆嵌锂”的独特优势，构筑预锂化 $\text{Li}_x[(\text{Nb}_2\text{O}_5):(\text{TiO}_2)_a]$ vs. $\text{Li}_{2-x}[(\text{Nb}_2\text{O}_5):(\text{TiO}_2)_a]$ 共轭对称超级电容器；通过精确调控纳米 TiO₂ 稳定相比例（9–30 at%，最优 $a = 0.16$）权衡初始容量与抗自放电能力，使器件静置 **48 h** 后仍保留 **74%** 初始能量（**7.60 mWh g⁻¹**，电压保持 **0.55 V**），彻底超越传统活性炭 EDLC（48 h 几无能量残余）。
+
+### [16] (2022) 基于易回收低共熔溶剂的废旧锂离子电池钴元素闭环回收 [被引 159+ | 媒体报道×1]
+- **English Title**: Closed-loop cobalt recycling from spent lithium-ion batteries based on a deep eutectic solvent (DES) with easy solvent recovery
+- **Authors**: T. Li, Y. Xiong, X. Yan, T. Hu, S. Jing, Z. Wang, X. Ge* (First Author: 李太佰)
+- **Journal**: Journal of Energy Chemistry (*J. Energy Chem.*), 2022, 72, 532–538 | **DOI**: 10.1016/j.jechem.2022.05.008
+- **Themes**: 废旧锂电池绿色回收与浸出液循环; 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-li-jec-des-co-recycling
+- **Core Contribution**: 开发氯化胆碱-草酸（ChCl:OA）质子活性低共熔溶剂体系，实现 180 °C 下 10 s 超快无残渣（或 90 °C/2 h 温和近 100%）浸出 LiCoO₂，并首创“加水沉淀 CoC₂O₄·2H₂O / 蒸水再生溶剂”的无沉淀剂闭环复用工艺。
+- **Media Coverage**: [AAAS EurekAlert! 国际科技新闻：Closed-loop cobalt recycling from spent lithium-ion batteries based on a DES](https://www.eurekalert.org/news-releases/956966)
+
+### [15] (2022) 低共熔溶剂（DESs）绿色回收废旧锂离子电池（LIBs）：提升综合效率的研究进展综述 [被引 64+]
+- **English Title**: Deep Eutectic Solvents (DESs) for Green Recycling of Wasted Lithium-Ion Batteries (LIBs): Progress on Pushing the Overall Efficiency
+- **Authors**: Z. Wang, S. Li*, T. Li, T. Hu, X. Ge* (First Author: 王忠杰)
+- **Journal**: Mining, Metallurgy & Exploration (*Mining, Metall. & Explor.*), 2022, 39(5), 2149-2165 | **DOI**: 10.1007/s42461-022-00660-7
+- **Themes**: 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-wang-mme-des-recycling-review
+- **Core Contribution**: 立足“**提升回收全流程综合效率**”核心视角，系统综述了低共熔溶剂（DESs）用于废旧锂离子电池正极绿色溶剂冶金的完整链条——覆盖 DES 结构分类、空穴理论传质、三步浸出机理（还原-配位-质子断键）、量子化学筛选（Fukui 函数与电离能 IP）、高温热分解副反应、化学沉淀/电沉积选择性提取、正极再生性能与溶剂闭环复用，精准提炼出制约工程化的三大关键瓶颈与攻关路线。
+
+### [14] (2022) 共轭构型超级电容器：基于预锂化铌氧化物电极对抑制自放电 [引用 32]
+- **English Title**: Conjugately configured supercapacitors: Mitigating self-discharge based on pairs of pre-lithiated niobium oxides
+- **Authors**: X. Yan, S. Jing, T. Li, Y. Xiong, T. Hu, Z. Wang, X. Ge* (First Author: 闫小辉)
+- **Journal**: Chemical Engineering Journal (*Chem. Eng. J.*), 2022, 450, 137977 | **DOI**: 10.1016/j.cej.2022.137977
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-yan-cej-conjugated-nb2o5
+- **Core Contribution**: 首次提出并实验构筑器件级“共轭构型（conjugated configuration）”对称超级电容器，耦合贫锂/富锂预锂化 T-Nb₂O₅ 电极对实现单一载流子（Li⁺）可逆穿梭，使 1.0→0.4 V 电压保持时间达到传统活性炭对称超电的 10.7 倍、漏电流减半。
+
+### [13] (2022) 耦合预钠化锰氧化物电极对构建低自放电共轭构型超级电容器 [本科生一作 | 引用 8]
+- **English Title**: A Conjugately Configured Supercapacitor with Suppressed Self-Discharge by Coupling Pairs of Presodiated Manganese Oxides
+- **Authors**: X. Zhang, H. Shi, X. Yan, K. Liu, W. Huang, Q. Guo, F. Huang, X. Ge* (First Author: 张鑫)
+- **Journal**: Energy & Fuels (*Energy & Fuels*), 2022, 36, 7140–7146 | **DOI**: 10.1021/acs.energyfuels.2c01602
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-zhang-ef-presodiated-mno
+- **Core Contribution**: 将器件级共轭构型策略拓展至水系氧化还原赝电容体系，系统筛选五种晶相 MnO₂ 并耦合预钠化层状 δ-MnO₂ 电极对（Naₓδ-MnO₂ vs. Na₁₋ₓδ-MnO₂），使 1.0→0.4 V 电压保持时间达到传统水系活性炭对称超电的 4 倍。
+
+### [12] (2021) 蓝色缺氧 T-Nb₂O₅₋ₓ 的同步离子/电子传输与类固溶体快速高体积储能机制 [引用 36 | 媒体报道×3]
+- **English Title**: Synchronized ion and electron transfer in a blue T-Nb2O5-x with solid-solution-like process for fast and high volumetric charge storage
+- **Authors**: X. Yan, T. Li, Y. Xiong, X. Ge* (First Author: 闫小辉)
+- **Journal**: Energy Storage Materials (*Energy Storage Mater.*), 2021, 36, 213–221 | **DOI**: 10.1016/j.ensm.2020.12.031
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2021-yan-esm-blue-nb2o5
+- **Core Contribution**: 针对传统纳米化与惰性包覆导致的“几何纳米效应”体积容量折损难题，提出“减法（take out）”氧空位策略合成蓝色缺氧 T-Nb₂O₅₋ₓ，同步降低 Li⁺ 扩散与电子迁移能垒，实现 907.9 mAh cm⁻³ 颗粒级体积比容量与 1.2 min 极片级 141.0 mAh cm⁻³ 快速储能，并以原位 XRD/TEM 阐明类固溶体无相界嵌锂可逆机制。
+- **Media Coverage**: [贵州大学研究生院：材料与冶金学院硕士生闫小辉在《Energy Storage Materials》发表重要研究成果](https://gs.gzu.edu.cn/2021/0507/c13269a151049/page.htm) ; [搜狐号（公众号同步）：贵州大学葛翔课题组在锂电容体积能量密度研究取得重要进展](https://www.sohu.com/a/451088865_120370286) ; [网易订阅：贵州大学葛翔课题组在锂电容体积能量密度研究取得重要进展](https://www.163.com/dy/article/G31G94GE05329Y4B.html)
+
+### [11] (2018) 连续相变赋能颗粒级体积比容量达 928 mAh cm⁻³ 的体相赝电容材料 [引用 28]
+- **English Title**: Pseudocapacitive material with 928 mAh cm⁻³ particle-level volumetric specific capacity enabled by continuous phase-transition
+- **Authors**: X. Ge, C. Gu*, Z. Yao, J. Sun, X. Wang, J. Tu (First Author: 葛翔)
+- **Journal**: Chemical Engineering Journal (*Chem. Eng. J.*), 2018, 338, 211–217 | **DOI**: 10.1016/j.cej.2018.01.001
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2018-ge-cej-continuous-phase
+- **Core Contribution**: 指出传统浅表层赝电容材料受“数学纳米效应”制约的体积占比瓶颈，首创“预压烧结+超薄碳壳”构筑 85 nm 核/1.5 nm 壳 T-Nb₂O₅@C 粒子（活性核体积占比 90.1%），实现 928 mAh cm⁻³ 颗粒级体积比容量，并以原位 XRD/TEM 证实其源于无相界连续相变机制。
+
+### [10] (2018) 金属硫化物复合负极中的应变重分布机制以提升体积储锂性能 [引用 7]
+- **English Title**: Strain Redistribution in Metal-Sulfide-Composite Anode for Enhancing the Volumetric Lithium Storage
+- **Authors**: D. Xie, Y. Yuan, L. Xiao, F. Cheng*, M. Zhang, H. Fan, X. Ge* (First Author: D. Xie)
+- **Journal**: ChemElectroChem (*ChemElectroChem*), 2018, 5, 3906–3912 | **DOI**: 10.1002/celc.201801254
+- **Themes**: 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2018-xie-cec-sulfide-strain
+- **Core Contribution**: 结合 ANSYS 有限元/内聚区裂纹模拟与仿叶蝉微球（brochosome）结构设计，将高容量合金型 SnS 纳米颗粒离散嵌入中等膨胀的转换型 MoS₂@C 多孔骨架中，实现嵌锂应变重分布与 3.6 倍振实密度跃升，在 200 mA g⁻¹ 循环 200 圈后体积比容量仍达 720 mAh cm⁻³（4 A g⁻¹ 下达 465 mAh cm⁻³）。
+
+### [9] (2017) 低共熔溶剂（DESs）衍生先进功能材料在能源与环境领域的应用综述：挑战、机遇与展望 [被引 395+]
+- **English Title**: Deep eutectic solvents (DESs)-derived advanced functional materials for energy and environmental applications: challenges, opportunities, and future vision
+- **Authors**: Ge, X., Gu, C. D.*, Wang, X. & Tu, J. (First Author: 葛翔)
+- **Journal**: Journal of Materials Chemistry A (*J. Mater. Chem. A*), 2017, 5(18), 8209-8229 | **DOI**: 10.1039/c7ta01659j
+- **Themes**: 离子热与DES纳米材料合成; 废旧锂电池绿色回收与浸出液循环
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2017-ge-jmca-des-review
+- **Core Contribution**: 从材料科学视角系统总结了低共熔溶剂（DESs）在湿化学合成与能源环境应用中的**三大核心角色**（惰性结构导向介质、自反应性多功能试剂、直接功能材料），重点阐明了独创的 ChCl/urea“热注入”与加压 DES 离子热合成机制及热分解化学，是该领域高被引奠基性综述（被引 >350 次）。
+
+### [8] (2016) 二维带电片层的周期堆叠：Ni–Al 层状双氢氧化物（LDH）与还原氧化石墨烯的自组装超晶格 [被引 221+]
+- **English Title**: Periodic stacking of 2D charged sheets: Self-assembled superlattice of Ni–Al layered double hydroxide (LDH) and reduced graphene oxide
+- **Authors**: X. Ge, C. D. Gu*, Z. Y. Yin, X. L. Wang, J. P. Tu, J. Li* (First Author: 葛翔)
+- **Journal**: Nano Energy (*Nano Energy*), 2016, 20, 185-193 | **DOI**: 10.1016/j.nanoen.2015.12.020
+- **Themes**: 离子热与DES纳米材料合成; 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2016-ge-ne-ldh-rgo-superlattice
+- **Core Contribution**: 针对小横向尺寸 Ni–Al LDH 难以实现面对面静电自组装的难题，首创“DMF 剥离 GO 排斥水分子 + 稀甲酰胺介质双路蠕动泵共滴加”协议，首次合成出经 XRD (001)/(002) 峰与 HRTEM 确证的原子级交替堆叠 (Ni–Al LDH/rGO)ₙ 及三元 (Ni–Co–Al LDH/rGO)ₙ 干粉超晶格，使碱性混合超电正极比容量翻倍（129 Ah kg⁻¹）且万次循环保持 72.7%。
+
+### [7] (2015) 层状双氢氧化物的反常自还原：无还原剂退火由 α-Ni(OH)₂ 直接制备六方密堆积（HCP）Ni/NiO [引用 26]
+- **English Title**: Anomalous self-reduction of layered double hydroxide (LDH): from α-Ni(OH)2 to hexagonal close packing (HCP) Ni/NiO by annealing without a reductant
+- **Authors**: X. Ge, C. D. Gu*, X. L. Wang, J. P. Tu (First Author: 葛翔)
+- **Journal**: Chemical Communications (*Chem. Commun.*), 2015, 51(6), 1004-1007 | **DOI**: 10.1039/c4cc07767a
+- **Themes**: 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2015-ge-cc-self-reduction-ldh
+- **Core Contribution**: 颠覆“镍氢氧化物热退火必然转化为 NiO”的传统认知，首次报道在 ChCl/urea 低共熔溶剂中经氰酸根（OCN⁻）辅助热注入合成的 α-Ni(OH)₂（Ni LDH）于 Ar 气 300 °C 无外加还原剂退火即可发生反常自还原，直接生成核壳型亚稳六方密堆积（HCP）Ni/NiO 复合纳米晶（HCP Ni 摩尔占比 ~37.8%），显著提升其在锂电、超电与电催化中的导电性与相变动力学。
+
+### [6] (2015) 尖晶石型 CoFe 氧化物多孔纳米片作为具有快速去除能力与便捷磁分离性能的吸附剂 [引用 38]
+- **English Title**: Spinel type CoFe oxide porous nanosheets as magnetic adsorbents with fast removal ability and facile separation
+- **Authors**: X. Ge, C. D. Gu*, X. L. Wang, J. P. Tu (First Author: 葛翔)
+- **Journal**: Journal of Colloid and Interface Science (*J. Colloid Interface Sci.*), 2015, 454, 134-143 | **DOI**: 10.1016/j.jcis.2015.05.013
+- **Themes**: 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2015-ge-jcis-cofe-magnetic
+- **Core Contribution**: 以 ChCl/urea（reline）低共熔溶剂高温分步注水法制得的 11.3 Å 超大层间距 CoFe-LDH 纳米片为前驱体，经 450 °C 温和拓扑热相变克服 Co/Fe 分相、晶粒长大与二维难以成型三大难题，制得 10–20 nm 小晶粒、79.5 m² g⁻¹ 高比表且具室温铁磁性的单相多孔尖晶石 Co₂.₆₉₈Fe₀.₃₀₂O₄ 纳米片，2 min 去除 95% 刚果红（吸附量 305 mg g⁻¹）并实现快速 Cr(VI) 去除与磁分离回收。
+
+### [5] (2015) 通过调控离子液体中自组装 MnCO₃ 前驱体赋予氧化锰超快吸附能力 [引用 32]
+- **English Title**: Endowing manganese oxide with fast adsorption ability through controlling the manganese carbonate precursor assembled in ionic liquid
+- **Authors**: X. Ge, C. D. Gu*, X. L. Wang, J. P. Tu (First Author: 葛翔)
+- **Journal**: Journal of Colloid and Interface Science (*J. Colloid Interface Sci.*), 2015, 438, 149-158 | **DOI**: 10.1016/j.jcis.2014.09.029
+- **Themes**: 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2015-ge-jcis-mnox-il
+- **Core Contribution**: 首创无表面活性剂、仅需 MnCl₂·4H₂O 与 ChCl/urea（CU）的“一体化”密闭离子热策略，利用 CU 高温分阶段分解引发的溶剂极性与电导率动态衰减调控非经典取向附着结晶，可控获得菱面体 MnCO₃ 介晶、橄榄形多晶组装体及纳米颗粒团聚体；经 300 °C 热转化所得纳米棒/线状 MnOₓ 在室温下仅用 1 min 即可去除 95% 刚果红且 4 次循环无衰减。
+
+### [4] (2015) 基于阴阳离子双水解构筑层状单金属氢氧化物超结构及其增强超级电容储能性能 [被引 82+]
+- **English Title**: Cation–anion double hydrolysis derived layered single metal hydroxide superstructures for boosted supercapacitive energy storage
+- **Authors**: C. D. Gu*, X. Ge, X. L. Wang, J. P. Tu (First Author: C. D. Gu)
+- **Journal**: Journal of Materials Chemistry A (*J. Mater. Chem. A*), 2015, 3(27), 14228-14238 | **DOI**: 10.1039/c5ta03140k
+- **Themes**: 离子热与DES纳米材料合成; 共轭构型与超级电容器自放电调控
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2015-gu-jmca-double-hydrolysis
+- **Core Contribution**: 利用廉价绿色的 NaNCO 与 Ni²⁺/Co²⁺ 在室温水相中的阴阳离子双水解反应，无需任何表面活性剂、模板或加热步骤，仅通过改变蠕动泵加料方向与浓度即可精准组装出 3D 互联多级结构（3D-ICHA）、片上片（SOS）等 α-Ni(OH)₂ 与 α-Co(OH)₂ 超结构，其中 3D-ICHA α-Ni(OH)₂ 比表面积高达 320.2 m² g⁻¹，20,000 次循环容量保持率达 86.2%。
+
+### [3] (2014) 离子热合成扩层间距 CoFe 层状双氢氧化物及其先进电化学储能与催化性能 [被引 114+]
+- **English Title**: Ionothermal synthesis of cobalt iron layered double hydroxides (LDHs) with expanded interlayer spacing as advanced electrochemical materials
+- **Authors**: X. Ge, C. D. Gu*, X. L. Wang, J. P. Tu (First Author: 葛翔)
+- **Journal**: Journal of Materials Chemistry A (*J. Mater. Chem. A*), 2014, 2(40), 17066-17076 | **DOI**: 10.1039/c4ta03789h
+- **Themes**: 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2014-ge-jmca-cofe-ldh-ionothermal
+- **Core Contribution**: 摒弃耗时数天且需惰性保护的传统两步离子交换路线，首次在低成本 ChCl/urea（CU）低共熔溶剂中提出常压高温“两步注水（5 mL + 95 mL）”一步离子热策略，几分钟内即高效合成几乎纯相 11.3 Å 超大 (003) 层间距 CoFe-LDH 纳米片（比表面积 165.2 m² g⁻¹），使赝电容与 OER 析氧电催化活性均较 7.4 Å 常规层间距体系翻倍以上。
+
+### [2] (2014) 介孔 Co₃O₄ 纳米片及其离子热合成类水滑石 α-Co(OH)₂ 前驱体的微结构与电化学行为关联 [被引 88+]
+- **English Title**: Correlation between Microstructure and Electrochemical Behavior of the Mesoporous Co3O4 Sheet and Its Ionothermal Synthesized Hydrotalcite-like α-Co(OH)2 Precursor
+- **Authors**: X. Ge, C. D. Gu*, X. L. Wang, J. P. Tu (First Author: 葛翔)
+- **Journal**: The Journal of Physical Chemistry C (*J. Phys. Chem. C*), 2014, 118, 911-923 | **DOI**: 10.1021/jp411921p
+- **Themes**: 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2014-ge-jpcc-co3o4-ionothermal
+- **Core Contribution**: 利用 ChCl/urea（CU）敞口常压高温注水离子热法在 150–210 °C 精准调控类水滑石 α-Co(OH)₂ 的层间化学与缺陷密度，首次在 210 °C 获得 11.2 Å 超大层间距 α-Co(OH)₂（比电容达 410 F g⁻¹）；其高密度层错缺陷加速 300 °C 退火成核，衍生出由 ~5 nm 超细晶粒构筑的 113.5 m² g⁻¹ 自支撑介孔 Co₃O₄ 纳米片，在储锂中触发低体积变化 CoO 中间相路径，显著提升锂电与超电循环稳定性。
+
+### [1] (2013) 基于氯化胆碱基离子液体普适离子热合成纳米结构镍基储能材料 [被引 74+]
+- **English Title**: A versatile protocol for the ionothermal synthesis of nanostructured nickel compounds as energy storage materials from a choline chloride-based ionic liquid
+- **Authors**: X. Ge, C. D. Gu*, Y. Lu, X. L. Wang, J. P. Tu (First Author: 葛翔)
+- **Journal**: Journal of Materials Chemistry A (*J. Mater. Chem. A*), 2013, 1, 13454-13461 | **DOI**: 10.1039/c3ta13303f
+- **Themes**: 离子热与DES纳米材料合成
+- **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2013-ge-jmca-ni-ionothermal
+- **Core Contribution**: 首次以绿色廉价的生物相容性氯化胆碱/尿素（ChCl/urea, CU）低共熔离子液体溶解 NiCl₂·6H₂O 为单一母液，仅通过切换“密闭加压”与“敞口常压高温注水”两种模式及 300 °C 热解，即可无表面活性剂可控合成开放八面体 Ni(NH₃)₆Cl₂（储氢）、多孔纳米片 NiCl₂（钠电 ZEBRA 电池）、~100 nm 纳米花状 α-Ni(OH)₂ 与高比表介孔 NF-NiO（72.9 m² g⁻¹），其中 NF-NiO 仅需 5 圈即完成活化、2 A g⁻¹ 比电容达 555 F g⁻¹ 且 3000 圈无衰减。
+

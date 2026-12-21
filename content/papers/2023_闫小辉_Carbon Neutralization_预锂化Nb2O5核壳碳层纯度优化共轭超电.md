@@ -23,7 +23,9 @@ methods:
 undergrad_first: false
 citations: 25
 citations_updated: 2026-12-21
-wechat_links: []
+wechat_links:
+  - title: MaterialsViewsChina（Wiley 官方公众号同步）：共轭构型超级电容器中碳包覆层结构改性对自放电的影响
+    url: https://mvc.wiley.cn/research-news/230817-14/
 extra_badges: []
 relations:
   - target: 2023-yan-ael-diffusion-barrier

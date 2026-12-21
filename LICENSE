@@ -1,0 +1,86 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+Academic Non-Commercial License — 署名-非商业性使用-相同方式共享 4.0 国际许可协议（严禁商用）
+
+Copyright (c) 2026 Prof. Xiang Ge's Research Group, College of Materials and Metallurgy, Guizhou University
+版权所有 (c) 2026 贵州大学材料与冶金学院 · 葛翔课题组 (https://github.com/Xiang-Ge-gzu/GRAPH)
+
+================================================================================
+中文摘要说明（非法律替代文本，完整法律条款见下方英文协议与官方链接）
+================================================================================
+
+本项目（GRAPH — Ge-group Research Archive & Publication Hub）中的全部原创内容与源码，
+包括但不限于：
+  - 交互式论文知识图谱网页源码（site/index.html, style.css, app.js 等）
+  - 静态编译与引用刷新自动化脚本（scripts/*.ps1, .github/workflows/*.yml）
+  - 论文中文笔记、结构化梳理、渐进式披露摘要及课题组导师/成员亲笔思考与批注（content/**）
+
+均采用 **署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）** 发布：
+
+1. 【严禁商业用途 / Non-Commercial Only】
+   未经贵州大学葛翔课题组（联系人：葛翔，xge@gzu.edu.cn）事先书面许可，任何个人、机构或企业
+   **均不得将本项目的全部或部分源码、图谱模板、研究笔记、点评内容或衍生数据用于任何商业用途**，
+   包括但不限于：商业销售、付费课程/培训素材、付费知识库/会员墙转载、商业软件集成、商业广告变现、
+   或商业 AI 数据集打包售卖。
+
+2. 【允许非商业学术与个人学习 / Academic & Personal Use Permitted】
+   高校课题组、科研同行、教师与学生可在**非商业性的学术研究、教学展示、个人学习**场景下自由浏览、
+   引用、Fork 或二次改造本知识图谱框架，但必须同时满足以下两项条件：
+   - **署名（Attribution）**：清晰标明原作者为“贵州大学葛翔课题组（Prof. Xiang Ge's Group,
+     Guizhou University）”，并提供指向本仓库的原始链接 `https://github.com/Xiang-Ge-gzu/GRAPH`。
+   - **相同方式共享（ShareAlike）**：基于本项目修改或衍生的作品，必须继续以相同的
+     **CC BY-NC-SA 4.0（非商业）** 许可协议发布，不得剥离“非商业性使用”限制。
+
+3. 【原期刊论文版权声明 / Third-Party Publisher Copyright Notice】
+   本项目仅收录已发表学术论文的元数据、官方 DOI 链接、研究梳理笔记与中英文简介，**不包含任何受版
+   权保护的期刊全文 PDF 文件**。各原发表论文全文及英文原文摘要的版权仍归相应学术出版商（Elsevier、
+   Wiley、ACS、RSC、Springer 等）及论文作者所有，请通过各条目所附官方 DOI 链接访问原文。
+
+4. 【无担保声明 / No Warranty】
+   本项目按“现状”（AS IS）提供，不附带任何明示或默示的担保。
+
+================================================================================
+OFFICIAL LICENSE NOTICE (ENGLISH)
+================================================================================
+
+This work ("GRAPH — Ge-group Research Archive & Publication Hub", including its
+source code, build scripts, templates, curated graph metadata, progressive
+research notes, and group commentary) is licensed under the:
+
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  (CC BY-NC-SA 4.0)
+
+Full legal code:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Human-readable summary:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Under the following terms:
+  - Attribution (BY) — You must give appropriate credit to "Prof. Xiang Ge's
+    Research Group, College of Materials and Metallurgy, Guizhou University",
+    provide a link to this repository (https://github.com/Xiang-Ge-gzu/GRAPH)
+    and to the license, and indicate if changes were made.
+  - NonCommercial (NC) — You may NOT use this material, source code, templates,
+    notes, or derived datasets for commercial purposes of any kind without prior
+    written permission from Prof. Xiang Ge (xge@gzu.edu.cn).
+  - ShareAlike (SA) — If you remix, transform, or build upon the material for
+    non-commercial academic or personal purposes, you must distribute your
+    contributions under the same CC BY-NC-SA 4.0 license as the original.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license permits.
+
+Third-Party Copyright Notice:
+  This repository does NOT host full-text copyrighted publisher PDFs. All
+  published scholarly articles and verbatim publisher abstracts remain the
+  copyright of their respective publishers (Elsevier, Wiley, ACS, RSC, Springer,
+  etc.) and authors, and are linked via official DOI URLs for academic reference.
+
+Disclaimer of Warranties and Limitation of Liability:
+  Unless otherwise separately undertaken by the Licensor, to the extent possible,
+  the Licensor offers the Licensed Material as-is and as-available, and makes no
+  representations or warranties of any kind concerning the Licensed Material,
+  whether express, implied, statutory, or other.
+
+Contact for commercial licensing inquiries or copyright notices:
+  Prof. Xiang Ge (葛翔), College of Materials and Metallurgy, Guizhou University
+  Email: xge@gzu.edu.cn

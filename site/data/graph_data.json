@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-21 22:37:32",
+    "generated_at":  "2026-12-21 23:23:26",
     "repo_url":  "https://github.com/Xiang-Ge-gzu/GRAPH",
     "group_name":  "贵州大学 · 葛翔课题组",
     "xmol_url":  "https://www.x-mol.com/groups/Ge_Xiang/publications",
@@ -39,7 +39,7 @@
     "stats":  {
                   "total":  40,
                   "undergrad_count":  4,
-                  "wechat_count":  3,
+                  "wechat_count":  9,
                   "cited_50_count":  9,
                   "thoughts_count":  0,
                   "cross_domain_count":  8
@@ -223,8 +223,12 @@
                        "cited_50_plus":  false,
                        "wechat_links":  [
                                             {
-                                                "title":  "高分子科学前沿：生物基水凝胶电解质突破高温极限，赋能高性能锌离子储能器件",
+                                                "title":  "高分子科学前沿（腾讯新闻同步）：生物基水凝胶电解质突破高温极限，赋能高性能锌离子储能器件",
                                                 "url":  "https://news.qq.com/rain/a/20251223A01MVX00"
+                                            },
+                                            {
+                                                "title":  "高分子科学前沿（网易订阅同步）：贵州大学葛翔/南京林业大学姚建峰 Angew 生物基水凝胶电解质",
+                                                "url":  "https://www.163.com/dy/article/KHEQ8B0605329TW8.html"
                                             }
                                         ],
                        "has_wechat":  true,
@@ -423,9 +427,12 @@
                        "citations_updated":  "2026-12-21",
                        "cited_50_plus":  false,
                        "wechat_links":  [
-
+                                            {
+                                                "title":  "生物通：基于共轭器件配置抑制钒基钠超级电容器的自放电现象",
+                                                "url":  "https://www.ebiotrade.com/newsf/2026-6/20260609000541012.htm"
+                                            }
                                         ],
-                       "has_wechat":  false,
+                       "has_wechat":  true,
                        "extra_badges":  [
 
                                         ],
@@ -524,9 +531,12 @@
                        "citations_updated":  "2026-12-21",
                        "cited_50_plus":  false,
                        "wechat_links":  [
-
+                                            {
+                                                "title":  "生物通：共轭配置器件揭示超级电容器阴极与阳极的不对称自放电",
+                                                "url":  "https://www.ebiotrade.com/newsf/2026-8/20260823000330854.htm"
+                                            }
                                         ],
-                       "has_wechat":  false,
+                       "has_wechat":  true,
                        "extra_badges":  [
 
                                         ],
@@ -631,9 +641,12 @@
                        "citations_updated":  "2026-12-21",
                        "cited_50_plus":  false,
                        "wechat_links":  [
-
+                                            {
+                                                "title":  "生物通：基于共轭结构超级电容器平台揭示碳涂层复合材料的自放电协同效应",
+                                                "url":  "https://n.ebiotrade.com/newsf/2026-8/20260815083353487.htm"
+                                            }
                                         ],
-                       "has_wechat":  false,
+                       "has_wechat":  true,
                        "extra_badges":  [
 
                                         ],
@@ -1776,9 +1789,12 @@
                        "citations_updated":  "2026-12-21",
                        "cited_50_plus":  false,
                        "wechat_links":  [
-
+                                            {
+                                                "title":  "MaterialsViewsChina（Wiley 官方公众号同步）：共轭构型超级电容器中碳包覆层结构改性对自放电的影响",
+                                                "url":  "https://mvc.wiley.cn/research-news/230817-14/"
+                                            }
                                         ],
-                       "has_wechat":  false,
+                       "has_wechat":  true,
                        "extra_badges":  [
 
                                         ],
@@ -1888,8 +1904,20 @@
                                                 "url":  "https://mm.gzu.edu.cn/2023/0426/c20821a230429/pagem.htm"
                                             },
                                             {
-                                                "title":  "小材科研（公众号同步）：贵州大学葛翔课题组在超级电容器自放电机制研究获进展",
+                                                "title":  "贵州大学研究生院：硕士生闫小辉在《ACS Energy Letters》发表超级电容器自放电研究成果",
+                                                "url":  "https://gs.gzu.edu.cn/2023/0505/c13269a188420/page.htm"
+                                            },
+                                            {
+                                                "title":  "小材科研（搜狐号同步）：贵州大学葛翔课题组在超级电容器自放电机制研究获进展",
                                                 "url":  "https://www.sohu.com/a/675278431_120370286"
+                                            },
+                                            {
+                                                "title":  "网易订阅：贵州大学葛翔课题组在超级电容器自放电机制研究获进展",
+                                                "url":  "https://www.163.com/dy/article/I4KQAPVB05329Y4B.html"
+                                            },
+                                            {
+                                                "title":  "科路得 Canrd（公众号同步）：载流子固相扩散能垒对超级电容器自放电的决定性影响",
+                                                "url":  "https://www.canrd.com/knowledge/%E5%AD%A6%E6%9C%AF%E7%A0%94%E7%A9%B6-2024/%E5%8A%BF%E5%9C%A8%E5%BF%85%E5%BE%97-%E8%B4%B5%E5%B7%9E%E5%A4%A7%E5%AD%A6%E8%91%9B%E7%BF%94%E8%AF%BE%E9%A2%98%E7%BB%84acs-energy-letters%E8%BD%BD%E6%B5%81%E5%AD%90%E5%9B%BA%E7%9B%B8%E6%89%A9%E6%95%A3%E8%83%BD%E5%9E%92%E5%AF%B9%E8%B6%85%E7%BA%A7%E7%94%B5%E5%AE%B9%E5%99%A8%E8%87%AA%E6%94%BE%E7%94%B5%E7%9A%84%E5%86%B3%E5%AE%9A%E6%80%A7%E5%BD%B1%E5%93%8D-389"
                                             }
                                         ],
                        "has_wechat":  true,
@@ -2641,9 +2669,12 @@
                        "citations_updated":  "2026-12-21",
                        "cited_50_plus":  true,
                        "wechat_links":  [
-
+                                            {
+                                                "title":  "AAAS EurekAlert! 国际科技新闻：Closed-loop cobalt recycling from spent lithium-ion batteries based on a DES",
+                                                "url":  "https://www.eurekalert.org/news-releases/956966"
+                                            }
                                         ],
-                       "has_wechat":  false,
+                       "has_wechat":  true,
                        "extra_badges":  [
 
                                         ],
@@ -2964,6 +2995,14 @@
                        "cited_50_plus":  false,
                        "wechat_links":  [
                                             {
+                                                "title":  "贵州大学新闻网：我校教师葛翔在 Advanced Materials 发表柔性电池研究成果",
+                                                "url":  "https://news.gzu.edu.cn/2022/0924/c11066a177551/page.htm"
+                                            },
+                                            {
+                                                "title":  "贵州大学材料与冶金学院：我院葛翔在《Advanced Materials》发表柔性电池研究成果",
+                                                "url":  "http://mm.gzu.edu.cn/2022/0924/c20821a230397/page.htm"
+                                            },
+                                            {
                                                 "title":  "材料牛（公众号同步）：力学梯度电极解决机械柔性-高能量密度不匹配难题",
                                                 "url":  "http://www.cailiaoniu.com/?p=242805"
                                             },
@@ -3078,9 +3117,20 @@
                        "citations_updated":  "2026-12-21",
                        "cited_50_plus":  false,
                        "wechat_links":  [
-
+                                            {
+                                                "title":  "贵州大学研究生院：材料与冶金学院硕士生闫小辉在《Energy Storage Materials》发表重要研究成果",
+                                                "url":  "https://gs.gzu.edu.cn/2021/0507/c13269a151049/page.htm"
+                                            },
+                                            {
+                                                "title":  "搜狐号（公众号同步）：贵州大学葛翔课题组在锂电容体积能量密度研究取得重要进展",
+                                                "url":  "https://www.sohu.com/a/451088865_120370286"
+                                            },
+                                            {
+                                                "title":  "网易订阅：贵州大学葛翔课题组在锂电容体积能量密度研究取得重要进展",
+                                                "url":  "https://www.163.com/dy/article/G31G94GE05329Y4B.html"
+                                            }
                                         ],
-                       "has_wechat":  false,
+                       "has_wechat":  true,
                        "extra_badges":  [
 
                                         ],

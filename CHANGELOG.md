@@ -5,6 +5,38 @@
 
 ---
 
+## [v2.1.0] - 2026-12-21（搜索引擎 SEO + AI 检索优化 GEO 全家桶）
+
+### 中文更新摘要
+- **学者与成果结构化数据（Schema.org JSON-LD）**：自动向 `index.html` 注入 `Person`（贵州大学材料与冶金学院 · 葛翔 / Xiang Ge）+ `sameAs` 跨平台学术身份互认 + 全部 40 篇 `ScholarlyArticle` 结构化图谱，优化 `<title>`、`<meta description>` 与 OpenGraph 分享卡片，大幅提升搜索“贵州大学 葛翔”时的识别权重。
+- **纯静态零 JS 学术全览页（`site/papers.html`）**：每次编译自动生成全部 40 篇论文的中英文标题、摘要、DOI、核心贡献与媒体报道静态页面（顶栏新增 **`学术全览`** 入口，每篇可一键跳回交互图谱），彻底解决纯 JS 画布对搜索引擎和 AI 爬虫“空白”的短板，同时方便同行全文搜索与打印。
+- **AI 知识索引与站点地图**：自动生成面向 ChatGPT / Gemini / DeepSeek / Kimi / 豆包等大模型的 **`site/llms.txt`**，以及供 Google / Bing / 百度提交的 **`site/sitemap.xml`（43 条 URL）** 与 **`site/robots.txt`**，并附带 `<noscript>` 纯语义兜底。
+- **再增 2 篇国际/中文媒体报道（`📰` 增至 9 篇、19 条真实直链）**：补齐 `2022 李太佰 J. Energy Chem.` 的 **AAAS EurekAlert! 国际科技新闻通稿**（同时集齐 `🔥 159 + 📰 + 🔀` 三徽章炫彩流光卡！）及 `2026 樊宇航 J. Power Sources` 的 **生物通**报道。
+- **访客统计国内线路增强**：访问量计数器新增 `cn.vercount.one` 国内镜像作为第一顺位，构成三源自动接力（`cn.vercount.one` → `events.vercount.one` → `busuanzi`）。
+- **新增非商业开源许可协议（`LICENSE`）**：正式采用 **CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0）**，明确声明本项目源码与研究笔记仅限非商业学术交流，严禁任何商业用途，并在 `README.md`、`papers.html` 与 `llms.txt` 同步展示许可声明。
+
+### English Summary
+- **SEO & Schema.org JSON-LD**: Auto-injected structured `Person` (Prof. Xiang Ge, Guizhou University), `sameAs` academic identity graph, and all 40 `ScholarlyArticle` entries into `index.html`, alongside optimized `<title>`, meta tags, OpenGraph cards, and `<noscript>` fallback.
+- **Zero-JS Static Academic Catalog (`site/papers.html`)**: Auto-generated a full static HTML archive of all 40 publications (accessible via the header **学术全览** link) with deep links back into the interactive graph.
+- **AI / Search Crawler Assets**: Auto-generated `site/llms.txt` for LLM/AI search engines plus `site/sitemap.xml` (43 URLs) and `site/robots.txt`.
+- **Media Coverage Expanded to 9 Papers (19 verified URLs)**: Added AAAS EurekAlert! press release for 2022 *J. Energy Chem.* (unlocking a 3-badge prism foil card: `🔥 159 + 📰 + 🔀`) and eBiotrade report for 2026 *J. Power Sources*.
+- **China Visit Counter Fallback**: Added `cn.vercount.one` ahead of `events.vercount.one` and Busuanzi for faster domestic loading.
+- **Non-Commercial License (`LICENSE`)**: Added **CC BY-NC-SA 4.0** bilingual license strictly prohibiting commercial use while permitting non-commercial academic sharing with attribution.
+
+---
+
+## [v2.0.1] - 2026-12-21（补齐媒体/公众号报道 + 自动防缓存机制）
+
+### 中文更新摘要
+- **扩充公众号/媒体报道链接（3 篇 → 7 篇，共 17 条真实直链）**：新增 4 篇论文报道（`2026 郭启会 JES`、`2026 刘雄 JES`、`2023 闫小辉 Carbon Neutralization` Wiley 官方 MaterialsViewsChina、`2021 闫小辉 Energy Storage Mater.` 贵大研究生院/搜狐/网易），并为原有 3 篇补齐贵大新闻网、贵大研究生院、科路得 Canrd 与网易订阅等权威来源。
+- **彻底解决浏览器旧缓存问题**：`scripts/build_site.ps1` 每次编译自动为 `style.css`、`graph_data.js`、`app.js` 附加 `?v=时间戳` 防缓存版本号，推送部署后电脑和微信端即刻刷新，不再受 GitHub Pages 10 分钟旧缓存影响。
+
+### English Summary
+- **Expanded Media/WeChat Links (3 → 7 papers, 17 verified URLs)**: Added verified media coverage for 4 more papers (2026 *J. Energy Storage* ×2, 2023 *Carbon Neutralization* via Wiley MaterialsViewsChina, 2021 *Energy Storage Mater.*) and enriched GZU/media mirrors for 3 existing papers.
+- **Automatic Cache-Busting**: `scripts/build_site.ps1` now stamps `?v=<timestamp>` on CSS/JS/data references in `site/index.html` on every build so browsers load new deployments immediately without manual hard-reloads.
+
+---
+
 ## [v2.0.0] - 2026-12-21（全量 40 篇入库 · 交互与移动端全面升级）
 
 ### 中文更新摘要

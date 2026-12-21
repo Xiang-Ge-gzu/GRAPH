@@ -26,8 +26,14 @@ citations_updated: 2026-12-21
 wechat_links:
   - title: 贵州大学材料与冶金学院：葛翔课题组在《ACS Energy Letters》发表超级电容器自放电机制研究成果
     url: https://mm.gzu.edu.cn/2023/0426/c20821a230429/pagem.htm
-  - title: 小材科研（公众号同步）：贵州大学葛翔课题组在超级电容器自放电机制研究获进展
+  - title: 贵州大学研究生院：硕士生闫小辉在《ACS Energy Letters》发表超级电容器自放电研究成果
+    url: https://gs.gzu.edu.cn/2023/0505/c13269a188420/page.htm
+  - title: 小材科研（搜狐号同步）：贵州大学葛翔课题组在超级电容器自放电机制研究获进展
     url: https://www.sohu.com/a/675278431_120370286
+  - title: 网易订阅：贵州大学葛翔课题组在超级电容器自放电机制研究获进展
+    url: https://www.163.com/dy/article/I4KQAPVB05329Y4B.html
+  - title: 科路得 Canrd（公众号同步）：载流子固相扩散能垒对超级电容器自放电的决定性影响
+    url: https://www.canrd.com/knowledge/%E5%AD%A6%E6%9C%AF%E7%A0%94%E7%A9%B6-2024/%E5%8A%BF%E5%9C%A8%E5%BF%85%E5%BE%97-%E8%B4%B5%E5%B7%9E%E5%A4%A7%E5%AD%A6%E8%91%9B%E7%BF%94%E8%AF%BE%E9%A2%98%E7%BB%84acs-energy-letters%E8%BD%BD%E6%B5%81%E5%AD%90%E5%9B%BA%E7%9B%B8%E6%89%A9%E6%95%A3%E8%83%BD%E5%9E%92%E5%AF%B9%E8%B6%85%E7%BA%A7%E7%94%B5%E5%AE%B9%E5%99%A8%E8%87%AA%E6%94%BE%E7%94%B5%E7%9A%84%E5%86%B3%E5%AE%9A%E6%80%A7%E5%BD%B1%E5%93%8D-389
 extra_badges: []
 relations:
   - target: 2026-guo-jes-asymmetric

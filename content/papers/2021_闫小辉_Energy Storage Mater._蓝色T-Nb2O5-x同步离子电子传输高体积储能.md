@@ -24,7 +24,13 @@ methods:
 undergrad_first: false
 citations: 36
 citations_updated: 2026-12-21
-wechat_links: []
+wechat_links:
+  - title: 贵州大学研究生院：材料与冶金学院硕士生闫小辉在《Energy Storage Materials》发表重要研究成果
+    url: https://gs.gzu.edu.cn/2021/0507/c13269a151049/page.htm
+  - title: 搜狐号（公众号同步）：贵州大学葛翔课题组在锂电容体积能量密度研究取得重要进展
+    url: https://www.sohu.com/a/451088865_120370286
+  - title: 网易订阅：贵州大学葛翔课题组在锂电容体积能量密度研究取得重要进展
+    url: https://www.163.com/dy/article/G31G94GE05329Y4B.html
 extra_badges: []
 relations:
   - target: 2018-ge-cej-continuous-phase

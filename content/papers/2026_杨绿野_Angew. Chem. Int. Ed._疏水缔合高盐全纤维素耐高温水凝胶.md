@@ -24,8 +24,10 @@ undergrad_first: false
 citations: 22
 citations_updated: 2026-12-21
 wechat_links:
-  - title: 高分子科学前沿：生物基水凝胶电解质突破高温极限，赋能高性能锌离子储能器件
+  - title: 高分子科学前沿（腾讯新闻同步）：生物基水凝胶电解质突破高温极限，赋能高性能锌离子储能器件
     url: https://news.qq.com/rain/a/20251223A01MVX00
+  - title: 高分子科学前沿（网易订阅同步）：贵州大学葛翔/南京林业大学姚建峰 Angew 生物基水凝胶电解质
+    url: https://www.163.com/dy/article/KHEQ8B0605329TW8.html
 extra_badges: []
 relations:
   - target: 2022-ge-am-mechano-graded

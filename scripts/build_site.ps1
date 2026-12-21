@@ -7,7 +7,8 @@
 [CmdletBinding()]
 param(
     [string]$RepoUrl = "https://github.com/Xiang-Ge-gzu/GRAPH",
-    [string]$Branch = "main"
+    [string]$Branch = "main",
+    [string]$SiteUrl = "https://xiang-ge-gzu.github.io/GRAPH"
 )
 
 Set-StrictMode -Version Latest
@@ -412,7 +413,323 @@ $jsPath = Join-Path $outputDataDir "graph_data.js"
 [System.IO.File]::WriteAllText($jsonPath, $json, $utf8NoBom)
 [System.IO.File]::WriteAllText($jsPath, "window.PAPER_GRAPH_DATA = $json;`n", $utf8NoBom)
 
-Write-Output "Built paper graph successfully!"
+# ==================== SEO + AI Search (GEO) Auto-Generators ====================
+function Html-Enc([string]$s) {
+    if ([string]::IsNullOrEmpty($s)) { return "" }
+    return [System.Net.WebUtility]::HtmlEncode($s)
+}
+
+function Splice-MarkerBlock([string]$text, [string]$startMarker, [string]$endMarker, [string]$innerContent) {
+    $i1 = $text.IndexOf($startMarker)
+    $i2 = $text.IndexOf($endMarker)
+    if ($i1 -lt 0 -or $i2 -lt 0 -or $i2 -le $i1) { return $text }
+    $prefix = $text.Substring(0, $i1 + $startMarker.Length)
+    $suffix = $text.Substring($i2)
+    return $prefix + "`n" + $innerContent + "`n  " + $suffix
+}
+
+$baseSiteUrl = $SiteUrl.TrimEnd('/')
+$todayIso = (Get-Date).ToString("yyyy-MM-dd")
+$papersSortedDesc = @($papers | Sort-Object @{Expression = { $_.year }; Descending = $true}, @{Expression = { $_.id }; Ascending = $true})
+$siteDir = Join-Path $siteRoot "site"
+
+# 1. Build Schema.org JSON-LD (Person: 葛翔 + Organization: 贵州大学 + ItemList of all ScholarlyArticles)
+$articleItems = @()
+$posIdx = 1
+foreach ($p in $papersSortedDesc) {
+    $paperDeepUrl = "$baseSiteUrl/?paper=$([System.Uri]::EscapeDataString($p.id))"
+    $authorList = @($p.authors -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" } | ForEach-Object {
+        [ordered]@{ "@type" = "Person"; name = $_ }
+    })
+    $artObj = [ordered]@{
+        "@type" = "ListItem"
+        position = $posIdx
+        item = [ordered]@{
+            "@type" = "ScholarlyArticle"
+            headline = $p.title
+            alternativeHeadline = $p.title_zh
+            datePublished = [string]$p.year
+            author = $authorList
+            isPartOf = [ordered]@{
+                "@type" = "Periodical"
+                name = $p.journal
+            }
+            identifier = $(if ($p.doi) { "https://doi.org/$($p.doi)" } else { $paperDeepUrl })
+            url = $paperDeepUrl
+            sameAs = $p.url
+            keywords = (@($p.themes) + @($p.materials) + @($p.methods)) -join ", "
+            abstract = $(if ($p.abstract_zh) { $p.abstract_zh } else { $p.one_liner })
+        }
+    }
+    $articleItems += $artObj
+    $posIdx++
+}
+
+$jsonLdObj = [ordered]@{
+    "@context" = "https://schema.org"
+    "@graph" = @(
+        [ordered]@{
+            "@type" = "Person"
+            "@id" = "$baseSiteUrl/#xiang-ge"
+            name = "葛翔"
+            alternateName = @("Xiang Ge", "Ge Xiang", "Prof. Xiang Ge", "贵州大学葛翔")
+            jobTitle = "副教授 / 博士 / 硕士生导师"
+            affiliation = [ordered]@{
+                "@type" = "Organization"
+                name = "贵州大学材料与冶金学院"
+                alternateName = "College of Materials and Metallurgy, Guizhou University"
+                url = "https://mm.gzu.edu.cn/"
+            }
+            url = "$baseSiteUrl/"
+            sameAs = @(
+                "https://www.x-mol.com/groups/Ge_Xiang/publications",
+                "https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en",
+                "https://www.researchgate.net/profile/Xiang_Ge",
+                "https://orcid.org/0000-0001-7932-5606",
+                $RepoUrl
+            )
+            knowsAbout = @(
+                "超级电容器自放电", "共轭构型超级电容器", "废旧锂离子电池绿色回收",
+                "柔性储能器件", "水凝胶电解质", "深共熔溶剂 (DES)", "离子热合成",
+                "Supercapacitor Self-Discharge", "Conjugated Supercapacitors",
+                "Green Recycling of Spent Lithium-Ion Batteries", "Flexible Energy Storage",
+                "Hydrogel Electrolytes", "Deep Eutectic Solvents"
+            )
+        },
+        [ordered]@{
+            "@type" = "WebSite"
+            "@id" = "$baseSiteUrl/#website"
+            name = "GRAPH · 贵州大学葛翔课题组论文知识图谱"
+            alternateName = "Ge-group Research Archive & Publication Hub"
+            url = "$baseSiteUrl/"
+            inLanguage = @("zh-CN", "en")
+            publisher = [ordered]@{ "@id" = "$baseSiteUrl/#xiang-ge" }
+        },
+        [ordered]@{
+            "@type" = "ItemList"
+            name = "贵州大学葛翔课题组已发表论文列表（共 $($papersSortedDesc.Count) 篇）"
+            numberOfItems = $papersSortedDesc.Count
+            itemListElement = $articleItems
+        }
+    )
+}
+$jsonLdStr = ($jsonLdObj | ConvertTo-Json -Depth 12) -replace '</', '<\/'
+$jsonLdTag = "  <script type=`"application/ld+json`">`n$jsonLdStr`n  </script>"
+
+# 2. Build clean semantic <noscript> summary for non-JS crawlers on index.html
+$nsSb = New-Object System.Text.StringBuilder
+[void]$nsSb.AppendLine('  <noscript>')
+[void]$nsSb.AppendLine('    <main style="max-width:960px;margin:24px auto;padding:0 18px;font-family:sans-serif;line-height:1.7;color:#0f172a">')
+[void]$nsSb.AppendLine("      <h1>贵州大学葛翔课题组论文知识图谱（GRAPH · 共 $($papersSortedDesc.Count) 篇）</h1>")
+[void]$nsSb.AppendLine('      <p>贵州大学材料与冶金学院葛翔（Xiang Ge, Guizhou University）课题组官方学术成果档案，涵盖共轭构型与超级电容器自放电调控、废旧锂电池绿色回收与浸出液循环、柔性储能器件与凝胶电解质、离子热与 DES 纳米材料合成四大方向。</p>')
+[void]$nsSb.AppendLine('      <p><a href="./papers.html">查看全部 40 篇论文完整静态学术全览页</a> · <a href="./llms.txt">查看 AI/LLM 纯文本知识索引 (llms.txt)</a> · <a href="https://www.x-mol.com/groups/Ge_Xiang/publications">X-MOL 课题组主页</a></p>')
+[void]$nsSb.AppendLine('      <ol>')
+foreach ($p in $papersSortedDesc) {
+    $href = "./index.html?paper=$([System.Uri]::EscapeDataString($p.id))"
+    [void]$nsSb.AppendLine("        <li><strong>[$(Html-Enc $p.year)] $(Html-Enc $p.first_author_zh) · $(Html-Enc $p.journal_abbr)</strong> — <a href=`"$href`">$(Html-Enc $p.title)</a>（$(Html-Enc $p.title_zh)）</li>")
+}
+[void]$nsSb.AppendLine('      </ol>')
+[void]$nsSb.AppendLine('    </main>')
+[void]$nsSb.AppendLine('  </noscript>')
+$noscriptBlock = $nsSb.ToString().TrimEnd()
+
+# 3. Update site/index.html (cache-busting ?v= + JSON-LD + <noscript>)
+$indexPath = Join-Path $siteDir "index.html"
+if (Test-Path -LiteralPath $indexPath) {
+    $ver = (Get-Date).ToString("yyyyMMddHHmmss")
+    $idxHtml = [System.IO.File]::ReadAllText($indexPath, [System.Text.Encoding]::UTF8)
+    $idxHtml = [regex]::Replace($idxHtml, '(href="\./style\.css)(\?v=[^"]*)?(")', "`$1?v=$ver`$3")
+    $idxHtml = [regex]::Replace($idxHtml, '(src="\./data/graph_data\.js)(\?v=[^"]*)?(")', "`$1?v=$ver`$3")
+    $idxHtml = [regex]::Replace($idxHtml, '(src="\./app\.js)(\?v=[^"]*)?(")', "`$1?v=$ver`$3")
+    $idxHtml = Splice-MarkerBlock $idxHtml "<!-- SEO_JSONLD_START -->" "<!-- SEO_JSONLD_END -->" $jsonLdTag
+    $idxHtml = Splice-MarkerBlock $idxHtml "<!-- SEO_NOSCRIPT_START -->" "<!-- SEO_NOSCRIPT_END -->" $noscriptBlock
+    [System.IO.File]::WriteAllText($indexPath, $idxHtml, $utf8NoBom)
+}
+
+# 4. Generate pure-static zero-JS complete academic catalog: site/papers.html
+$catSb = New-Object System.Text.StringBuilder
+[void]$catSb.AppendLine('<!DOCTYPE html>')
+[void]$catSb.AppendLine('<html lang="zh-CN">')
+[void]$catSb.AppendLine('<head>')
+[void]$catSb.AppendLine('  <meta charset="UTF-8" />')
+[void]$catSb.AppendLine('  <meta name="viewport" content="width=device-width, initial-scale=1.0" />')
+[void]$catSb.AppendLine("  <title>贵州大学葛翔课题组全部论文目录与中英文摘要（共 $($papersSortedDesc.Count) 篇）| GRAPH · Xiang Ge, Guizhou University</title>")
+[void]$catSb.AppendLine("  <meta name=`"description`" content=`"贵州大学材料与冶金学院葛翔（Xiang Ge）课题组全部 $($papersSortedDesc.Count) 篇学术论文完整静态档案（2013–2026），包含中英文标题、DOI、中英文摘要、实验结论、研究主题分类与媒体报道链接。`" />")
+[void]$catSb.AppendLine('  <meta name="keywords" content="贵州大学,葛翔,Xiang Ge,Guizhou University,论文列表,超级电容器自放电,共轭构型,废旧锂电池绿色回收,深共熔溶剂,DES,柔性储能器件,全纤维素水凝胶" />')
+[void]$catSb.AppendLine('  <meta name="robots" content="index, follow" />')
+[void]$catSb.AppendLine("  <link rel=`"canonical`" href=`"$baseSiteUrl/papers.html`" />")
+[void]$catSb.AppendLine("  <script type=`"application/ld+json`">")
+[void]$catSb.AppendLine($jsonLdStr)
+[void]$catSb.AppendLine('  </script>')
+[void]$catSb.AppendLine('  <style>')
+[void]$catSb.AppendLine('    body{margin:0;background:#f4f7fb;color:#0f172a;font-family:"PingFang SC","Microsoft YaHei UI",-apple-system,sans-serif;line-height:1.7;}')
+[void]$catSb.AppendLine('    .wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px;}')
+[void]$catSb.AppendLine('    .hero{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px 26px;margin-bottom:20px;box-shadow:0 4px 14px rgba(15,23,42,.05);}')
+[void]$catSb.AppendLine('    .hero h1{margin:0 0 8px;font-size:22px;color:#0f172a;}')
+[void]$catSb.AppendLine('    .hero p{margin:6px 0;font-size:14px;color:#475569;}')
+[void]$catSb.AppendLine('    .nav-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}')
+[void]$catSb.AppendLine('    .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #cbd5e1;color:#1e293b;background:#fff;}')
+[void]$catSb.AppendLine('    .btn-primary{background:#2563eb;border-color:#1d4ed8;color:#fff;}')
+[void]$catSb.AppendLine('    .themes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px;}')
+[void]$catSb.AppendLine('    .theme-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;color:#1e293b;}')
+[void]$catSb.AppendLine('    .paper{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 22px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.04);}')
+[void]$catSb.AppendLine('    .p-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-bottom:6px;}')
+[void]$catSb.AppendLine('    .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;background:#f1f5f9;color:#334155;}')
+[void]$catSb.AppendLine('    .pill-fire{background:#fff1f2;color:#be123c;} .pill-ug{background:#f5f3ff;color:#6d28d9;} .pill-wc{background:#f0fdf4;color:#15803d;} .pill-th{background:#eff6ff;color:#1d4ed8;} .pill-gold{background:#fffbeb;color:#92400e;}')
+[void]$catSb.AppendLine('    .paper h2{margin:4px 0;font-size:16.5px;color:#0f172a;line-height:1.4;}')
+[void]$catSb.AppendLine('    .en-title{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;color:#334155;font-weight:600;}')
+[void]$catSb.AppendLine('    .cite{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;color:#475569;margin-bottom:8px;}')
+[void]$catSb.AppendLine('    .one{background:#f8fafc;border-left:3px solid #2563eb;padding:7px 11px;border-radius:0 8px 8px 0;font-size:13.5px;margin:8px 0;}')
+[void]$catSb.AppendLine('    .thoughts{background:#fffbeb;border-left:3px solid #f59e0b;padding:8px 12px;border-radius:0 8px 8px 0;font-size:13.5px;margin:8px 0;color:#78350f;}')
+[void]$catSb.AppendLine('    .abs{font-size:13.5px;color:#334155;margin:8px 0;}')
+[void]$catSb.AppendLine('    .abs-en{font-family:Georgia,"Times New Roman",serif;font-size:12.5px;color:#64748b;margin:6px 0;}')
+[void]$catSb.AppendLine('    .p-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12.5px;}')
+[void]$catSb.AppendLine('    .p-links a{color:#1d4ed8;text-decoration:none;font-weight:700;} .p-links a:hover{text-decoration:underline;}')
+[void]$catSb.AppendLine('  </style>')
+[void]$catSb.AppendLine('</head>')
+[void]$catSb.AppendLine('<body>')
+[void]$catSb.AppendLine('  <div class="wrap">')
+[void]$catSb.AppendLine('    <header class="hero">')
+[void]$catSb.AppendLine("      <h1>贵州大学葛翔课题组 · 学术论文全览档案（共 $($papersSortedDesc.Count) 篇，2013–2026）</h1>")
+[void]$catSb.AppendLine('      <p><strong>课题组负责人</strong>：葛翔（Xiang Ge），贵州大学材料与冶金学院副教授、博士、硕士生导师（College of Materials and Metallurgy, Guizhou University）。本页为 <strong>GRAPH（Ge-group Research Archive &amp; Publication Hub）</strong> 的纯静态全文索引版，便于学术检索、打印及 AI 知识抓取。</p>')
+[void]$catSb.AppendLine('      <div class="nav-row">')
+[void]$catSb.AppendLine('        <a class="btn btn-primary" href="./index.html">🎯 返回交互式论文关系图谱 (GRAPH)</a>')
+[void]$catSb.AppendLine('        <a class="btn" href="./llms.txt">🤖 AI/LLM 知识索引 (llms.txt)</a>')
+[void]$catSb.AppendLine('        <a class="btn" href="https://www.x-mol.com/groups/Ge_Xiang/publications" target="_blank" rel="noopener">X-MOL 主页</a>')
+[void]$catSb.AppendLine('        <a class="btn" href="https://scholar.google.com/citations?user=2LnFS74AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>')
+[void]$catSb.AppendLine('        <a class="btn" href="https://orcid.org/0000-0001-7932-5606" target="_blank" rel="noopener">ORCID</a>')
+[void]$catSb.AppendLine("        <a class=`"btn`" href=`"$(Html-Enc $RepoUrl)`" target=`"_blank`" rel=`"noopener`">GitHub 仓库</a>")
+[void]$catSb.AppendLine('      </div>')
+[void]$catSb.AppendLine('      <div class="themes-grid">')
+foreach ($th in $themesDef) {
+    $tc = @($papersSortedDesc | Where-Object { $_.themes -contains $th.id }).Count
+    [void]$catSb.AppendLine("        <div class=`"theme-box`" style=`"border-left:4px solid $($th.color)`">$(Html-Enc $th.id)（$tc 篇）</div>")
+}
+[void]$catSb.AppendLine('      </div>')
+[void]$catSb.AppendLine('    </header>')
+[void]$catSb.AppendLine('    <main>')
+
+$numIdx = $papersSortedDesc.Count
+foreach ($p in $papersSortedDesc) {
+    $deepUrl = "./index.html?paper=$([System.Uri]::EscapeDataString($p.id))"
+    $authorsHtml = [regex]::Replace((Html-Enc $p.authors), '(X\.\s*Ge\*?|Ge,\s*X\.\*?)', '<strong><u>$1</u></strong>')
+    [void]$catSb.AppendLine("      <article class=`"paper`" id=`"$(Html-Enc $p.id)`">")
+    [void]$catSb.AppendLine('        <div class="p-meta">')
+    [void]$catSb.AppendLine("          <span class=`"pill`">[$numIdx] $(Html-Enc $p.year) · $(Html-Enc $p.journal_abbr)</span>")
+    [void]$catSb.AppendLine("          <span class=`"pill`">一作：$(Html-Enc $p.first_author_zh)</span>")
+    if ($p.has_author_thoughts) { [void]$catSb.AppendLine('          <span class="pill pill-gold">✍️ 课题组亲笔点评</span>') }
+    if ($p.undergrad_first) { [void]$catSb.AppendLine('          <span class="pill pill-ug">🎓 本科生一作</span>') }
+    if ($p.cited_50_plus) { [void]$catSb.AppendLine("          <span class=`"pill pill-fire`">🔥 被引 $($p.citations)+</span>") }
+    elseif ($p.citations -gt 0) { [void]$catSb.AppendLine("          <span class=`"pill`">📈 引用 $($p.citations)</span>") }
+    if ($p.has_wechat) { [void]$catSb.AppendLine("          <span class=`"pill pill-wc`">📰 媒体报道 ×$($p.wechat_links.Count)</span>") }
+    foreach ($th in $p.themes) { [void]$catSb.AppendLine("          <span class=`"pill pill-th`">$(Html-Enc $th)</span>") }
+    [void]$catSb.AppendLine('        </div>')
+    [void]$catSb.AppendLine("        <h2>$(Html-Enc $p.title_zh)</h2>")
+    [void]$catSb.AppendLine("        <p class=`"en-title`">$(Html-Enc $p.title)</p>")
+    [void]$catSb.AppendLine("        <div class=`"cite`">$authorsHtml, <strong><em>$(Html-Enc $p.journal_abbr)</em></strong>, $(Html-Enc $p.year), $(Html-Enc $p.volume_pages). DOI: $(Html-Enc $p.doi)</div>")
+    if ($p.has_author_thoughts) {
+        [void]$catSb.AppendLine('        <div class="thoughts"><strong>✍️ 课题组亲笔思考：</strong>')
+        foreach ($t in $p.author_thoughts) {
+            [void]$catSb.AppendLine("          <div><strong>$(Html-Enc $t.role) · $(Html-Enc $t.author)</strong>（$(Html-Enc $t.date)）：$(Html-Enc $t.text)</div>")
+        }
+        [void]$catSb.AppendLine('        </div>')
+    }
+    if ($p.one_liner) { [void]$catSb.AppendLine("        <div class=`"one`"><strong>📌 核心贡献：</strong>$(Html-Enc $p.one_liner)</div>") }
+    if ($p.abstract_zh) { [void]$catSb.AppendLine("        <p class=`"abs`"><strong>中文摘要：</strong>$(Html-Enc $p.abstract_zh)</p>") }
+    if ($p.abstract_en) { [void]$catSb.AppendLine("        <p class=`"abs-en`"><strong>Abstract:</strong> $(Html-Enc $p.abstract_en)</p>") }
+    [void]$catSb.AppendLine('        <div class="p-links">')
+    [void]$catSb.AppendLine("          <a href=`"$deepUrl`">🎯 在交互图谱中定位此论文 ↗</a>")
+    if ($p.url) { [void]$catSb.AppendLine("          <a href=`"$(Html-Enc $p.url)`" target=`"_blank`" rel=`"noopener`">🔗 原文 DOI ↗</a>") }
+    foreach ($wl in $p.wechat_links) {
+        [void]$catSb.AppendLine("          <a href=`"$(Html-Enc $wl.url)`" target=`"_blank`" rel=`"noopener`">📰 $(Html-Enc $wl.title) ↗</a>")
+    }
+    [void]$catSb.AppendLine('        </div>')
+    [void]$catSb.AppendLine('      </article>')
+    $numIdx--
+}
+[void]$catSb.AppendLine('    </main>')
+[void]$catSb.AppendLine("    <footer style=`"margin-top:26px;padding:16px 20px;text-align:center;font-size:12.5px;color:#64748b;border-top:1px solid #e2e8f0`">© 2026 贵州大学材料与冶金学院 · 葛翔课题组（Prof. Xiang Ge's Group, Guizhou University） · 本项目采用 <a href=`"$(Html-Enc $RepoUrl)/blob/main/LICENSE`" target=`"_blank`" rel=`"noopener`" style=`"color:#1d4ed8;font-weight:700;text-decoration:none`">CC BY-NC-SA 4.0 非商业学术许可（严禁商用）</a></footer>")
+[void]$catSb.AppendLine('  </div>')
+[void]$catSb.AppendLine('</body>')
+[void]$catSb.AppendLine('</html>')
+[System.IO.File]::WriteAllText((Join-Path $siteDir "papers.html"), $catSb.ToString(), $utf8NoBom)
+
+# 5. Generate site/llms.txt (AI / LLM-native structured Markdown archive)
+$llmSb = New-Object System.Text.StringBuilder
+[void]$llmSb.AppendLine("# 贵州大学葛翔课题组 — GRAPH (Ge-group Research Archive & Publication Hub)")
+[void]$llmSb.AppendLine("")
+[void]$llmSb.AppendLine("> 贵州大学材料与冶金学院葛翔（Xiang Ge, College of Materials and Metallurgy, Guizhou University）课题组官方论文知识图谱与学术档案库。完整收录 2013–2026 年共 $($papersSortedDesc.Count) 篇代表性学术论文。")
+[void]$llmSb.AppendLine("")
+[void]$llmSb.AppendLine("## 官方入口 / Official Links")
+[void]$llmSb.AppendLine("- 交互式论文知识图谱 (Interactive Knowledge Graph): $baseSiteUrl/")
+[void]$llmSb.AppendLine("- 纯静态完整论文目录 (Static Full Catalog): $baseSiteUrl/papers.html")
+[void]$llmSb.AppendLine("- X-MOL 课题组主页: https://www.x-mol.com/groups/Ge_Xiang/publications")
+[void]$llmSb.AppendLine("- Google Scholar: https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en")
+[void]$llmSb.AppendLine("- ORCID: https://orcid.org/0000-0001-7932-5606")
+[void]$llmSb.AppendLine("- ResearchGate: https://www.researchgate.net/profile/Xiang_Ge")
+[void]$llmSb.AppendLine("- GitHub Repository: $RepoUrl")
+[void]$llmSb.AppendLine("- License: CC BY-NC-SA 4.0 (Non-Commercial Academic Use Only / 严禁商用 — $RepoUrl/blob/main/LICENSE)")
+[void]$llmSb.AppendLine("")
+[void]$llmSb.AppendLine("## 四大核心研究方向 / Core Research Themes")
+foreach ($th in $themesDef) {
+    $tc = @($papersSortedDesc | Where-Object { $_.themes -contains $th.id }).Count
+    [void]$llmSb.AppendLine("- **$($th.id)**（涉及 $tc 篇论文）")
+}
+[void]$llmSb.AppendLine("")
+[void]$llmSb.AppendLine("## 全部 $($papersSortedDesc.Count) 篇学术论文 / Complete Publications List ($todayIso)")
+[void]$llmSb.AppendLine("")
+$i = $papersSortedDesc.Count
+foreach ($p in $papersSortedDesc) {
+    $deepUrl = "$baseSiteUrl/?paper=$([System.Uri]::EscapeDataString($p.id))"
+    $flags = @()
+    if ($p.undergrad_first) { $flags += "本科生一作" }
+    if ($p.cited_50_plus) { $flags += "被引 $($p.citations)+" } elseif ($p.citations -gt 0) { $flags += "引用 $($p.citations)" }
+    if ($p.has_wechat) { $flags += "媒体报道×$($p.wechat_links.Count)" }
+    $flagStr = if ($flags.Count -gt 0) { " [" + ($flags -join " | ") + "]" } else { "" }
+    [void]$llmSb.AppendLine("### [$i] ($($p.year)) $($p.title_zh)$flagStr")
+    [void]$llmSb.AppendLine("- **English Title**: $($p.title)")
+    [void]$llmSb.AppendLine("- **Authors**: $($p.authors) (First Author: $($p.first_author_zh))")
+    [void]$llmSb.AppendLine("- **Journal**: $($p.journal) (*$($p.journal_abbr)*), $($p.year), $($p.volume_pages) | **DOI**: $($p.doi)")
+    [void]$llmSb.AppendLine("- **Themes**: $($p.themes -join '; ')")
+    [void]$llmSb.AppendLine("- **Graph Link**: $deepUrl")
+    if ($p.one_liner) { [void]$llmSb.AppendLine("- **Core Contribution**: $($p.one_liner)") }
+    if ($p.has_author_thoughts) {
+        foreach ($t in $p.author_thoughts) {
+            [void]$llmSb.AppendLine("- **Group Insight ($($t.role) · $($t.author))**: $($t.text)")
+        }
+    }
+    if ($p.has_wechat) {
+        $mStr = ($p.wechat_links | ForEach-Object { "[$($_.title)]($($_.url))" }) -join " ; "
+        [void]$llmSb.AppendLine("- **Media Coverage**: $mStr")
+    }
+    [void]$llmSb.AppendLine("")
+    $i--
+}
+[System.IO.File]::WriteAllText((Join-Path $siteDir "llms.txt"), $llmSb.ToString(), $utf8NoBom)
+
+# 6. Generate site/robots.txt and site/sitemap.xml
+$robotsTxt = @"
+User-agent: *
+Allow: /
+
+Sitemap: $baseSiteUrl/sitemap.xml
+"@
+[System.IO.File]::WriteAllText((Join-Path $siteDir "robots.txt"), $robotsTxt, $utf8NoBom)
+
+$smSb = New-Object System.Text.StringBuilder
+[void]$smSb.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
+[void]$smSb.AppendLine('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+[void]$smSb.AppendLine("  <url><loc>$baseSiteUrl/</loc><lastmod>$todayIso</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>")
+[void]$smSb.AppendLine("  <url><loc>$baseSiteUrl/papers.html</loc><lastmod>$todayIso</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
+[void]$smSb.AppendLine("  <url><loc>$baseSiteUrl/llms.txt</loc><lastmod>$todayIso</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
+foreach ($p in $papersSortedDesc) {
+    $loc = "$baseSiteUrl/?paper=$([System.Uri]::EscapeDataString($p.id))"
+    [void]$smSb.AppendLine("  <url><loc>$(Html-Enc $loc)</loc><lastmod>$todayIso</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>")
+}
+[void]$smSb.AppendLine('</urlset>')
+[System.IO.File]::WriteAllText((Join-Path $siteDir "sitemap.xml"), $smSb.ToString(), $utf8NoBom)
+
+Write-Output "Built paper graph + SEO/GEO assets (index.html JSON-LD, papers.html, llms.txt, sitemap.xml, robots.txt) successfully!"
 Write-Output "  Papers: $($stats.total) (Cross-domain: $($stats.cross_domain_count), Undergrad: $($stats.undergrad_count), Cited50+: $($stats.cited_50_count), WeChat: $($stats.wechat_count), Thoughts: $($stats.thoughts_count))"
 Write-Output "  Edges:  $($edges.Count)"
 Write-Output "  Output: $jsPath"

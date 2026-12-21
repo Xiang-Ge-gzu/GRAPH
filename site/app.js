@@ -1504,7 +1504,13 @@
     if (!pill || !pvEl) return;
 
     let revealed = false;
-    let fallbackTried = false;
+    const sources = [
+      'https://cn.vercount.one/js',
+      'https://events.vercount.one/js',
+      'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js'
+    ];
+    let srcIdx = 0;
+
     const revealIfReady = () => {
       const txt = (pvEl.textContent || '').trim();
       if (/^\d+$/.test(txt) && Number(txt) > 0) {
@@ -1520,28 +1526,20 @@
     });
     observer.observe(pvEl, { childList: true, characterData: true, subtree: true });
 
-    const loadScript = (src, onError) => {
+    const tryNextSource = () => {
+      if (revealed || srcIdx >= sources.length) return;
+      const curIdx = srcIdx++;
       const s = document.createElement('script');
-      s.src = src;
+      s.src = sources[curIdx];
       s.async = true;
-      if (onError) s.onerror = onError;
+      s.onerror = () => tryNextSource();
       document.body.appendChild(s);
-    };
-
-    const tryFallback = () => {
-      if (revealed || fallbackTried) return;
-      fallbackTried = true;
-      loadScript('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');
-    };
-
-    const start = () => {
-      loadScript('https://events.vercount.one/js', tryFallback);
       setTimeout(() => {
-        if (!revealIfReady()) tryFallback();
-      }, 4500);
+        if (!revealIfReady() && srcIdx === curIdx + 1) tryNextSource();
+      }, 3200);
     };
 
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, { once: true });
+    if (document.readyState === 'complete') tryNextSource();
+    else window.addEventListener('load', tryNextSource, { once: true });
   })();
 })();

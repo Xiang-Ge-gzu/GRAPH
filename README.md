@@ -20,6 +20,7 @@
 | 🇬🇧 **[English Section: Guide & Overview](#english-section)** | Advisor/Student annotation steps & English project overview |
 | 📝 **[更新日志 / Changelog](#changelog)** | 查看每次推送的重要版本更新记录（[完整 CHANGELOG.md](./CHANGELOG.md)） |
 | 📁 **[仓库结构 / Repository Layout](#repo-layout)** | 笔记目录、静态网页、自动编译与半年引用刷新脚本说明 |
+| ⚖️ **[许可协议 / License（严禁商用）](#license)** | `CC BY-NC-SA 4.0` 非商业学术许可说明（[查看 LICENSE](./LICENSE)） |
 | 🏫 **学术主页 / Profiles** | [X-MOL 课题组主页](https://www.x-mol.com/groups/Ge_Xiang/publications) · [Google Scholar](https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en) · [ResearchGate](https://www.researchgate.net/profile/Xiang_Ge) · [ORCID](https://orcid.org/0000-0001-7932-5606) |
 
 ---
@@ -119,6 +120,10 @@
 
 > 查看全部历史详细变更请打开 👉 **[CHANGELOG.md](./CHANGELOG.md)**
 
+- **`v2.1.0` (2026-12-21)** — **搜索引擎 SEO + AI 检索优化 & 媒体报道扩至 9 篇 / SEO & GEO Suite + 9 Media-Featured Papers**
+  - 编译脚本全自动生成 **Schema.org JSON-LD 学者与 40 篇论文结构化图谱**、纯静态 **`papers.html`（顶栏新增「学术全览」）**、面向 AI 搜索的 **`llms.txt`**、`sitemap.xml` 与 `robots.txt`；再补齐 `2022 J. Energy Chem.` AAAS EurekAlert! 与 `2026 J. Power Sources` 生物通报道（累计 **9 篇、19 条报道直链**）；访客计数器升级为含 `cn.vercount.one` 国内优先的三源接力。
+- **`v2.0.1` (2026-12-21)** — **媒体报道扩容 & 自动防缓存 / Expanded Media Links & Cache-Busting**
+  - `📰 公众号 / 媒体报道` 论文由 3 篇扩充至 **7 篇（共 17 条真实报道直链）**，并新增编译期 `?v=时间戳` 防缓存机制，推送后无需强刷即刻生效。
 - **`v2.0.0` (2026-12-21)** — **全量 40 篇入库与全面升级 / Full 40-Paper Release & Engine Upgrade**
   - 精读补齐剩余 31 篇 PDF（全量 **40 篇**、**83 条**演进脉络、**8 篇**跨领域桥梁）；实时拉取 Crossref / OpenAlex / Semantic Scholar 引用数并自动点亮 **9 篇 `🔥 被引 50+`**。
   - 移除顶部重复徽章，将**底部徽章栏升级为直接可点击的一键筛选条**；升级 40 篇动态大圆圈、材料/方法 3 列矩阵与 **`🔗 连线：智能降噪 / 全部显示`** 开关。
@@ -141,7 +146,10 @@ GRAPH/
 │   ├── _templates/                  # 渐进式披露 Markdown 笔记模板
 │   └── papers/                      # 全部 40 篇论文 Obsidian 笔记（与本地 E:\个人知识库 联接）
 ├── site/                            # 纯静态交互图谱网页（零外部 CDN，桌面 + 移动端自适应）
-│   ├── index.html / style.css / app.js
+│   ├── index.html / style.css / app.js   # 交互式图谱 + 自动注入 Schema.org JSON-LD & <noscript>
+│   ├── papers.html                  # 自动生成的 40 篇纯静态零 JS 学术全览页（SEO/打印友好）
+│   ├── llms.txt                     # 自动生成的 AI / 大模型检索知识索引文件
+│   ├── sitemap.xml / robots.txt     # 自动生成的搜索引擎站点地图
 │   └── data/graph_data.js           # 由 scripts/build_site.ps1 自动编译生成
 ├── scripts/
 │   ├── build_site.ps1               # 跨平台静态数据编译脚本（Windows PS 5.1 & Linux pwsh）
@@ -152,7 +160,22 @@ GRAPH/
 │   └── ISSUE_TEMPLATE/paper_annotation.yml
 ├── CHANGELOG.md                     # 每次提交与版本更新简要记录
 ├── DEPLOY_GUIDE.md                  # 上线与协作指南
+├── LICENSE                          # CC BY-NC-SA 4.0 非商业学术许可协议（严禁商用）
 └── README.md
 ```
+
+---
+
+<a id="license"></a>
+
+## ⚖️ 许可协议 / License（严禁商用 · Non-Commercial Only）
+
+本项目采用 **[CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0 国际许可协议）](./LICENSE)**：
+
+- **🚫 严禁任何商业用途**：未经贵州大学葛翔课题组（`xge@gzu.edu.cn`）书面授权，禁止将本项目源码、图谱模板、研究笔记及点评内容用于任何商业售卖、付费培训/付费知识库、商业产品集成或商业数据集打包。
+- **✅ 欢迎非商业学术交流**：欢迎同行、高校课题组与学生在非商业科研与教学场景下浏览、引用、Fork 或借鉴图谱框架，使用时请保留 **“贵州大学葛翔课题组 / GRAPH”** 署名与仓库链接，并沿用相同的 **CC BY-NC-SA 4.0** 非商业协议。
+- **📄 原期刊版权说明**：本仓库不含受版权保护的论文全文 PDF，所有已发表论文原文版权归属相应期刊出版商与作者，点击卡片 DOI 即可直达官方出版页。
+
+*Licensed under **[CC BY-NC-SA 4.0](./LICENSE)** — Non-Commercial Academic & Educational Use Only. Commercial use, resale, or commercial redistribution is strictly prohibited without prior written permission from Prof. Xiang Ge (`xge@gzu.edu.cn`).*
 
 [⬆ 返回顶部导航](#top)
