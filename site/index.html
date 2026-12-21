@@ -14,7 +14,7 @@
         <div class="brand-logo" aria-hidden="true">G</div>
         <div class="brand-text">
           <h1 class="brand-title">GRAPH · 贵州大学葛翔课题组</h1>
-          <p class="brand-sub">Ge-group Research Archive &amp; Publication Hub <span id="paperCountBadge" class="count-pill"></span></p>
+          <p class="brand-sub">Ge-group Research Archive &amp; Publication Hub <span id="paperCountBadge" class="count-pill"></span><span id="visitStatsPill" class="visit-pill hidden" title="线上实时累计访问量（PV）与独立访客数（UV）">👁️ 访问 <span id="busuanzi_value_site_pv"></span> · 访客 <span id="busuanzi_value_site_uv"></span></span></p>
         </div>
       </div>
 
@@ -47,35 +47,15 @@
       </div>
     </header>
 
-    <!-- Filter & Search Bar -->
-    <section class="toolbar" aria-label="筛选与搜索">
+    <!-- Sleek Single-Row Search & Canvas Action Bar -->
+    <section class="toolbar" aria-label="搜索与画布控制">
       <div class="search-box">
         <span class="search-ico" aria-hidden="true">🔍</span>
         <input id="searchInput" type="search" placeholder="搜索论文英文/中文标题、作者、材料、方法或点评..." autocomplete="off" />
       </div>
 
-      <div class="filter-pills" id="filterPills">
-        <button class="filter-pill pill-all active" data-filter="all">
-          <span class="pill-ico">✨</span>全部 <span class="pill-n" id="cntAll">0</span>
-        </button>
-        <button class="filter-pill pill-thoughts" data-filter="thoughts">
-          <span class="pill-ico">✍️</span>课题组点评 <span class="pill-n" id="cntThoughts">0</span>
-        </button>
-        <button class="filter-pill pill-undergrad" data-filter="undergrad">
-          <span class="pill-ico">🎓</span>本科生一作 <span class="pill-n" id="cntUndergrad">0</span>
-        </button>
-        <button class="filter-pill pill-wechat" data-filter="wechat">
-          <span class="pill-ico">📰</span>公众号报道 <span class="pill-n" id="cntWechat">0</span>
-        </button>
-        <button class="filter-pill pill-cited" data-filter="cited50">
-          <span class="pill-ico">🔥</span>被引 50+ <span class="pill-n" id="cntCited">0</span>
-        </button>
-        <button class="filter-pill pill-cross" data-filter="cross">
-          <span class="pill-ico">🔀</span>跨领域桥梁 <span class="pill-n" id="cntCross">0</span>
-        </button>
-      </div>
-
       <div class="canvas-actions">
+        <button id="btnToggleEdges" class="icon-btn icon-btn-edge" title="切换连线模式：智能降噪（悬停/点选高亮）或显示全部连线">🔗 连线：智能降噪</button>
         <button id="btnToggleExpandAll" class="icon-btn icon-btn-accent hidden" title="一键展开或收起全部大类下的细分小类">⊞ 展开全部小类</button>
         <button id="btnListToggle" class="icon-btn" title="论文目录列表">☰ 目录</button>
         <button id="btnZoomIn" class="icon-btn" title="放大">＋</button>
@@ -127,18 +107,31 @@
       </aside>
     </main>
 
-    <!-- Bottom Badge-Only Legend Bar (Large Clear Font, Zero Domain Color Clutter) -->
-    <footer class="bottom-badge-bar" aria-label="徽章图例说明">
-      <div class="badge-legend-group">
-        <span class="badge-legend-title">徽章说明</span>
-        <span class="badge-legend-item bl-thoughts"><span class="bl-ico">✍️</span>课题组亲笔点评</span>
-        <span class="badge-legend-item bl-undergrad"><span class="bl-ico">🎓</span>本科生一作</span>
-        <span class="badge-legend-item bl-wechat"><span class="bl-ico">📰</span>公众号 / 媒体报道</span>
-        <span class="badge-legend-item bl-cited"><span class="bl-ico">🔥</span>学术被引 50+</span>
-        <span class="badge-legend-item bl-cross"><span class="bl-ico">🔀</span>跨领域桥梁（双色渐变）</span>
-        <span class="badge-legend-item bl-combo"><span class="bl-ico">✨</span>多徽章叠加 = 复合流光特效</span>
+    <!-- Bottom Interactive Badge Filter & Legend Bar (Single Unified Place — Clickable!) -->
+    <footer class="bottom-badge-bar" aria-label="徽章图例与一键筛选">
+      <div class="badge-legend-group" id="filterPills">
+        <span class="badge-legend-title">徽章筛选</span>
+        <button class="filter-pill pill-all active" data-filter="all" title="显示全部论文">
+          <span class="pill-ico">✨</span>全部 <span class="pill-n" id="cntAll">0</span>
+        </button>
+        <button class="filter-pill pill-thoughts" data-filter="thoughts" title="仅看包含导师/成员亲笔点评的论文">
+          <span class="pill-ico">✍️</span>课题组亲笔点评 <span class="pill-n" id="cntThoughts">0</span>
+        </button>
+        <button class="filter-pill pill-undergrad" data-filter="undergrad" title="仅看本科生第一作者论文">
+          <span class="pill-ico">🎓</span>本科生一作 <span class="pill-n" id="cntUndergrad">0</span>
+        </button>
+        <button class="filter-pill pill-wechat" data-filter="wechat" title="仅看有公众号/学术媒体报道的论文">
+          <span class="pill-ico">📰</span>公众号 / 媒体报道 <span class="pill-n" id="cntWechat">0</span>
+        </button>
+        <button class="filter-pill pill-cited" data-filter="cited50" title="仅看学术被引 50 次以上论文">
+          <span class="pill-ico">🔥</span>学术被引 50+ <span class="pill-n" id="cntCited">0</span>
+        </button>
+        <button class="filter-pill pill-cross" data-filter="cross" title="仅看跨多个研究主题交界区的桥梁论文">
+          <span class="pill-ico">🔀</span>跨领域桥梁 <span class="pill-n" id="cntCross">0</span>
+        </button>
+        <span class="badge-combo-hint">✨ 多徽章 = 复合流光特效</span>
       </div>
-      <div class="bottom-tip">滚轮缩放 · 拖拽平移 · 点击论文卡片查看渐进式笔记</div>
+      <div class="bottom-tip">滚轮/双指缩放 · 拖拽平移 · 点击下方徽章可一键筛选</div>
     </footer>
   </div>
 

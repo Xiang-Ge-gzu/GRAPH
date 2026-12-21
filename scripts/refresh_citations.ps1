@@ -15,6 +15,7 @@ $ErrorActionPreference = "Stop"
 try {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     $OutputEncoding = [System.Text.Encoding]::UTF8
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
 } catch {}
 
 $scriptDir = $PSScriptRoot
@@ -41,19 +42,19 @@ foreach ($file in $mdFiles) {
 
     # 1. OpenAlex API
     try {
-        $resp = Invoke-RestMethod -Uri "https://api.openalex.org/works/https://doi.org/$doi" -Headers @{ "User-Agent" = "GZU-Ge-Group-PaperGraph/1.0 (mailto:xge@gzu.edu.cn)" } -TimeoutSec 15
+        $resp = Invoke-RestMethod -Uri "https://api.openalex.org/works/https://doi.org/$doi" -Headers @{ "User-Agent" = "GZU-Ge-Group-PaperGraph/1.0 (mailto:xge@gzu.edu.cn)" } -TimeoutSec 8
         if ($null -ne $resp.cited_by_count) { $oaCount = [int]$resp.cited_by_count }
     } catch {}
 
     # 2. Crossref API
     try {
-        $cr = Invoke-RestMethod -Uri "https://api.crossref.org/works/$doi" -Headers @{ "User-Agent" = "GZU-Ge-Group-PaperGraph/1.0 (mailto:xge@gzu.edu.cn)" } -TimeoutSec 15
+        $cr = Invoke-RestMethod -Uri "https://api.crossref.org/works/$doi" -Headers @{ "User-Agent" = "GZU-Ge-Group-PaperGraph/1.0 (mailto:xge@gzu.edu.cn)" } -TimeoutSec 8
         if ($null -ne $cr.message.'is-referenced-by-count') { $crCount = [int]$cr.message.'is-referenced-by-count' }
     } catch {}
 
     # 3. Semantic Scholar API
     try {
-        $s2 = Invoke-RestMethod -Uri "https://api.semanticscholar.org/graph/v1/paper/DOI:$doi`?fields=citationCount" -TimeoutSec 15
+        $s2 = Invoke-RestMethod -Uri "https://api.semanticscholar.org/graph/v1/paper/DOI:$doi`?fields=citationCount" -TimeoutSec 8
         if ($null -ne $s2.citationCount) { $s2Count = [int]$s2.citationCount }
     } catch {}
 

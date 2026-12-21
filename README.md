@@ -1,79 +1,136 @@
+<a id="top"></a>
+
 # GRAPH — Ge-group Research Archive & Publication Hub
 
 **贵州大学 · 葛翔课题组 交互式论文知识图谱与渐进式研究笔记库**  
 *Interactive Publication Knowledge Graph & Progressive-Disclosure Research Notes of Prof. Xiang Ge's Group (Guizhou University)*
 
-🌐 **在线访问 / Live Site**: `https://xiang-ge-gzu.github.io/GRAPH/`  
-🏫 **课题组主页 / Group Homepage**: [X-MOL](https://www.x-mol.com/groups/Ge_Xiang/publications) · [Google Scholar](https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en) · [ResearchGate](https://www.researchgate.net/profile/Xiang_Ge) · [ORCID](https://orcid.org/0000-0001-7932-5606)
+> ### 🚀 直达交互式论文图谱网页 / Open Live Interactive Graph
+> 👉 **[https://xiang-ge-gzu.github.io/GRAPH/](https://xiang-ge-gzu.github.io/GRAPH/)**  
+> *(零外部 CDN · 国内外免翻墙直连 · 支持电脑端与手机微信端触控浏览 / Zero-CDN · Fast Global & China Access · Desktop & Mobile Touch Ready)*
 
 ---
 
-## ✍️ 课题组导师与成员：如何为论文添加亲笔点评 / 批注
-## ✍️ Guide for Advisors & Group Members: How to Add Paper Insights
+### 🧭 快捷导航栏 / Quick Navigation
 
-> 只要为某篇论文添加了亲笔思考或批注，网页会自动在**该论文详情页最顶部以醒目的金色/青蓝色焦点卡片优先展示**，并在关系图谱上**自动点亮 `✍️ 课题组点评` 徽章与光晕特效**！  
-> *Any approved insight is automatically highlighted at the very top of the paper card and lights up the `✍️` badge & visual glow on the interactive graph!*
+| 快捷入口 | 说明 / Jump To |
+| :--- | :--- |
+| 🌐 **[在线访问图谱网页 (Live Site)](https://xiang-ge-gzu.github.io/GRAPH/)** | 直接打开 40 篇交互式论文知识网络 |
+| 🇨🇳 **[中文区：写点评步骤 & 项目简介](#chinese-section)** | 葛老师 / 杨绿野老师直编、学生投稿批注教程、中文项目介绍 |
+| 🇬🇧 **[English Section: Guide & Overview](#english-section)** | Advisor/Student annotation steps & English project overview |
+| 📝 **[更新日志 / Changelog](#changelog)** | 查看每次推送的重要版本更新记录（[完整 CHANGELOG.md](./CHANGELOG.md)） |
+| 📁 **[仓库结构 / Repository Layout](#repo-layout)** | 笔记目录、静态网页、自动编译与半年引用刷新脚本说明 |
+| 🏫 **学术主页 / Profiles** | [X-MOL 课题组主页](https://www.x-mol.com/groups/Ge_Xiang/publications) · [Google Scholar](https://scholar.google.com/citations?user=2LnFS74AAAAJ&hl=en) · [ResearchGate](https://www.researchgate.net/profile/Xiang_Ge) · [ORCID](https://orcid.org/0000-0001-7932-5606) |
 
-### 👨‍🏫 方式一：导师 / 仓库协作者直编（推荐葛老师、杨绿野老师使用，无需装软件）
-### Option 1: Direct Web Edit for Advisors / Collaborators (Zero Local Setup)
+---
 
-1. **打开对应论文**：在图谱网页中点击目标论文卡片 → 点击右上角醒目的 **`✍️ 在 GitHub 写点评`** 按钮，会直接跳转到该论文的 Markdown 源码在线编辑页（也可直接进入本仓库 `content/papers/` 目录点开对应 `.md` 文件并点右上角铅笔图标 ✏️）。
-2. **写入您的点评**：找到文件前部的 `## ✍️ 课题组亲笔思考与批注` 区块，在 `<!-- AUTHOR_THOUGHTS_START -->` 与 `<!-- AUTHOR_THOUGHTS_END -->` 之间新增一行（保留已有他人的行，每人一行）：
+<a id="chinese-section"></a>
+
+## 🇨🇳 中文区：写点评操作指南与项目简介
+
+### ✍️ 一、课题组导师与成员：如何为论文添加亲笔点评 / 批注
+
+> 只要为某篇论文添加了亲笔思考或批注，网页会自动在**该论文详情页最顶部以醒目的金色 / 青蓝色焦点卡片优先展示**，并在关系图谱上**自动点亮 `✍️ 课题组亲笔点评` 徽章与光晕特效**！
+
+#### 👨‍🏫 方式一：导师 / 仓库协作者直编（推荐葛老师、杨绿野老师使用，无需安装任何软件）
+1. **打开目标论文源码**：在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)中点击目标论文卡片 → 点击详情页右上角 **`✍️ 在 GitHub 写点评`** 按钮（或在本仓库 `content/papers/` 目录点开对应 `.md` 文件并点右上角铅笔图标 ✏️）。
+2. **写入亲笔点评**：找到文件前部的 `## ✍️ 课题组亲笔思考与批注` 区块，在 `<!-- AUTHOR_THOUGHTS_START -->` 与 `<!-- AUTHOR_THOUGHTS_END -->` 之间新增一行（保留已有他人的行，每人一行）：
    ```markdown
    - **[导师 · 杨绿野]**（2026-12-21）：从全纤维素水凝胶与柔性器件协同的视角看，这项工作为宽温域可穿戴储能提供了关键思路。
    - **[导师 · 葛翔]**（2026-12-21）：这是课题组在共轭构型解耦自放电机理上的关键一步……
    ```
-   > **提示**：写完后请确保您的那一行**不在** `<!-- ... -->` 注释符号里面；`导师` 身份自动渲染为**暖琥珀金色置顶焦点卡**。
-3. **保存上线**：点击页面右上角绿色按钮 **`Commit changes...`** → 再次点击 **`Commit changes`**。
-   - **GitHub Actions 会在约 30 秒内自动重新编译并更新网站**，无需手动操作！
+   > **提示**：写完后请确保您的那一行**不在** `<!-- ... -->` 注释符号里面；`导师` 身份会自动渲染为**暖琥珀金色置顶焦点卡**。
+3. **保存自动上线**：点击右上角绿色 **`Commit changes...`** → 再次点击 **`Commit changes`**。
+   - **GitHub Actions 会在约 30 秒内自动重新编译并更新公网网页**，全程无需手动操作。
+
+#### 🎓 方式二：第一作者 / 在读学生提交批注（两种零门槛方式）
+- **方法 A：在线填表（最简单，不会 Markdown 也能 1 分钟搞定）**
+  1. 在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)点开对应论文卡片 → 点击 **`💬 表单提批注`**（或点仓库顶部 **Issues → New issue → ✍️ 课题组论文点评 / 批注投稿**）。
+  2. 填写论文名称、身份（`一作` / `共同作者` / `课题组成员`）、姓名以及实验心得 / 避坑记录 / 延伸思考，点击 **`Submit new issue`** 等待导师审阅合入（学生身份渲染为**青蓝色批注卡**）。
+- **方法 B：网页在线编辑提交 Pull Request（推荐熟悉 GitHub 的同学）**
+  1. 点击论文卡片上的 **`✍️ 在 GitHub 写点评`**，在 `<!-- AUTHOR_THOUGHTS_START -->` 下新增一行：
+     ```markdown
+     - **[一作 · 姓名]**（2026-12-21）：分享本篇实验最关键的工艺细节、踩坑经验或表征技巧……
+     ```
+  2. 点击右上角绿色 **`Commit changes...`** → **`Propose changes`** → **`Create pull request`**，导师审阅点击 **`Merge pull request`** 后约 30 秒自动上线。
+
+#### 🔒 本地隐私说明
+- 在本地 Obsidian 中用 `%% ... %%` 包裹的私人思考、基金号备注等仅本地可见，编译脚本会在生成公开网页数据时**自动彻底剥离**，绝不会发布到公网。
 
 ---
 
-### 🎓 方式二：第一作者 / 在读学生提交批注（两种零门槛方式）
-### Option 2: For First Authors & Students (Two Easy Ways)
+### 📖 二、中文项目简介
 
-#### 方法 A：直接在线填表（最简单，不会 Markdown 也能 1 分钟搞定）
-1. 在图谱网页点开您的论文卡片 → 点击 **`💬 表单提批注`**（或点击仓库顶部的 **Issues → New issue → ✍️ 课题组论文点评 / 批注投稿**）。
-2. 按表格填写：对应论文、您的身份（`一作` / `共同作者` / `课题组成员`）、姓名、以及您的实验心得 / 避坑记录 / 延伸思考。
-3. 点击 **`Submit new issue`**，等待导师审阅合入后即自动展示（学生身份渲染为**青蓝色精致批注卡**）。
+**GRAPH（Ge-group Research Archive & Publication Hub）** 是贵州大学材料与冶金学院**葛翔课题组**的交互式学术成果知识网络（已完整收录 2013–2026 年 **40 篇**代表性论文，与 X-MOL 主页完全对齐）。项目以标准 **Obsidian Markdown** 为单一事实源，结合零外部 CDN 依赖的矢量交互引擎与 **GitHub Actions** 全自动流水线，实现“本地 Obsidian 知识管理 + 课题组协同批注 + 国内外免翻墙桌面/手机直连访问”的一体化体验：
 
-#### 方法 B：网页在线编辑并提交 Pull Request（推荐熟悉 GitHub 的同学）
-1. 点击论文卡片上的 **`✍️ 在 GitHub 写点评`**，在 `<!-- AUTHOR_THOUGHTS_START -->` 下按如下格式添加一行：
+- **🎯 四大研究领域圈与跨领域交界区**：围绕 *共轭构型与超级电容器自放电调控*、*废旧锂电池绿色回收与浸出液循环*、*柔性储能器件与凝胶电解质*、*离子热与 DES 纳米材料合成* 四大方向，跨领域桥梁论文自动定位在相邻领域圈的几何重叠交界区并以双色流光高亮。
+- **🧭 四视图多维切换 + 两级可扩展树 + 智能连线降噪**：支持一键切换 **研究主题（默认） / 发表时间轴（老论文→新论文 83 条演进脉络） / 研究材料体系（5 大类按需展开小类 + 3 列紧凑矩阵） / 核心方法与构型（5 大类按需展开小类 + 3 列紧凑矩阵）**；顶部支持「智能降噪 / 全部显示」连线切换，悬停任意卡片或分类即时高亮专属脉络。
+- **✨ 底部一键徽章筛选与渐进式披露笔记**：长方框卡片直接展示第一作者、期刊缩写、年份与原英文标题；点击底部 **✍️ 课题组亲笔点评**、**🎓 本科生一作**、**📰 公众号/媒体报道**、**🔥 学术被引 50+**（每半年通过 GitHub Actions 自动刷新并重部署）与 **🔀 跨领域桥梁** 徽章即可一键筛选，多徽章叠加自动呈现炫彩流光特效；点开卡片可渐进式阅读中英摘要、方法结论、论文脉络跳转及默认折叠的实验细节。
+- **📱 桌面与手机微信端全适配**：支持电脑滚轮缩放拖拽以及手机/微信内置浏览器单指拖拽与双指捏合缩放。
+
+[⬆ 返回顶部导航](#top)
+
+---
+
+<a id="english-section"></a>
+
+## 🇬🇧 English Section: Guide & Project Overview
+
+### ✍️ 1. Guide for Advisors & Group Members: How to Add Paper Insights
+
+> Any added insight is automatically spotlighted at the very top of the paper's reading drawer and lights up the **`✍️` badge & golden aura** on the interactive knowledge graph.
+
+#### Option 1: Direct Web Edit for Advisors / Collaborators (Zero Local Setup)
+1. Click a paper card on the [Live Site](https://xiang-ge-gzu.github.io/GRAPH/) → click **`✍️ 在 GitHub 写点评`** (or open any `.md` note in `content/papers/` and click the pencil icon ✏️).
+2. Under `## ✍️ 课题组亲笔思考与批注`, add one line between `<!-- AUTHOR_THOUGHTS_START -->` and `<!-- AUTHOR_THOUGHTS_END -->` (keep existing lines intact, outside `<!-- ... -->` comments):
    ```markdown
-   - **[一作 · 姓名]**（2026-12-21）：分享本篇实验最关键的工艺细节、踩坑经验或表征技巧……
+   - **[导师 · Lvye Yang]**（2026-12-21）：Key takeaway or follow-up reflection...
    ```
-2. 点击右上角绿色 **`Commit changes...`** → **`Propose changes`** → **`Create pull request`**。
-3. 葛老师在 GitHub 网页或手机端审阅后点一下 **`Merge pull request`**，约 30 秒即自动重建上线！
+3. Click **`Commit changes...`** → **`Commit changes`**. GitHub Actions automatically rebuilds and publishes the live site within ~30 seconds.
+
+#### Option 2: For First Authors & Students (Two Easy Ways)
+- **Method A (No-Code Issue Form)**: Click **`💬 表单提批注`** on the paper card (or open **Issues → New issue → ✍️ 课题组论文点评 / 批注投稿**), fill in your role, name, and experimental takeaways, and submit for advisor review.
+- **Method B (Web Pull Request)**: Click **`✍️ 在 GitHub 写点评`**, append `- **[一作 · Your Name]**（YYYY-MM-DD）：...`, then click **`Commit changes...`** → **`Propose changes`** → **`Create pull request`**. Once merged by an advisor, the site updates automatically in ~30 seconds.
+
+#### 🔒 Privacy Note
+- Notes wrapped in `%% ... %%` are local-only Obsidian comments and are automatically stripped at build time before publishing.
 
 ---
 
-### 🔒 隐私说明 / Privacy Note
-- 在本地 Obsidian 中用 `%% ... %%` 包裹的私人思考仅本地可见，编译脚本会在生成公开网页数据时**自动彻底剥离**，不会发布到公网。
-- *Notes enclosed in `%% ... %%` are local-only Obsidian comments and are automatically stripped before publishing.*
+### 📖 2. About GRAPH
 
----
-
-## 📖 项目简介 / About GRAPH
-
-### 中文简介
-**GRAPH（Ge-group Research Archive & Publication Hub）** 是贵州大学材料与冶金学院**葛翔课题组**的交互式学术成果知识网络。项目以标准 **Obsidian Markdown** 为单一事实源，结合零外部 CDN 依赖的矢量交互网页引擎与 **GitHub Actions** 自动化工作流，实现“本地 Obsidian 知识管理 + 课题组协同批注 + 国内外免翻墙稳定访问”的一体化体验：
-
-- **🎯 四大研究领域圈与跨领域交界区**：围绕 *共轭构型与超级电容器自放电调控*、*废旧锂电池绿色回收与浸出液循环*、*柔性储能器件与凝胶电解质*、*离子热与 DES 纳米材料合成* 四大方向，跨领域桥梁论文自动定位在领域圈几何交界重叠区并以双色环高亮。
-- **🧭 四视图多维切换 + 两级可扩展树**：支持一键切换 **研究主题（默认） / 发表时间轴（老论文→新论文演进流） / 研究材料体系（5 大类按需展开小类） / 核心方法与构型（5 大类按需展开小类）**。
-- **✨ 渐进式披露笔记与动态组合徽章**：长方框卡片直接展示第一作者、期刊缩写、年份与原英文标题；点击展开渐进式阅读抽屉（置顶课题组亲笔点评 → DOI/中英摘要/方法结论/论文脉络跳转 → 默认折叠的实验细节与性能数据）；支持 **✍️ 课题组点评**、**🎓 本科生一作**、**📰 公众号/媒体报道**、**🔥 学术被引 50+**（每半年通过 GitHub Actions 自动刷新）与 **🔀 跨领域桥梁** 徽章及多徽章复合流光特效。
-
-### English Overview
-**GRAPH (Ge-group Research Archive & Publication Hub)** is an interactive publication knowledge graph and progressive-disclosure research archive for **Prof. Xiang Ge's Research Group** at the Department of Materials and Metallurgy, **Guizhou University (GZU)**.
+**GRAPH (Ge-group Research Archive & Publication Hub)** is an interactive publication knowledge graph and progressive-disclosure research archive for **Prof. Xiang Ge's Research Group** at the Department of Materials and Metallurgy, **Guizhou University (GZU)**, indexing **40 publications (2013–2026)** synchronized with our X-MOL group homepage.
 
 - **Single Source of Truth**: Pure Obsidian-compatible Markdown notes (`content/papers/*.md`) with YAML metadata, wikilinks, collapsible callouts, and automatic stripping of private `%% ... %%` comments.
-- **4 Interactive Views**:
-  1. **Research Themes (Default)** — 4 overlapping domain circles with cross-disciplinary bridge papers positioned at domain intersections.
-  2. **Chronological Timeline** — Directed lineage arrows flowing from earlier foundational works to newer advances.
-  3. **Material Systems** & **Core Methods / Architectures** — 5 clean top-level categories each, expandable on demand into fine-grained sub-categories (`Major → Sub → Paper`).
-- **Prestige Badges & Composable Visual FX**: Automatic card badges & combinable glow effects for Group Insights (`✍️`), Undergraduate First-Author (`🎓`), Media/WeChat Features (`📰`), High Citations 50+ (`🔥`, auto-refreshed semi-annually via OpenAlex/Crossref/Semantic Scholar), and Cross-Domain Bridges (`🔀`).
-- **Zero-CDN & Automated Publishing**: Self-contained static bundle under `site/` built automatically via GitHub Actions on every commit/merge, ready for dual deployment on GitHub Pages and China-accessible edge static hosting.
+- **4 Interactive Views & Smart Edge Decluttering**:
+  1. **Research Themes (Default)** — 4 dynamically auto-sized overlapping domain circles with 8 cross-disciplinary bridge papers positioned at geometric intersections.
+  2. **Chronological Timeline** — 83 directed lineage arrows flowing from earlier foundational works to newer advances.
+  3. **Material Systems** & **Core Methods / Architectures** — 5 top-level categories each, expandable on demand into sub-categories (`Major → Sub → Clustered 3-Column Paper Matrix`) with cursor-anchored zoom preservation.
+- **Unified Bottom Badge Filters & Composable FX**: Directly click bottom badges to filter by Group Insights (`✍️`), Undergraduate First-Author (`🎓`), Media/WeChat Features (`📰`), High Citations 50+ (`🔥`, auto-refreshed semi-annually via Crossref/OpenAlex/Semantic Scholar), and Cross-Domain Bridges (`🔀`), with multi-badge iridescent foil card effects.
+- **Zero-CDN & Mobile-Ready**: Self-contained static bundle under `site/` with desktop mouse controls and mobile single-finger pan / two-finger pinch-zoom, automatically built and deployed via GitHub Actions.
+
+[⬆ 返回顶部导航](#top)
 
 ---
+
+<a id="changelog"></a>
+
+## 📝 更新日志 / Changelog
+
+> 查看全部历史详细变更请打开 👉 **[CHANGELOG.md](./CHANGELOG.md)**
+
+- **`v2.0.0` (2026-12-21)** — **全量 40 篇入库与全面升级 / Full 40-Paper Release & Engine Upgrade**
+  - 精读补齐剩余 31 篇 PDF（全量 **40 篇**、**83 条**演进脉络、**8 篇**跨领域桥梁）；实时拉取 Crossref / OpenAlex / Semantic Scholar 引用数并自动点亮 **9 篇 `🔥 被引 50+`**。
+  - 移除顶部重复徽章，将**底部徽章栏升级为直接可点击的一键筛选条**；升级 40 篇动态大圆圈、材料/方法 3 列矩阵与 **`🔗 连线：智能降噪 / 全部显示`** 开关。
+  - 新增手机 / 微信端单指拖拽与双指捏合缩放、顶栏异步免注册访问量计数器（Vercount + 不蒜子双源容错）；修复半年自动刷新引用后同步部署 GitHub Pages 的工作流；新增 `CHANGELOG.md` 与快捷导航版双语 `README.md`。
+- **`v1.0.0` (2026-12-21)** — **首次公开上线 / Initial Public Release**
+  - 发布 `Xiang-Ge-gzu/GRAPH` 与 GitHub Pages 主站（`https://xiang-ge-gzu.github.io/GRAPH/`），上线 9 篇试点论文、四视图图谱、渐进式披露抽屉、Obsidian 目录联接及导师/学生纯网页协同批注流程。
+
+[⬆ 返回顶部导航](#top)
+
+---
+
+<a id="repo-layout"></a>
 
 ## 📁 仓库结构 / Repository Layout
 
@@ -82,17 +139,20 @@ GRAPH/
 ├── content/
 │   ├── index.md                     # 课题组主页简介
 │   ├── _templates/                  # 渐进式披露 Markdown 笔记模板
-│   └── papers/                      # 全部论文 Obsidian 笔记（与本地 E:\个人知识库 联接）
-├── site/                            # 纯静态交互图谱网页（零外部 CDN，可直接托管）
+│   └── papers/                      # 全部 40 篇论文 Obsidian 笔记（与本地 E:\个人知识库 联接）
+├── site/                            # 纯静态交互图谱网页（零外部 CDN，桌面 + 移动端自适应）
 │   ├── index.html / style.css / app.js
 │   └── data/graph_data.js           # 由 scripts/build_site.ps1 自动编译生成
 ├── scripts/
 │   ├── build_site.ps1               # 跨平台静态数据编译脚本（Windows PS 5.1 & Linux pwsh）
-│   └── refresh_citations.ps1        # 半年一次学术引用数自动刷新脚本
+│   └── refresh_citations.ps1        # 半年一次学术引用数自动刷新脚本（OpenAlex / Crossref / S2）
 ├── .github/
 │   ├── workflows/build-and-deploy.yml    # 每次提交/合并自动重建并发布 GitHub Pages
-│   ├── workflows/refresh-citations.yml   # 每年 1 月 1 日与 7 月 1 日自动刷新引用数
+│   ├── workflows/refresh-citations.yml   # 每年 1 月 1 日与 7 月 1 日自动刷新引用并重部署 Pages
 │   └── ISSUE_TEMPLATE/paper_annotation.yml
-├── DEPLOY_GUIDE.md                  # 上线与国内双线部署详细指南
+├── CHANGELOG.md                     # 每次提交与版本更新简要记录
+├── DEPLOY_GUIDE.md                  # 上线与协作指南
 └── README.md
 ```
+
+[⬆ 返回顶部导航](#top)

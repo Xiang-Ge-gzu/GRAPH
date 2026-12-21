@@ -22,6 +22,7 @@
     view: 'themes',
     filter: 'all',
     search: '',
+    edgeMode: 'smart', // 'smart' = quiet background edges + crisp hover/click highlight; 'all' = always show all
     selectedPaperId: null,
     selectedHubId: null,
     expandedMajors: {
@@ -30,7 +31,8 @@
     },
     transform: { x: 0, y: 0, k: 1 },
     isPanning: false,
-    panStart: { x: 0, y: 0 }
+    panStart: { x: 0, y: 0 },
+    isTouchDevice: false
   };
 
   // Color palette for the 5 Major Categories in Materials & Methods views
@@ -44,6 +46,7 @@
   ];
 
   const btnToggleExpandAll = document.getElementById('btnToggleExpandAll');
+  const btnToggleEdges = document.getElementById('btnToggleEdges');
 
   const papersById = new Map(DATA.papers.map(p => [p.id, p]));
   const themesById = new Map(DATA.themes.map(t => [t.id, t]));
@@ -155,111 +158,221 @@
     const backdrops = [];
 
     if (state.view === 'themes') {
-      // 4 large overlapping domain circles with BIG clear titles INSIDE each circle
-      const centers = {
-        '共轭构型与超级电容器自放电调控': { x: 420, y: 345, r: 365, labelX: 330, labelY: 75, anchorX: 300, anchorY: 355 },
-        '柔性储能器件与凝胶电解质': { x: 1090, y: 345, r: 365, labelX: 1180, labelY: 75, anchorX: 1210, anchorY: 355 },
-        '离子热与DES纳米材料合成': { x: 420, y: 875, r: 345, labelX: 330, labelY: 1155, anchorX: 300, anchorY: 880 },
-        '废旧锂电池绿色回收与浸出液循环': { x: 1090, y: 875, r: 365, labelX: 1180, labelY: 1165, anchorX: 1210, anchorY: 880 }
-      };
-
-      for (const th of DATA.themes) {
-        const c = centers[th.id];
-        if (c) backdrops.push({ kind: 'circle', theme: th, ...c });
-      }
+      // Dynamic auto-sizing 4 overlapping domain circles (scales cleanly from 9 -> 40 -> 80+ papers!)
+      const TL = '共轭构型与超级电容器自放电调控';
+      const TR = '柔性储能器件与凝胶电解质';
+      const BL = '离子热与DES纳米材料合成';
+      const BR = '废旧锂电池绿色回收与浸出液循环';
+      const slotOrder = [TL, TR, BL, BR];
 
       const buckets = new Map();
       for (const p of papers) {
-        const validThemes = (p.themes || []).filter(t => centers[t]);
-        const key = validThemes.length ? [...validThemes].sort().join('||') : '共轭构型与超级电容器自放电调控';
-        if (!buckets.has(key)) buckets.set(key, { themes: validThemes, list: [] });
+        const validThemes = (p.themes || []).filter(t => slotOrder.includes(t));
+        const key = validThemes.length ? [...validThemes].sort().join('||') : TL;
+        if (!buckets.has(key)) buckets.set(key, { themes: validThemes.length ? validThemes : [TL], list: [] });
         buckets.get(key).list.push(p);
       }
 
+      const cellX = 262;
+      const cellY = 140;
+
+      // Measure required radius for each circle based on its pure-domain paper count
+      const pureCounts = new Map(slotOrder.map(id => [id, 0]));
+      for (const b of buckets.values()) {
+        if (b.themes.length === 1) pureCounts.set(b.themes[0], b.list.length);
+      }
+
+      const gridSpec = (n) => {
+        const cols = n <= 2 ? 1 : (n <= 6 ? 2 : (n <= 15 ? 3 : 4));
+        const rows = Math.max(1, Math.ceil(n / cols));
+        return { cols, rows, w: cols * cellX, h: rows * cellY };
+      };
+
+      const radii = {};
+      const specs = {};
+      for (const tid of slotOrder) {
+        const sp = gridSpec(pureCounts.get(tid) || 1);
+        specs[tid] = sp;
+        const halfDiag = Math.hypot(sp.w / 2 + 75, sp.h / 2 + 95);
+        radii[tid] = Math.max(380, Math.ceil(halfDiag + 58));
+      }
+
+      // Check how tall/wide any adjacent intersection buckets are so overlap lenses stay spacious
+      const pairCount = (a, b) => {
+        const k = [a, b].sort().join('||');
+        return buckets.get(k)?.list.length || 0;
+      };
+      const overlapX = 275;
+      const overlapY = 235 + Math.max(0, Math.max(pairCount(TL, BL), pairCount(TR, BR)) - 2) * 30;
+
+      const colGapX = Math.max(radii[TL] + radii[TR], radii[BL] + radii[BR]) - overlapX;
+      const rowGapY = Math.max(radii[TL] + radii[BL], radii[TR] + radii[BR]) - overlapY;
+
+      // Position centers with generous margin
+      const baseLeftX = Math.max(radii[TL], radii[BL]) + 60;
+      const baseTopY = Math.max(radii[TL], radii[TR]) + 60;
+
+      const centers = {
+        [TL]: { x: baseLeftX,           y: baseTopY,           r: radii[TL], sideX: -1, sideY: -1 },
+        [TR]: { x: baseLeftX + colGapX, y: baseTopY,           r: radii[TR], sideX:  1, sideY: -1 },
+        [BL]: { x: baseLeftX,           y: baseTopY + rowGapY, r: radii[BL], sideX: -1, sideY:  1 },
+        [BR]: { x: baseLeftX + colGapX, y: baseTopY + rowGapY, r: radii[BR], sideX:  1, sideY:  1 }
+      };
+
+      // Place cross-domain intersection buckets in the exact geometric overlap lens
+      const placedCross = [];
       for (const [, bucket] of buckets.entries()) {
         const tList = bucket.themes;
+        if (tList.length < 2) continue;
         const list = bucket.list.sort((a, b) => b.year - a.year);
-        if (tList.length >= 2) {
-          const cx = tList.reduce((acc, tid) => acc + centers[tid].x, 0) / tList.length;
-          const cy = tList.reduce((acc, tid) => acc + centers[tid].y, 0) / tList.length;
-          const horizontal = Math.abs(centers[tList[0]].x - centers[tList[1]].x) > Math.abs(centers[tList[0]].y - centers[tList[1]].y);
-          const spacingY = 148;
-          const spacingX = 270;
-          backdrops.push({
-            kind: 'intersection-badge',
-            x: cx,
-            y: cy - ((list.length - 1) * (horizontal ? spacingY : 0)) / 2 - 84,
-            text: '🔀 跨领域交界区'
-          });
-          list.forEach((p, idx) => {
-            const offset = (idx - (list.length - 1) / 2);
-            positions.set(p.id, {
-              x: cx + (horizontal ? 0 : offset * spacingX),
-              y: cy + (horizontal ? offset * spacingY : 0)
-            });
-          });
-        } else {
-          const tid = tList[0] || DATA.themes[0].id;
-          const c = centers[tid];
-          const n = list.length;
-          if (n === 1) {
-            positions.set(list[0].id, { x: c.anchorX, y: c.anchorY });
-          } else if (n === 2) {
-            positions.set(list[0].id, { x: c.anchorX, y: c.anchorY - 96 });
-            positions.set(list[1].id, { x: c.anchorX, y: c.anchorY + 96 });
-          } else if (n === 3) {
-            const isLeft = c.x < 775;
-            positions.set(list[0].id, { x: c.anchorX + (isLeft ? 38 : -38), y: c.anchorY - 148 });
-            positions.set(list[1].id, { x: c.anchorX + (isLeft ? -72 : 72), y: c.anchorY + 6 });
-            positions.set(list[2].id, { x: c.anchorX + (isLeft ? 48 : -48), y: c.anchorY + 158 });
+        let cx, cy, horizontal;
+
+        if (tList.length === 2) {
+          const c1 = centers[tList[0]];
+          const c2 = centers[tList[1]];
+          const sameRow = Math.abs(c1.y - c2.y) < 10;
+          const sameCol = Math.abs(c1.x - c2.x) < 10;
+          if (sameRow) {
+            const left = c1.x < c2.x ? c1 : c2;
+            const right = c1.x < c2.x ? c2 : c1;
+            cx = ((left.x + left.r) + (right.x - right.r)) / 2;
+            cy = left.y + (left.sideY < 0 ? -25 : 25);
+            horizontal = true; // stack vertically inside the vertical lens
+          } else if (sameCol) {
+            const top = c1.y < c2.y ? c1 : c2;
+            const bot = c1.y < c2.y ? c2 : c1;
+            cx = top.x + (top.sideX < 0 ? -20 : 20);
+            cy = ((top.y + top.r) + (bot.y - bot.r)) / 2;
+            horizontal = false; // lay side-by-side in the horizontal lens
           } else {
-            const cols = 2;
-            const rows = Math.ceil(n / cols);
-            const cellX = 272;
-            const cellY = 148;
-            list.forEach((p, idx) => {
-              const rIdx = Math.floor(idx / cols);
-              const cIdx = idx % cols;
-              const itemsInRow = Math.min(cols, n - rIdx * cols);
-              positions.set(p.id, {
-                x: c.anchorX + (cIdx - (itemsInRow - 1) / 2) * cellX,
-                y: c.anchorY + (rIdx - (rows - 1) / 2) * cellY
-              });
-            });
+            // Diagonal pair: place near overall central nexus
+            cx = (c1.x + c2.x) / 2;
+            cy = (c1.y + c2.y) / 2;
+            horizontal = true;
           }
+        } else {
+          cx = tList.reduce((acc, tid) => acc + centers[tid].x, 0) / tList.length;
+          cy = tList.reduce((acc, tid) => acc + centers[tid].y, 0) / tList.length;
+          horizontal = true;
         }
+
+        const spacingY = 142;
+        const spacingX = 266;
+        backdrops.push({
+          kind: 'intersection-badge',
+          x: cx,
+          y: cy - ((list.length - 1) * (horizontal ? spacingY : 0)) / 2 - 78,
+          text: '🔀 跨领域交界区'
+        });
+
+        list.forEach((p, idx) => {
+          const offset = idx - (list.length - 1) / 2;
+          const px = cx + (horizontal ? 0 : offset * spacingX);
+          const py = cy + (horizontal ? offset * spacingY : 0);
+          positions.set(p.id, { x: px, y: py });
+          placedCross.push({ x: px, y: py, themes: tList });
+        });
       }
-      return { positions, hubs, hubEdges, backdrops, bounds: { x: 35, y: -30, w: 1440, h: 1285 } };
+
+      // Place pure-domain cards inside the non-overlapping safe region of each circle
+      for (const [, bucket] of buckets.entries()) {
+        if (bucket.themes.length !== 1) continue;
+        const tid = bucket.themes[0];
+        const c = centers[tid];
+        const list = bucket.list.sort((a, b) => b.year - a.year);
+        const n = list.length;
+        const sp = specs[tid];
+
+        // Shift grid gently outward from central intersection corridors
+        const shiftX = c.sideX * Math.min(135, Math.max(70, (c.r - sp.w / 2) * 0.42));
+        const shiftY = c.sideY * Math.min(72, Math.max(24, (c.r - sp.h / 2) * 0.18));
+        const anchorX = c.x + shiftX;
+        const anchorY = c.y + shiftY;
+
+        if (n === 1) {
+          positions.set(list[0].id, { x: anchorX, y: anchorY });
+        } else if (n === 2) {
+          positions.set(list[0].id, { x: anchorX, y: anchorY - 82 });
+          positions.set(list[1].id, { x: anchorX, y: anchorY + 82 });
+        } else {
+          const cols = sp.cols;
+          const rows = sp.rows;
+          list.forEach((p, idx) => {
+            const rIdx = Math.floor(idx / cols);
+            const cIdx = idx % cols;
+            const itemsInRow = Math.min(cols, n - rIdx * cols);
+            positions.set(p.id, {
+              x: anchorX + (cIdx - (itemsInRow - 1) / 2) * cellX,
+              y: anchorY + (rIdx - (rows - 1) / 2) * cellY
+            });
+          });
+        }
+
+        // Guarantee every pure card corner sits comfortably inside its circle (auto-expand radius if needed)
+        let maxDist = c.r - 45;
+        for (const p of list) {
+          const pos = positions.get(p.id);
+          const dx = Math.abs(pos.x - c.x) + CARD_W / 2 + 22;
+          const dy = Math.abs(pos.y - c.y) + CARD_H / 2 + 34;
+          maxDist = Math.max(maxDist, Math.hypot(dx, dy));
+        }
+        c.r = Math.max(c.r, Math.ceil(maxDist + 36));
+      }
+
+      // Create circle backdrops with big readable titles inside top/bottom rim
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const th of DATA.themes) {
+        const c = centers[th.id];
+        if (!c) continue;
+        const labelX = c.x + c.sideX * Math.min(95, c.r * 0.16);
+        const labelY = c.sideY < 0 ? (c.y - c.r + 74) : (c.y + c.r - 36);
+        backdrops.push({ kind: 'circle', theme: th, x: c.x, y: c.y, r: c.r, labelX, labelY });
+        minX = Math.min(minX, c.x - c.r);
+        minY = Math.min(minY, c.y - c.r);
+        maxX = Math.max(maxX, c.x + c.r);
+        maxY = Math.max(maxY, c.y + c.r);
+      }
+
+      for (const pos of positions.values()) {
+        minX = Math.min(minX, pos.x - CARD_W / 2 - 20);
+        maxX = Math.max(maxX, pos.x + CARD_W / 2 + 20);
+        minY = Math.min(minY, pos.y - CARD_H / 2 - 20);
+        maxY = Math.max(maxY, pos.y + CARD_H / 2 + 20);
+      }
+
+      return {
+        positions, hubs, hubEdges, backdrops,
+        bounds: { x: minX - 30, y: minY - 30, w: (maxX - minX) + 60, h: (maxY - minY) + 60 }
+      };
     }
 
     if (state.view === 'timeline') {
       const years = [...new Set(papers.map(p => p.year))].sort((a, b) => a - b);
-      const colGap = 305;
-      const startX = 180;
-      const topY = 135;
-      const rowGap = 156;
+      const colGap = 292;
+      const startX = 175;
+      const topY = 125;
+      const rowGap = 148;
 
       years.forEach((yr, ci) => {
         const x = startX + ci * colGap;
         const yrPapers = papers.filter(p => p.year === yr);
-        backdrops.push({ kind: 'year-col', year: yr, x, y1: 60, y2: Math.max(760, topY + yrPapers.length * rowGap + 20) });
+        backdrops.push({ kind: 'year-col', year: yr, x, y1: 58, y2: Math.max(720, topY + yrPapers.length * rowGap + 24) });
         yrPapers.forEach((p, ri) => {
-          positions.set(p.id, { x, y: topY + 68 + ri * rowGap });
+          positions.set(p.id, { x, y: topY + 64 + ri * rowGap });
         });
       });
       const totalW = startX * 2 + Math.max(0, years.length - 1) * colGap;
       const maxPerYr = Math.max(...years.map(y => papers.filter(p => p.year === y).length), 3);
-      return { positions, hubs, hubEdges, backdrops, bounds: { x: 20, y: 10, w: Math.max(1180, totalW), h: Math.max(820, topY + maxPerYr * rowGap + 90) } };
+      return { positions, hubs, hubEdges, backdrops, bounds: { x: 20, y: 10, w: Math.max(1180, totalW), h: Math.max(780, topY + maxPerYr * rowGap + 85) } };
     }
 
     // 2-Level Expandable Hierarchy Views: materials | methods
-    // Default collapsed: 5 Major Categories -> Papers
-    // Clicking any Major Category expands its Sub-Categories in a clean middle tier: Major -> Sub -> Papers!
+    // Compact 2-3 column right matrix for 40 papers + cluster-sorted to slash line crossings!
     const kind = state.view === 'materials' ? 'materials' : 'methods';
     const treeField = kind === 'materials' ? 'materials_tree' : 'methods_tree';
     const expandedSet = state.expandedMajors[kind];
 
-    const majorMap = new Map(); // major -> { papers: Set, subs: Map<sub, Set<pid>> }
+    const majorMap = new Map();
     for (const p of papers) {
       const items = (p[treeField] && p[treeField].length)
         ? p[treeField]
@@ -279,6 +392,7 @@
     }
 
     const majorEntries = [...majorMap.entries()].sort((a, b) => b[1].papers.size - a[1].papers.size);
+    const majorIndexMap = new Map(majorEntries.map(([name], idx) => [name, idx]));
     const anyExpanded = majorEntries.some(([m]) => expandedSet.has(m));
 
     const MAJOR_W = 264;
@@ -287,8 +401,11 @@
     const SUB_H = 42;
 
     const majorX = 210;
-    const subX = 595;
-    const paperX = anyExpanded ? 1020 : 780;
+    const subX = 585;
+    const paperCols = papers.length > 18 ? 3 : (papers.length > 8 ? 2 : 1);
+    const paperColGap = 268;
+    const paperRowGap = 140;
+    const paperStartX = anyExpanded ? 970 : 710;
 
     const subNodes = [];
     majorEntries.forEach(([majorName, info], mi) => {
@@ -310,29 +427,48 @@
       }
     });
 
-    const majorGap = 112;
-    const subGap = 62;
-    const paperGap = 144;
+    // Cluster papers vertically by primary Major Category index, then year descending!
+    const primaryMajorRank = (p) => {
+      const items = p[treeField] || [];
+      if (!items.length) return 999;
+      let best = 999;
+      for (const it of items) {
+        const idx = majorIndexMap.get(it.major);
+        if (idx !== undefined && idx < best) best = idx;
+      }
+      return best;
+    };
+    const sortedPapers = [...papers].sort((a, b) => {
+      const ra = primaryMajorRank(a);
+      const rb = primaryMajorRank(b);
+      if (ra !== rb) return ra - rb;
+      return b.year - a.year;
+    });
+
+    const paperRows = Math.max(1, Math.ceil(sortedPapers.length / paperCols));
+    const majorGap = Math.max(115, Math.min(220, Math.floor(((paperRows - 1) * paperRowGap) / Math.max(1, majorEntries.length - 1))));
+    const subGap = 58;
 
     const totalMajorH = Math.max(0, majorEntries.length - 1) * majorGap;
     const totalSubH = Math.max(0, subNodes.length - 1) * subGap;
-    const totalPaperH = Math.max(0, papers.length - 1) * paperGap;
+    const totalPaperH = Math.max(0, paperRows - 1) * paperRowGap;
     const maxH = Math.max(totalMajorH, totalSubH, totalPaperH, 680);
 
-    const majorStartY = 120 + (maxH - totalMajorH) / 2;
-    const subStartY = 120 + (maxH - totalSubH) / 2;
-    const paperStartY = 120 + (maxH - totalPaperH) / 2;
+    const majorStartY = 128 + (maxH - totalMajorH) / 2;
+    const subStartY = 128 + (maxH - totalSubH) / 2;
+    const paperStartY = 128 + (maxH - totalPaperH) / 2;
+    const paperCenterX = paperStartX + ((paperCols - 1) * paperColGap) / 2;
 
     backdrops.push({
       kind: 'hierarchy-headers',
       majorX,
       subX: anyExpanded ? subX : null,
-      paperX,
+      paperX: paperCenterX,
       majorLabel: kind === 'materials'
-        ? `🧪 材料体系大类（${majorEntries.length} 类 · 点击展开细分小类）`
-        : `⚙️ 核心方法 / 构型大类（${majorEntries.length} 类 · 点击展开细分小类）`,
-      subLabel: kind === 'materials' ? '🔬 已展开细分材料小类（点击聚焦）' : '🔧 已展开细分方法小类（点击聚焦）',
-      paperLabel: '📄 课题组论文卡片（点击查看渐进式笔记）'
+        ? `🧪 材料体系大类（${majorEntries.length} 类 · 点击展开小类）`
+        : `⚙️ 核心方法 / 构型大类（${majorEntries.length} 类 · 点击展开小类）`,
+      subLabel: kind === 'materials' ? '🔬 已展开细分材料小类（悬停/点击聚焦）' : '🔧 已展开细分方法小类（悬停/点击聚焦）',
+      paperLabel: `📄 课题组论文矩阵（${sortedPapers.length} 篇 · 悬停高亮连线）`
     });
 
     const majorPosMap = new Map();
@@ -360,7 +496,6 @@
       hubs.push(hubObj);
       majorPosMap.set(majorName, hubObj);
 
-      // If NOT expanded, link Major directly to its papers!
       if (!isExp) {
         for (const pid of info.papers) {
           hubEdges.push({ source: hid, target: pid, edgeKind: 'major-paper', color: pal.color });
@@ -368,7 +503,6 @@
       }
     });
 
-    // Place expanded Sub-Categories in middle tier and wire Major -> Sub -> Papers!
     subNodes.forEach((sn, si) => {
       sn.x = subX;
       sn.y = subStartY + si * subGap;
@@ -385,13 +519,17 @@
       }
     });
 
-    const sortedPapers = [...papers].sort((a, b) => b.year - a.year);
     sortedPapers.forEach((p, idx) => {
-      positions.set(p.id, { x: paperX, y: paperStartY + idx * paperGap });
+      const rIdx = Math.floor(idx / paperCols);
+      const cIdx = idx % paperCols;
+      positions.set(p.id, {
+        x: paperStartX + cIdx * paperColGap,
+        y: paperStartY + rIdx * paperRowGap
+      });
     });
 
-    const totalW = anyExpanded ? 1160 : 920;
-    return { positions, hubs, hubEdges, backdrops, bounds: { x: 45, y: 15, w: totalW, h: maxH + 220 } };
+    const rightEdgeX = paperStartX + (paperCols - 1) * paperColGap + CARD_W / 2 + 50;
+    return { positions, hubs, hubEdges, backdrops, bounds: { x: 45, y: 15, w: rightEdgeX - 45, h: maxH + 230 } };
   }
 
   function applyTransform() {
@@ -401,16 +539,43 @@
 
   function fitToBounds(bounds) {
     const rect = graphContainer.getBoundingClientRect();
-    const cw = Math.max(360, rect.width);
-    const ch = Math.max(320, rect.height);
-    const pad = 28;
+    const cw = Math.max(300, rect.width);
+    const ch = Math.max(260, rect.height);
+    const pad = cw < 640 ? 12 : 24;
     const scaleX = (cw - pad * 2) / bounds.w;
     const scaleY = (ch - pad * 2) / bounds.h;
-    const k = Math.max(0.32, Math.min(1.05, Math.min(scaleX, scaleY)));
+    const k = Math.max(0.10, Math.min(1.05, Math.min(scaleX, scaleY)));
     const x = (cw - bounds.w * k) / 2 - bounds.x * k;
     const y = (ch - bounds.h * k) / 2 - bounds.y * k;
     state.transform = { x, y, k };
     applyTransform();
+  }
+
+  // Zero-lag SVG hover edge highlighter (keeps 40-paper canvas clean & responsive!)
+  function setHoverHighlightForPaper(paperId) {
+    layerEdges.querySelectorAll('.hover-hi').forEach(n => n.classList.remove('hover-hi'));
+    if (!paperId) return;
+    for (const node of layerEdges.children) {
+      if (node.getAttribute('data-source') === paperId ||
+          node.getAttribute('data-target') === paperId ||
+          node.getAttribute('data-paper') === paperId) {
+        node.classList.add('hover-hi');
+      }
+    }
+  }
+
+  function setHoverHighlightForHub(hubId) {
+    layerEdges.querySelectorAll('.hover-hi').forEach(n => n.classList.remove('hover-hi'));
+    if (!hubId) return;
+    for (const node of layerEdges.children) {
+      if (node.getAttribute('data-hub') === hubId) {
+        node.classList.add('hover-hi');
+      }
+    }
+  }
+
+  function clearHoverHighlight() {
+    layerEdges.querySelectorAll('.hover-hi').forEach(n => n.classList.remove('hover-hi'));
   }
 
   function getConnectedPaperIds(paperId) {
@@ -518,18 +683,19 @@
         }, layerBackdrop);
         yt.textContent = String(b.year);
       } else if (b.kind === 'hierarchy-headers') {
-        const l1 = el('text', { x: b.majorX, y: 52, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 16.5, 'font-weight': 800 }, layerBackdrop);
+        const l1 = el('text', { x: b.majorX, y: 56, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 23, 'font-weight': 800 }, layerBackdrop);
         l1.textContent = b.majorLabel;
         if (b.subX) {
-          const l2 = el('text', { x: b.subX, y: 52, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 16.5, 'font-weight': 800 }, layerBackdrop);
+          const l2 = el('text', { x: b.subX, y: 56, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 23, 'font-weight': 800 }, layerBackdrop);
           l2.textContent = b.subLabel;
         }
-        const l3 = el('text', { x: b.paperX, y: 52, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 16.5, 'font-weight': 800 }, layerBackdrop);
+        const l3 = el('text', { x: b.paperX, y: 56, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 23, 'font-weight': 800 }, layerBackdrop);
         l3.textContent = b.paperLabel;
       }
     }
 
-    // 2. Edges (connecting rectangular borders cleanly!)
+    // 2. Edges (connecting rectangular borders cleanly, with smart noise-reduction!)
+    const useQuiet = state.edgeMode === 'smart' && !activeSet;
     if (state.view === 'themes' || state.view === 'timeline') {
       const halfW = CARD_W / 2 + 4;
       const halfH = (CARD_H - 24) / 2 + 4;
@@ -537,7 +703,6 @@
         const s0 = layout.positions.get(e.source);
         const t0 = layout.positions.get(e.target);
         if (!s0 || !t0) continue;
-        // Card visual center is shifted +12px down due to top badge headroom
         const sCenter = { x: s0.x, y: s0.y + 12 };
         const tCenter = { x: t0.x, y: t0.y + 12 };
         const s = rectAnchor(sCenter, tCenter, halfW, halfH);
@@ -546,6 +711,7 @@
         const bothVisible = visibleIds.has(e.source) && visibleIds.has(e.target);
         const isHi = state.selectedPaperId && (e.source === state.selectedPaperId || e.target === state.selectedPaperId);
         const isDim = !bothVisible || (activeSet && !isHi);
+        const isQuiet = useQuiet && !isDim && !isHi;
 
         const mx = (s.x + t.x) / 2;
         const my = (s.y + t.y) / 2;
@@ -558,7 +724,9 @@
 
         el('path', {
           d: `M ${s.x} ${s.y} Q ${cx} ${cy} ${t.x} ${t.y}`,
-          class: `edge-path ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''}`,
+          'data-source': e.source,
+          'data-target': e.target,
+          class: `edge-path ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''} ${isQuiet ? 'quiet' : ''}`,
           'marker-end': isHi ? 'url(#arrowActive)' : 'url(#arrowDefault)'
         }, layerEdges);
 
@@ -566,8 +734,13 @@
           const lx = 0.25 * s.x + 0.5 * cx + 0.25 * t.x;
           const ly = 0.25 * s.y + 0.5 * cy + 0.25 * t.y;
           const w = e.type.length * 12 + 14;
-          el('rect', { x: lx - w / 2, y: ly - 10, width: w, height: 19, rx: 9, class: 'edge-label-bg' }, layerEdges);
-          const lt = el('text', { x: lx, y: ly + 3.5, 'text-anchor': 'middle', class: 'edge-label-text' }, layerEdges);
+          const lg = el('g', {
+            'data-source': e.source,
+            'data-target': e.target,
+            class: `edge-label-g ${isQuiet ? 'quiet-hidden' : ''}`
+          }, layerEdges);
+          el('rect', { x: lx - w / 2, y: ly - 10, width: w, height: 19, rx: 9, class: 'edge-label-bg' }, lg);
+          const lt = el('text', { x: lx, y: ly + 3.5, 'text-anchor': 'middle', class: 'edge-label-text' }, lg);
           lt.textContent = e.type;
         }
       }
@@ -587,6 +760,7 @@
           const isDim = activeSet && !isHi;
           const pathEl = el('path', {
             d: `M ${sx} ${sy} C ${midX} ${sy}, ${midX} ${ty}, ${tx} ${ty}`,
+            'data-hub': s.id,
             class: `edge-path branch-edge ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''}`
           }, layerEdges);
           if (!isDim) pathEl.style.stroke = he.color;
@@ -597,16 +771,19 @@
           const vis = visibleIds.has(he.target);
           const isHi = (state.selectedHubId === he.source) || (state.selectedPaperId === he.target);
           const isDim = !vis || (activeSet && !isHi);
+          const isQuiet = useQuiet && !isDim && !isHi;
           const sx = h.x + h.w / 2;
           const sy = h.y;
           const tx = p.x - CARD_W / 2 - 4;
           const ty = p.y + 12;
-          const midX = (sx + tx) / 2;
+          const midX = sx + (tx - sx) * 0.45;
           const pathEl = el('path', {
             d: `M ${sx} ${sy} C ${midX} ${sy}, ${midX} ${ty}, ${tx} ${ty}`,
-            class: `edge-path ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''}`
+            'data-hub': he.source,
+            'data-paper': he.target,
+            class: `edge-path ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''} ${isQuiet ? 'quiet' : ''}`
           }, layerEdges);
-          if (isHi || (he.edgeKind === 'sub-paper' && !isDim)) pathEl.style.stroke = he.color;
+          if (isHi || (he.edgeKind === 'sub-paper' && !isDim && !isQuiet)) pathEl.style.stroke = he.color;
         }
       }
     }
@@ -687,6 +864,11 @@
         });
       }
 
+      div.addEventListener('mouseenter', () => {
+        if (!state.isTouchDevice) setHoverHighlightForHub(hub.id);
+      });
+      div.addEventListener('mouseleave', clearHoverHighlight);
+
       fo.appendChild(div);
     }
 
@@ -733,9 +915,18 @@
         </div>
       `;
 
-      wrap.addEventListener('mouseenter', (ev) => showTooltip(p, ev));
-      wrap.addEventListener('mousemove', (ev) => moveTooltip(ev));
-      wrap.addEventListener('mouseleave', hideTooltip);
+      wrap.addEventListener('mouseenter', (ev) => {
+        if (state.isTouchDevice) return;
+        setHoverHighlightForPaper(p.id);
+        showTooltip(p, ev);
+      });
+      wrap.addEventListener('mousemove', (ev) => {
+        if (!state.isTouchDevice) moveTooltip(ev);
+      });
+      wrap.addEventListener('mouseleave', () => {
+        clearHoverHighlight();
+        hideTooltip();
+      });
       wrap.addEventListener('click', (ev) => {
         ev.stopPropagation();
         selectPaper(p.id);
@@ -1071,11 +1262,34 @@
     btn.addEventListener('click', () => switchView(btn.dataset.view));
   });
 
+  function updateEdgeToggleButton() {
+    if (!btnToggleEdges) return;
+    const isAll = state.edgeMode === 'all';
+    const narrow = window.innerWidth <= 600;
+    btnToggleEdges.textContent = narrow
+      ? (isAll ? '🔗 全线' : '🔗 降噪')
+      : (isAll ? '🔗 连线：全部显示' : '🔗 连线：智能降噪');
+    btnToggleEdges.classList.toggle('all-on', isAll);
+  }
+
+  if (btnToggleEdges) {
+    btnToggleEdges.addEventListener('click', () => {
+      state.edgeMode = state.edgeMode === 'smart' ? 'all' : 'smart';
+      updateEdgeToggleButton();
+      renderGraph(false);
+    });
+    updateEdgeToggleButton();
+  }
+
   document.querySelectorAll('.filter-pill').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.filter = btn.dataset.filter;
+      const targetFilter = btn.dataset.filter;
+      // Clicking an active badge again conveniently toggles back to 'all'!
+      const nextFilter = (targetFilter !== 'all' && state.filter === targetFilter) ? 'all' : targetFilter;
+      state.filter = nextFilter;
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === nextFilter);
+      });
       renderGraph(false);
     });
   });
@@ -1098,11 +1312,11 @@
   });
 
   document.getElementById('btnZoomIn').addEventListener('click', () => {
-    state.transform.k = Math.min(2.2, state.transform.k * 1.18);
+    state.transform.k = Math.min(2.4, state.transform.k * 1.18);
     applyTransform();
   });
   document.getElementById('btnZoomOut').addEventListener('click', () => {
-    state.transform.k = Math.max(0.28, state.transform.k / 1.18);
+    state.transform.k = Math.max(0.16, state.transform.k / 1.18);
     applyTransform();
   });
   document.getElementById('btnResetView').addEventListener('click', () => {
@@ -1153,13 +1367,89 @@
     const mx = ev.clientX - rect.left;
     const my = ev.clientY - rect.top;
     const factor = ev.deltaY < 0 ? 1.1 : 0.91;
-    const nextK = Math.max(0.28, Math.min(2.4, state.transform.k * factor));
+    const nextK = Math.max(0.16, Math.min(2.4, state.transform.k * factor));
     const ratio = nextK / state.transform.k;
     state.transform.x = mx - (mx - state.transform.x) * ratio;
     state.transform.y = my - (my - state.transform.y) * ratio;
     state.transform.k = nextK;
     applyTransform();
   }, { passive: false });
+
+  // Mobile / WeChat Single-Finger Pan & Two-Finger Pinch-Zoom
+  let touchMode = null;
+  let touchStartPos = { x: 0, y: 0 };
+  let touchPanOrigin = { x: 0, y: 0 };
+  let touchMoved = false;
+  let pinchStartDist = 0;
+  let pinchStartK = 1;
+  let pinchMidCanvas = { x: 0, y: 0 };
+
+  graphContainer.addEventListener('touchstart', (ev) => {
+    state.isTouchDevice = true;
+    hideTooltip();
+    if (ev.touches.length === 1) {
+      touchMode = 'pan';
+      touchMoved = false;
+      touchStartPos = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+      touchPanOrigin = { x: state.transform.x, y: state.transform.y };
+    } else if (ev.touches.length === 2) {
+      ev.preventDefault();
+      touchMode = 'pinch';
+      touchMoved = true;
+      const t1 = ev.touches[0];
+      const t2 = ev.touches[1];
+      pinchStartDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+      pinchStartK = state.transform.k;
+      const rect = graphContainer.getBoundingClientRect();
+      const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
+      const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
+      pinchMidCanvas = {
+        x: (midX - state.transform.x) / state.transform.k,
+        y: (midY - state.transform.y) / state.transform.k
+      };
+    }
+  }, { passive: false });
+
+  graphContainer.addEventListener('touchmove', (ev) => {
+    if (touchMode === 'pan' && ev.touches.length === 1) {
+      const dx = ev.touches[0].clientX - touchStartPos.x;
+      const dy = ev.touches[0].clientY - touchStartPos.y;
+      if (!touchMoved && Math.hypot(dx, dy) > 6) touchMoved = true;
+      if (touchMoved) {
+        ev.preventDefault();
+        state.transform.x = touchPanOrigin.x + dx;
+        state.transform.y = touchPanOrigin.y + dy;
+        applyTransform();
+      }
+    } else if (touchMode === 'pinch' && ev.touches.length === 2) {
+      ev.preventDefault();
+      const t1 = ev.touches[0];
+      const t2 = ev.touches[1];
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+      const nextK = Math.max(0.16, Math.min(2.4, pinchStartK * (dist / pinchStartDist)));
+      const rect = graphContainer.getBoundingClientRect();
+      const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
+      const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
+      state.transform.k = nextK;
+      state.transform.x = midX - pinchMidCanvas.x * nextK;
+      state.transform.y = midY - pinchMidCanvas.y * nextK;
+      applyTransform();
+    }
+  }, { passive: false });
+
+  graphContainer.addEventListener('touchend', (ev) => {
+    if (ev.touches.length === 0) {
+      touchMode = null;
+    } else if (ev.touches.length === 1) {
+      touchMode = 'pan';
+      touchStartPos = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+      touchPanOrigin = { x: state.transform.x, y: state.transform.y };
+    }
+  });
+
+  graphContainer.addEventListener('touchcancel', () => {
+    touchMode = null;
+  });
 
   svg.addEventListener('click', () => {
     if (state.selectedPaperId || state.selectedHubId) {
@@ -1177,7 +1467,10 @@
     }
   });
 
-  window.addEventListener('resize', () => renderGraph(true));
+  window.addEventListener('resize', () => {
+    updateEdgeToggleButton();
+    renderGraph(true);
+  });
 
   const initParams = new URLSearchParams(window.location.search);
   const initView = initParams.get('view');
@@ -1199,4 +1492,56 @@
   if (initPaper && papersById.has(initPaper)) {
     selectPaper(initPaper);
   }
+
+  // Non-blocking resilient visit counter (Vercount primary + Busuanzi fallback; runs only on live http/https!)
+  (function initVisitCounter() {
+    const isLiveWeb = (window.location.protocol === 'https:' || window.location.protocol === 'http:') &&
+      window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+    if (!isLiveWeb) return;
+
+    const pill = document.getElementById('visitStatsPill');
+    const pvEl = document.getElementById('busuanzi_value_site_pv');
+    if (!pill || !pvEl) return;
+
+    let revealed = false;
+    let fallbackTried = false;
+    const revealIfReady = () => {
+      const txt = (pvEl.textContent || '').trim();
+      if (/^\d+$/.test(txt) && Number(txt) > 0) {
+        revealed = true;
+        pill.classList.remove('hidden');
+        return true;
+      }
+      return false;
+    };
+
+    const observer = new MutationObserver(() => {
+      if (revealIfReady()) observer.disconnect();
+    });
+    observer.observe(pvEl, { childList: true, characterData: true, subtree: true });
+
+    const loadScript = (src, onError) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      if (onError) s.onerror = onError;
+      document.body.appendChild(s);
+    };
+
+    const tryFallback = () => {
+      if (revealed || fallbackTried) return;
+      fallbackTried = true;
+      loadScript('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');
+    };
+
+    const start = () => {
+      loadScript('https://events.vercount.one/js', tryFallback);
+      setTimeout(() => {
+        if (!revealIfReady()) tryFallback();
+      }, 4500);
+    };
+
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  })();
 })();
