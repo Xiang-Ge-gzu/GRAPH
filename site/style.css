@@ -140,10 +140,41 @@ html, body {
 
 .brand-title {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--ink-primary);
   line-height: 1.25;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.bt-acronym {
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bt-sep {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.bt-full {
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.15px;
+}
+
+.bt-full em {
+  font-style: normal;
+  color: #1d4ed8;
+  font-weight: 900;
 }
 
 .brand-sub {
@@ -153,6 +184,12 @@ html, body {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.brand-sub-zh {
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
 }
 
 .count-pill {
@@ -477,6 +514,37 @@ html, body {
   background: #2563eb;
   border-color: #1d4ed8;
   color: #ffffff;
+}
+
+@keyframes tourBtnPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.58), 0 3px 12px rgba(234, 88, 12, 0.32);
+  }
+  55% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0), 0 4px 16px rgba(234, 88, 12, 0.48);
+  }
+}
+
+.icon-btn-tour {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border-color: #d97706;
+  color: #ffffff;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.30);
+}
+
+.icon-btn-tour:hover {
+  background: linear-gradient(135deg, #d97706 0%, #c2410c 100%);
+  border-color: #b45309;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.44);
+}
+
+.icon-btn-tour.tour-pulse {
+  animation: tourBtnPulse 2.2s ease-in-out infinite;
 }
 
 /* ==================== Main Stage ==================== */
@@ -1881,6 +1949,223 @@ html, body {
   text-decoration: underline;
 }
 
+/* ==================== Game-Style Spotlight Onboarding Overlay ==================== */
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: auto;
+  animation: tourFadeIn 0.2s ease;
+}
+
+.tour-overlay.hidden {
+  display: none;
+}
+
+@keyframes tourFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.tour-mask-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes tourFrameGlow {
+  0%, 100% { stroke-opacity: 0.95; }
+  50%      { stroke-opacity: 0.52; }
+}
+
+.tour-cutout-frame {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-dasharray: 8 5;
+  animation: tourFrameGlow 2.4s ease-in-out infinite;
+}
+
+.tour-connector {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.9;
+}
+
+.tour-cards-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tour-card {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  border-radius: 13px;
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  border-left: 4.5px solid var(--tc-color, #38bdf8);
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.tour-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tour-num-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tc-color, #38bdf8);
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tour-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.tour-step-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.09);
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+
+.tour-card-body {
+  color: #e2e8f0;
+  font-size: 12.3px;
+  line-height: 1.56;
+}
+
+.tour-card-body strong {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.tour-card-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tour-card-list li {
+  color: #e2e8f0;
+}
+
+.tour-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.tour-step-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.45);
+  transition: all 0.16s ease;
+}
+
+.tour-dot.active {
+  width: 18px;
+  background: var(--tc-color, #38bdf8);
+}
+
+.tour-step-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.tour-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.48);
+  z-index: 5;
+}
+
+.tour-controls.hidden {
+  display: none;
+}
+
+.tour-ctrl-btn {
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tour-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #cbd5e1;
+}
+
+.tour-ctrl-btn.primary {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border-color: #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38);
+}
+
+.tour-ctrl-btn.primary:hover {
+  background: linear-gradient(135deg, #d97706 0%, #c2410c 100%);
+}
+
+.tour-ctrl-btn.sm {
+  padding: 5px 11px;
+  font-size: 11.5px;
+}
+
 /* ==================== Laptop Compact Breakpoint (Covers 1280px, 1440px, and 1536px @125% DPI!) ==================== */
 @media (max-width: 1560px) {
   .topbar {
@@ -1888,13 +2173,12 @@ html, body {
     gap: 10px;
     flex-wrap: nowrap;
   }
-  .brand-logo { width: 34px; height: 34px; font-size: 17px; border-radius: 9px; }
-  .brand-title { font-size: 15px; white-space: nowrap; }
-  .brand-sub-en { display: none; }
-  .brand-sub { margin-top: 2px; gap: 5px; }
-  .view-switcher { gap: 6px; flex-wrap: nowrap; }
-  .view-btn { font-size: 13px; padding: 6px 12px; border-radius: 9px; white-space: nowrap; }
-  .view-btn .view-ico { font-size: 14.5px; }
+  .brand-logo { width: 34px; height: 34px; font-size: 17px; border-radius: 9px; flex-shrink: 0; }
+  .brand-title { font-size: 13.5px; white-space: nowrap; gap: 4px; }
+  .brand-sub { margin-top: 2px; gap: 5px; font-size: 11.5px; }
+  .view-switcher { gap: 5px; flex-wrap: nowrap; }
+  .view-btn { font-size: 12.8px; padding: 5.5px 11px; border-radius: 9px; white-space: nowrap; gap: 5px; }
+  .view-btn .view-ico { font-size: 14px; }
   .header-links { gap: 4px; flex-shrink: 0; }
   .ext-link { font-size: 11.5px; padding: 4px 8px; border-radius: 7px; }
   .toolbar { padding: 6px 14px; gap: 8px; }
@@ -1905,6 +2189,14 @@ html, body {
   .badge-legend-group::-webkit-scrollbar { display: none; }
   .badge-legend-title { font-size: 13px; padding-right: 7px; }
   .bottom-badge-bar .filter-pill { font-size: 12.5px; padding: 5px 11px; }
+}
+
+@media (max-width: 1360px) {
+  .topbar { padding: 6px 11px; gap: 8px; }
+  .brand-title { font-size: 12.8px; letter-spacing: -0.25px; }
+  .view-btn { font-size: 12.2px; padding: 5px 9px; gap: 4px; }
+  .view-btn .view-ico { font-size: 13.5px; }
+  .ext-link { font-size: 11px; padding: 4px 7px; }
 }
 
 @media (max-width: 900px) {
@@ -2038,9 +2330,16 @@ html, body {
   .header-links { order: 2; margin-left: auto; flex-shrink: 0; }
   .view-switcher { order: 3; width: 100%; min-width: 0; }
   .header-links .ext-link:not(.ext-xmol):not(.ext-gh) { display: none; }
-  .brand-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-sub-en { display: none; }
+  .brand-title {
+    font-size: 11.5px;
+    line-height: 1.28;
+    white-space: normal;
+    display: block;
+    overflow: visible;
+  }
+  .brand-title .bt-sep { margin: 0 3px; }
   .brand-sub { gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+  .brand-sub-zh { font-size: 10.5px; }
   .brand-sub .count-pill,
   .brand-sub .visit-pill { font-size: 10px; padding: 1px 6px; }
   .drawer-header { gap: 8px; padding: 6px 12px 8px; }

@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="GRAPH · 贵州大学葛翔课题组论文知识图谱 (Xiang Ge, GZU)" />
   <meta name="twitter:description" content="Interactive publication knowledge graph of Prof. Xiang Ge's group at Guizhou University (40 papers across supercapacitor self-discharge, battery recycling, flexible storage &amp; DES synthesis)." />
-  <link rel="stylesheet" href="./style.css?v=20261222113400" />
+  <link rel="stylesheet" href="./style.css?v=20261222190242" />
   <!-- SEO_JSONLD_START -->
   <script type="application/ld+json">
 {
@@ -2088,12 +2088,16 @@
       <div class="brand-area" tabindex="0">
         <div class="brand-logo" aria-hidden="true">G</div>
         <div class="brand-text">
-          <h1 class="brand-title">GRAPH · 贵州大学葛翔课题组</h1>
-          <p class="brand-sub"><span class="brand-sub-en">Ge-group Research Archive &amp; Publication Hub</span><span id="paperCountBadge" class="count-pill"></span><span id="visitStatsPill" class="visit-pill hidden" title="线上实时累计访问量（PV）与独立访客数（UV）">👁️ 访问 <span id="busuanzi_value_site_pv"></span> · 访客 <span id="busuanzi_value_site_uv"></span></span></p>
+          <h1 class="brand-title">
+            <span class="bt-acronym">GRAPH</span>
+            <span class="bt-sep">·</span>
+            <span class="bt-full"><em>G</em>e-group <em>R</em>esearch <em>A</em>rchive &amp; <em>P</em>ublication <em>H</em>ub</span>
+          </h1>
+          <p class="brand-sub"><span class="brand-sub-zh">贵州大学葛翔课题组</span><span id="paperCountBadge" class="count-pill"></span><span id="visitStatsPill" class="visit-pill hidden" title="线上实时累计访问量（PV）与独立访客数（UV）">👁️ 访问 <span id="busuanzi_value_site_pv"></span> · 访客 <span id="busuanzi_value_site_uv"></span></span></p>
         </div>
         <div class="brand-popover" role="tooltip">
           <div class="bp-full"><strong>G</strong>e-group <strong>R</strong>esearch <strong>A</strong>rchive &amp; <strong>P</strong>ublication <strong>H</strong>ub</div>
-          <div class="bp-sub">贵州大学材料与冶金学院 · 葛翔课题组交互式论文知识网络</div>
+          <div class="bp-sub">贵州大学材料与冶金学院 · 葛翔课题组交互式论文知识网络（Guizhou University）</div>
         </div>
       </div>
 
@@ -2134,6 +2138,7 @@
       </div>
 
       <div class="canvas-actions">
+        <button type="button" id="btnOnboardingTour" class="icon-btn icon-btn-tour" title="首次访问？点击开启交互式页面功能指引">🧭 <span class="tour-btn-txt">新手引导</span></button>
         <button id="btnListToggle" class="icon-btn" title="论文目录列表">☰ 目录</button>
         <button id="btnToggleEdges" class="icon-btn icon-btn-edge" title="切换连线模式：智能降噪（悬停/点选高亮）或显示全部连线">🔗 连线：智能降噪</button>
         <button id="btnToggleExpandAll" class="icon-btn icon-btn-accent hidden" title="一键展开或收起全部大类下的细分小类">⊞ 展开全部小类</button>
@@ -2309,9 +2314,16 @@
     </div>
   </div>
 
+  <!-- Game-Style Spotlight Onboarding Overlay -->
+  <div id="tourOverlay" class="tour-overlay hidden" role="dialog" aria-modal="true" aria-label="页面功能新手指引">
+    <svg id="tourMaskSvg" class="tour-mask-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="tourCardsLayer" class="tour-cards-layer"></div>
+    <div id="tourControls" class="tour-controls"></div>
+  </div>
+
   <!-- Local zero-CDN generated data -->
-  <script src="./data/graph_data.js?v=20261222113400"></script>
-  <script src="./app.js?v=20261222113400"></script>
+  <script src="./data/graph_data.js?v=20261222190242"></script>
+  <script src="./app.js?v=20261222190242"></script>
   <!-- SEO_NOSCRIPT_START -->
   <noscript>
     <main style="max-width:960px;margin:24px auto;padding:0 18px;font-family:sans-serif;line-height:1.7;color:#0f172a">

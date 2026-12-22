@@ -55,6 +55,11 @@
 
   const btnToggleExpandAll = document.getElementById('btnToggleExpandAll');
   const btnToggleEdges = document.getElementById('btnToggleEdges');
+  const btnOnboardingTour = document.getElementById('btnOnboardingTour');
+  const tourOverlay = document.getElementById('tourOverlay');
+  const tourMaskSvg = document.getElementById('tourMaskSvg');
+  const tourCardsLayer = document.getElementById('tourCardsLayer');
+  const tourControls = document.getElementById('tourControls');
 
   const papersById = new Map(DATA.papers.map(p => [p.id, p]));
   const themesById = new Map(DATA.themes.map(t => [t.id, t]));
@@ -1926,7 +1931,418 @@
     });
   }
 
+  // ==================== Game-Style Spotlight Onboarding Guide ====================
+  const TOUR_SEEN_KEY = 'graph_onboarding_tour_seen_v1';
+  const tourState = {
+    open: false,
+    mode: 'overview', // 'overview' (4 zones at once on desktop >= 1100px) | 'step' (1/4 -> 4/4)
+    stepIdx: 0
+  };
+
+  function updateTourButtonLabel() {
+    if (!btnOnboardingTour) return;
+    const lbl = btnOnboardingTour.querySelector('.tour-btn-txt');
+    if (lbl) lbl.textContent = window.innerWidth <= 600 ? '引导' : '新手引导';
+  }
+
+  try {
+    if (btnOnboardingTour && !localStorage.getItem(TOUR_SEEN_KEY)) {
+      btnOnboardingTour.classList.add('tour-pulse');
+    }
+  } catch {}
+  updateTourButtonLabel();
+
+  const TOUR_ZONES = [
+    {
+      key: 'views',
+      num: '1',
+      color: '#38bdf8',
+      title: '四大知识图谱视图',
+      bodyHtml: '点击上方卡片一键切换视角：<strong>研究主题</strong>、<strong>发表时间轴</strong>、<strong>研究材料体系</strong>与<strong>核心方法/构型</strong>（材料与方法视图点开大类可展开细分小类）。'
+    },
+    {
+      key: 'tools',
+      num: '2',
+      color: '#34d399',
+      title: '学术主页与画布工具',
+      bodyHtml: '顶栏直达 <strong>X-MOL、Scholar、ORCID、GitHub</strong>；下方工具栏可打开目录、切换连线降噪、浏览纯文本全览或缩放居中（左侧框支持关键词搜索）。'
+    },
+    {
+      key: 'canvas',
+      num: '3',
+      color: '#fbbf24',
+      title: '交互式论文知识画布（核心玩法）',
+      bodyHtml: `
+        <ul class="tour-card-list">
+          <li><strong>浏览</strong>：滚轮/双指缩放、拖拽平移；鼠标悬停卡片可看<strong>完整英文标题</strong>并点亮关联连线。</li>
+          <li><strong>点击任意论文卡片</strong>展开渐进式详情：置顶看<strong>导师亲笔点评</strong>、中英摘要、实验方法与折叠细节。</li>
+          <li>直达 <strong>DOI 原文</strong>、一键复制引用，点击关联卡片可顺脉络跳转上下游论文。</li>
+          <li>导师可在 GitHub 补充点评，学生可<strong>免账号一键提交批注 / 纠错</strong>。</li>
+        </ul>
+      `
+    },
+    {
+      key: 'badges',
+      num: '4',
+      color: '#c084fc',
+      title: '徽章图例与一键筛选',
+      bodyHtml: '卡片顶部徽章与流光特效对应不同学术亮点；点击下方任意徽章即可一键筛选，再次点击还原全部论文。'
+    }
+  ];
+
+  function clampBox(x, y, w, h, vw, vh) {
+    const nx = Math.max(4, Math.min(vw - 24, x));
+    const ny = Math.max(4, Math.min(vh - 24, y));
+    const nw = Math.max(20, Math.min(vw - nx - 4, w));
+    const nh = Math.max(20, Math.min(vh - ny - 4, h));
+    return { x: nx, y: ny, w: nw, h: nh };
+  }
+
+  function rectFromEl(sel, padX = 6, padY = 4) {
+    const node = document.querySelector(sel);
+    if (!node) return null;
+    const r = node.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return null;
+    return clampBox(r.left - padX, r.top - padY, r.width + padX * 2, r.height + padY * 2, window.innerWidth, window.innerHeight);
+  }
+
+  function getTourZoneRects(mode) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const gRect = graphContainer.getBoundingClientRect();
+    const stageTop = gRect.top;
+    const stageH = Math.max(200, gRect.height);
+
+    const viewsR = rectFromEl('.view-switcher', 6, 4);
+    const linksR = rectFromEl('.header-links', 6, 4);
+    const actionsR = rectFromEl('.canvas-actions', 6, 4);
+    const badgesR = rectFromEl('.bottom-badge-bar', -6, -2);
+
+    let canvasR;
+    if (mode === 'overview') {
+      const cx = Math.round(vw * 0.27);
+      const cw = Math.round(vw * 0.295);
+      const cy = Math.round(stageTop + Math.max(115, stageH * 0.20));
+      const ch = Math.round(Math.min(285, Math.max(170, stageH * 0.45)));
+      canvasR = clampBox(cx, cy, cw, ch, vw, vh);
+    } else {
+      const mx = vw <= 600 ? 12 : Math.round(vw * 0.14);
+      const cy = Math.round(stageTop + 12);
+      const ch = Math.round(Math.min(270, Math.max(135, stageH * (vw <= 600 ? 0.36 : 0.42))));
+      canvasR = clampBox(mx, cy, vw - mx * 2, ch, vw, vh);
+    }
+
+    return {
+      views: viewsR ? [viewsR] : [],
+      tools: [linksR, actionsR].filter(Boolean),
+      canvas: [canvasR],
+      badges: badgesR ? [badgesR] : []
+    };
+  }
+
+  function drawTourMaskAndFrames(activeZones, zoneRects, connectors = []) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    tourMaskSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+    tourMaskSvg.innerHTML = '';
+
+    const defs = el('defs', {}, tourMaskSvg);
+    const mask = el('mask', { id: 'tourCutoutMask' }, defs);
+    el('rect', { x: 0, y: 0, width: vw, height: vh, fill: '#ffffff' }, mask);
+
+    const frameG = el('g', { 'pointer-events': 'none' }, tourMaskSvg);
+
+    for (const z of activeZones) {
+      const boxes = zoneRects[z.key] || [];
+      boxes.forEach((b, bi) => {
+        el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, ry: 12, fill: '#000000' }, mask);
+        el('rect', {
+          x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, ry: 12,
+          stroke: z.color,
+          class: 'tour-cutout-frame'
+        }, frameG);
+
+        if (bi === 0) {
+          let bx = b.x + 12;
+          let by = b.y + 12;
+          if ((z.key === 'views' || z.key === 'tools') && b.x > 22) {
+            bx = b.x - 11;
+            by = b.y + b.h / 2;
+          } else if (z.key === 'badges') {
+            bx = b.x + 18;
+            by = Math.max(12, b.y - 2);
+          }
+          el('circle', { cx: bx, cy: by, r: 11, fill: z.color, stroke: '#0f172a', 'stroke-width': 2 }, frameG);
+          const nt = el('text', {
+            x: bx, y: by + 4, 'text-anchor': 'middle',
+            fill: '#0f172a', 'font-size': 12, 'font-weight': 900
+          }, frameG);
+          nt.textContent = z.num;
+        }
+      });
+    }
+
+    // Dimmed backdrop clickable to dismiss
+    el('rect', {
+      x: 0, y: 0, width: vw, height: vh,
+      fill: 'rgba(15, 23, 42, 0.74)',
+      mask: 'url(#tourCutoutMask)',
+      'data-tour-backdrop': '1'
+    }, tourMaskSvg);
+
+    // Put frame layer ABOVE dimmed backdrop so glowing borders stay crisp
+    tourMaskSvg.appendChild(frameG);
+
+    // Curved pointer connectors from cards to target frames
+    const connG = el('g', { 'pointer-events': 'none' }, tourMaskSvg);
+    for (const c of connectors) {
+      const mx = (c.x1 + c.x2) / 2;
+      const my = (c.y1 + c.y2) / 2;
+      const qx = c.curve === 'h' ? mx : c.x1;
+      const qy = c.curve === 'h' ? c.y1 : my;
+      el('path', {
+        d: `M ${c.x1} ${c.y1} Q ${qx} ${qy} ${c.x2} ${c.y2}`,
+        stroke: c.color,
+        class: 'tour-connector'
+      }, connG);
+      el('circle', { cx: c.x2, cy: c.y2, r: 4.5, fill: c.color, stroke: '#0f172a', 'stroke-width': 1.5 }, connG);
+    }
+  }
+
+  function renderTour() {
+    if (!tourState.open || !tourOverlay) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const canOverview = vw >= 1100 && vh >= 640;
+    const effectiveMode = (tourState.mode === 'overview' && canOverview) ? 'overview' : 'step';
+
+    const zoneRects = getTourZoneRects(effectiveMode);
+    tourCardsLayer.innerHTML = '';
+
+    if (effectiveMode === 'overview') {
+      const gRect = graphContainer.getBoundingClientRect();
+      const stageTop = gRect.top;
+      const stageBottom = gRect.bottom;
+      const padEdge = 18;
+
+      const cardEls = {};
+      for (const z of TOUR_ZONES) {
+        const card = document.createElement('div');
+        card.className = 'tour-card';
+        card.style.setProperty('--tc-color', z.color);
+        card.innerHTML = `
+          <div class="tour-card-head">
+            <span class="tour-num-badge">${z.num}</span>
+            <span class="tour-card-title">${z.title}</span>
+          </div>
+          <div class="tour-card-body">${z.bodyHtml}</div>
+        `;
+        tourCardsLayer.appendChild(card);
+        cardEls[z.key] = card;
+      }
+
+      // Position Card 1 (top-left of canvas, pointing up-right to .view-switcher)
+      const w1 = Math.min(305, Math.round(vw * 0.24));
+      cardEls.views.style.width = `${w1}px`;
+      cardEls.views.style.left = `${padEdge}px`;
+      cardEls.views.style.top = `${Math.round(stageTop + 14)}px`;
+
+      // Position Card 2 (top-right of canvas, pointing up to .header-links + .canvas-actions)
+      const w2 = Math.min(335, Math.round(vw * 0.26));
+      cardEls.tools.style.width = `${w2}px`;
+      cardEls.tools.style.left = `${vw - w2 - padEdge}px`;
+      cardEls.tools.style.top = `${Math.round(stageTop + 14)}px`;
+
+      // Measure Card 2 bottom dynamically so Card 3 NEVER overlaps Card 2 at any DPI!
+      const c2Rect = cardEls.tools.getBoundingClientRect();
+      const z3 = zoneRects.canvas[0];
+      const w3 = Math.min(410, Math.max(300, vw - (z3.x + z3.w) - padEdge - 26));
+      const c3Left = Math.min(vw - w3 - padEdge, z3.x + z3.w + 26);
+      cardEls.canvas.style.width = `${w3}px`;
+      cardEls.canvas.style.left = `${c3Left}px`;
+      const desiredC3Top = Math.max(Math.round(c2Rect.bottom + 14), Math.round(z3.y + 6));
+      cardEls.canvas.style.top = `${desiredC3Top}px`;
+      const c3RectCheck = cardEls.canvas.getBoundingClientRect();
+      if (c3RectCheck.bottom > stageBottom - 62) {
+        cardEls.canvas.style.top = `${Math.max(Math.round(c2Rect.bottom + 10), Math.round(stageBottom - 62 - c3RectCheck.height))}px`;
+      }
+
+      // Position Card 4 (bottom-left of canvas, pointing down to .bottom-badge-bar)
+      const w4 = Math.min(315, Math.max(250, z3.x - padEdge - 14));
+      cardEls.badges.style.width = `${w4}px`;
+      cardEls.badges.style.left = `${padEdge}px`;
+      cardEls.badges.style.bottom = `${Math.round(vh - stageBottom + 14)}px`;
+
+      // Build crisp connectors from actual measured card boxes to target frames
+      const connectors = [];
+      const r1 = cardEls.views.getBoundingClientRect();
+      const t1 = zoneRects.views[0];
+      if (t1) {
+        connectors.push({ x1: r1.right - 26, y1: r1.top, x2: Math.max(t1.x + 24, Math.min(t1.x + t1.w - 24, r1.right + 40)), y2: t1.y + t1.h, color: '#38bdf8', curve: 'v' });
+      }
+      const r2 = cardEls.tools.getBoundingClientRect();
+      const t2 = zoneRects.tools[zoneRects.tools.length - 1];
+      if (t2) {
+        connectors.push({ x1: r2.left + r2.width * 0.55, y1: r2.top, x2: Math.max(t2.x + 24, Math.min(t2.x + t2.w - 24, r2.left + r2.width * 0.55)), y2: t2.y + t2.h, color: '#34d399', curve: 'v' });
+      }
+      const r3 = cardEls.canvas.getBoundingClientRect();
+      connectors.push({ x1: r3.left, y1: Math.min(z3.y + z3.h - 24, Math.max(z3.y + 24, r3.top + r3.height * 0.36)), x2: z3.x + z3.w, y2: Math.min(z3.y + z3.h - 24, Math.max(z3.y + 24, r3.top + r3.height * 0.36)), color: '#fbbf24', curve: 'h' });
+      const r4 = cardEls.badges.getBoundingClientRect();
+      const t4 = zoneRects.badges[0];
+      if (t4) {
+        connectors.push({ x1: r4.left + r4.width * 0.45, y1: r4.bottom, x2: r4.left + r4.width * 0.45, y2: t4.y, color: '#c084fc', curve: 'v' });
+      }
+
+      drawTourMaskAndFrames(TOUR_ZONES, zoneRects, connectors);
+
+      tourControls.classList.remove('hidden');
+      tourControls.innerHTML = `
+        <button type="button" class="tour-ctrl-btn" id="btnTourSwitchStep">🎯 切为分步聚光灯 (1/4)</button>
+        <button type="button" class="tour-ctrl-btn primary" id="btnTourDone">✓ 我知道了，开始探索</button>
+      `;
+      document.getElementById('btnTourSwitchStep')?.addEventListener('click', () => {
+        tourState.mode = 'step';
+        tourState.stepIdx = 0;
+        renderTour();
+      });
+      document.getElementById('btnTourDone')?.addEventListener('click', closeOnboardingTour);
+    } else {
+      // Step-by-Step Spotlight Tour (Mobile default + Desktop optional)
+      tourControls.classList.add('hidden');
+      const idx = Math.max(0, Math.min(TOUR_ZONES.length - 1, tourState.stepIdx));
+      const z = TOUR_ZONES[idx];
+      const boxes = zoneRects[z.key] || [];
+      const primaryBox = boxes[boxes.length - 1] || { x: vw * 0.1, y: vh * 0.2, w: vw * 0.8, h: 60 };
+
+      const card = document.createElement('div');
+      card.className = 'tour-card';
+      card.style.setProperty('--tc-color', z.color);
+      const cardW = Math.min(420, vw - 24);
+      card.style.width = `${cardW}px`;
+
+      const dotsHtml = TOUR_ZONES.map((_, di) => `<span class="tour-dot ${di === idx ? 'active' : ''}"></span>`).join('');
+      const isLast = idx === TOUR_ZONES.length - 1;
+      card.innerHTML = `
+        <div class="tour-card-head">
+          <span class="tour-num-badge">${z.num}</span>
+          <span class="tour-card-title">${z.title}</span>
+          <span class="tour-step-tag">${idx + 1} / ${TOUR_ZONES.length}</span>
+        </div>
+        <div class="tour-card-body">${z.bodyHtml}</div>
+        <div class="tour-step-actions">
+          <div class="tour-step-dots">${dotsHtml}</div>
+          <div class="tour-step-btns">
+            ${canOverview ? '<button type="button" class="tour-ctrl-btn sm" id="btnStepToOverview">🗺️ 全景</button>' : ''}
+            ${idx > 0 ? '<button type="button" class="tour-ctrl-btn sm" id="btnStepPrev">上一步</button>' : '<button type="button" class="tour-ctrl-btn sm" id="btnStepSkip">跳过</button>'}
+            <button type="button" class="tour-ctrl-btn sm primary" id="btnStepNext">${isLast ? '✓ 开始探索' : '下一步 →'}</button>
+          </div>
+        </div>
+      `;
+      tourCardsLayer.appendChild(card);
+
+      // Smartly place card above or below the highlighted box without clipping
+      const cRect = card.getBoundingClientRect();
+      const targetMidX = primaryBox.x + primaryBox.w / 2;
+      const left = Math.max(12, Math.min(vw - cardW - 12, Math.round(targetMidX - cardW / 2)));
+      let top;
+      const spaceBelow = vh - (primaryBox.y + primaryBox.h);
+      if (z.key === 'badges' || spaceBelow < cRect.height + 24) {
+        top = Math.max(12, Math.round(primaryBox.y - cRect.height - 16));
+      } else {
+        top = Math.min(vh - cRect.height - 12, Math.round(primaryBox.y + primaryBox.h + 16));
+      }
+      card.style.left = `${left}px`;
+      card.style.top = `${top}px`;
+
+      const connectors = [];
+      const placed = card.getBoundingClientRect();
+      const aboveTarget = placed.bottom <= primaryBox.y;
+      const anchorX = Math.max(primaryBox.x + 20, Math.min(primaryBox.x + primaryBox.w - 20, placed.left + placed.width / 2));
+      connectors.push({
+        x1: anchorX,
+        y1: aboveTarget ? placed.bottom : placed.top,
+        x2: anchorX,
+        y2: aboveTarget ? primaryBox.y : primaryBox.y + primaryBox.h,
+        color: z.color,
+        curve: 'v'
+      });
+
+      drawTourMaskAndFrames([z], zoneRects, connectors);
+
+      document.getElementById('btnStepToOverview')?.addEventListener('click', () => {
+        tourState.mode = 'overview';
+        renderTour();
+      });
+      document.getElementById('btnStepSkip')?.addEventListener('click', closeOnboardingTour);
+      document.getElementById('btnStepPrev')?.addEventListener('click', () => {
+        tourState.stepIdx = Math.max(0, tourState.stepIdx - 1);
+        renderTour();
+      });
+      document.getElementById('btnStepNext')?.addEventListener('click', () => {
+        if (isLast) closeOnboardingTour();
+        else {
+          tourState.stepIdx = Math.min(TOUR_ZONES.length - 1, tourState.stepIdx + 1);
+          renderTour();
+        }
+      });
+    }
+  }
+
+  function openOnboardingTour(forceMode = null, forceStep = 0) {
+    if (!tourOverlay) return;
+    // Close obstructing drawers/modals so all 4 UI zones stay unobstructed
+    closeStudentModal();
+    listSidebar.classList.add('hidden');
+    if (state.selectedPaperId) {
+      closeDrawer();
+      renderGraph(false);
+    }
+    hideTooltip();
+
+    try { localStorage.setItem(TOUR_SEEN_KEY, '1'); } catch {}
+    btnOnboardingTour?.classList.remove('tour-pulse');
+
+    tourState.open = true;
+    tourState.mode = forceMode || (window.innerWidth >= 1100 ? 'overview' : 'step');
+    tourState.stepIdx = Math.max(0, Math.min(TOUR_ZONES.length - 1, forceStep));
+    tourOverlay.classList.remove('hidden');
+    renderTour();
+  }
+
+  function closeOnboardingTour() {
+    if (!tourOverlay) return;
+    tourState.open = false;
+    tourOverlay.classList.add('hidden');
+  }
+
+  btnOnboardingTour?.addEventListener('click', () => openOnboardingTour());
+
+  tourOverlay?.addEventListener('click', (ev) => {
+    if (ev.target === tourOverlay || ev.target === tourMaskSvg || ev.target?.dataset?.tourBackdrop === '1') {
+      closeOnboardingTour();
+    }
+  });
+
   window.addEventListener('keydown', (ev) => {
+    if (tourState.open) {
+      if (ev.key === 'Escape') {
+        closeOnboardingTour();
+        return;
+      }
+      if (tourState.mode === 'step' || window.innerWidth < 1100) {
+        if (ev.key === 'ArrowRight') {
+          if (tourState.stepIdx >= TOUR_ZONES.length - 1) closeOnboardingTour();
+          else { tourState.stepIdx++; renderTour(); }
+          return;
+        }
+        if (ev.key === 'ArrowLeft') {
+          tourState.stepIdx = Math.max(0, tourState.stepIdx - 1);
+          renderTour();
+          return;
+        }
+      }
+      return;
+    }
     if (ev.key === 'Escape') {
       if (studentModal && !studentModal.classList.contains('hidden')) {
         closeStudentModal();
@@ -1948,6 +2364,10 @@
   window.addEventListener('resize', () => {
     updateEdgeToggleButton();
     updateExpandAllButton();
+    updateTourButtonLabel();
+    if (tourState.open) {
+      renderTour();
+    }
     const w = window.innerWidth;
     const h = window.innerHeight;
     const widthChanged = Math.abs(w - lastViewportW) >= 24;
@@ -1965,6 +2385,7 @@
       lastViewportW = window.innerWidth;
       lastViewportH = window.innerHeight;
       renderGraph(true);
+      if (tourState.open) renderTour();
       if (state.selectedPaperId) {
         if (window.innerWidth <= 900 && !detailDrawer.classList.contains('sheet-full')) {
           focusSelectedNeighborhoodOnMobile(state.selectedPaperId);
@@ -1994,6 +2415,11 @@
   renderGraph(true);
   if (initPaper && papersById.has(initPaper)) {
     selectPaper(initPaper);
+  }
+  const initTour = initParams.get('tour');
+  if (initTour) {
+    const stepParam = Math.max(0, (parseInt(initParams.get('tour_step') || '1', 10) || 1) - 1);
+    openOnboardingTour(initTour === 'step' ? 'step' : null, stepParam);
   }
 
   // Non-blocking resilient visit counter (Vercount primary + Busuanzi fallback; runs only on live http/https!)
