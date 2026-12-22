@@ -62,9 +62,9 @@
 **GRAPH（Ge-group Research Archive & Publication Hub）** 是贵州大学材料与冶金学院**葛翔课题组**的交互式学术成果知识网络（已完整收录 2013–2026 年 **40 篇**代表性论文，与 X-MOL 主页完全对齐）。项目以标准 **Obsidian Markdown** 为单一事实源，结合零外部 CDN 依赖的矢量交互引擎与 **GitHub Actions** 全自动流水线，实现“本地 Obsidian 知识管理 + 课题组协同批注 + 国内外免翻墙桌面/手机直连访问”的一体化体验：
 
 - **🎯 四大研究领域圈与跨领域交界区**：围绕 *共轭构型与超级电容器自放电调控*、*废旧锂电池绿色回收与浸出液循环*、*柔性储能器件与凝胶电解质*、*离子热与 DES 纳米材料合成* 四大方向，跨领域桥梁论文自动定位在相邻领域圈的几何重叠交界区并以双色流光高亮。
-- **🧭 四视图多维切换 + 两级可扩展树 + 智能连线降噪**：支持一键切换 **研究主题（默认） / 发表时间轴（老论文→新论文 83 条演进脉络） / 研究材料体系（5 大类按需展开小类 + 3 列紧凑矩阵） / 核心方法与构型（5 大类按需展开小类 + 3 列紧凑矩阵）**；顶部支持「智能降噪 / 全部显示」连线切换，悬停任意卡片或分类即时高亮专属脉络。
-- **✨ 底部一键徽章筛选与渐进式披露笔记**：长方框卡片直接展示第一作者、期刊缩写、年份与原英文标题；点击底部 **✍️ 课题组亲笔点评**、**🎓 本科生一作**、**📰 公众号/媒体报道**、**🔥 学术被引 50+**（每半年通过 GitHub Actions 自动刷新并重部署）与 **🔀 跨领域桥梁** 徽章即可一键筛选，多徽章叠加自动呈现炫彩流光特效；点开卡片可渐进式阅读中英摘要、方法结论、论文脉络跳转及默认折叠的实验细节。
-- **📱 桌面与手机微信端全适配**：支持电脑滚轮缩放拖拽以及手机/微信内置浏览器单指拖拽与双指捏合缩放。
+- **🧭 苹果风极简界面 + 四视图切换 + 智能交互**：采用**单行半透明毛玻璃顶栏**、顶部 4 枚立体光泽视图按钮、紧凑 `⌘K` 搜索、`? 新手引导`（游戏式 4 区聚光灯指引）与 **`···` 磨砂收纳菜单**（收纳论文索引目录、纯文本学术全览、连线智能降噪 iOS 开关与 5 大外链），画布占比达 ~90%。支持一键切换 **研究主题（默认） / 时间轴（老论文→新论文 83 条演进脉络） / 材料体系（5 大类点卡片聚焦论文 + 点「展开小类」按需展开 + 4 列宽屏矩阵） / 方法构型（同上）**，首屏即享清晰大字阅读倍率，右下角可一键切换「全览 / 阅读」。
+- **✨ 悬浮毛玻璃徽章筛选与双向渐进式笔记**：长方框卡片直接展示第一作者、期刊缩写、年份与原英文标题；底部悬浮彩色徽章胶囊支持 **✍️ 亲笔点评**、**🎓 本科生一作**、**📰 媒体报道**、**🔥 被引 50+**（每半年通过 GitHub Actions 自动刷新并重部署）与 **🔀 跨领域** 一键筛选（与当前选中论文完美共存、再次点击已选论文即可反选），多徽章叠加呈现炫彩流光特效；点开卡片可渐进式阅读中英摘要、方法结论、**完整双向关联脉络（支持一键展开查看更多）**及默认折叠的实验细节。
+- **📱 全端精调（大屏 / 笔记本 / 手机微信）**：电脑端支持滚轮缩放拖拽与 `⌘K` 快捷检索；手机与微信端支持单指拖拽、双指捏合缩放，点击论文自动启用**半屏详情抽屉 + 顶部居中高亮连线**。
 
 [⬆ 返回顶部导航](#top)
 
@@ -100,12 +100,12 @@
 **GRAPH (Ge-group Research Archive & Publication Hub)** is an interactive publication knowledge graph and progressive-disclosure research archive for **Prof. Xiang Ge's Research Group** at the Department of Materials and Metallurgy, **Guizhou University (GZU)**, indexing **40 publications (2013–2026)** synchronized with our X-MOL group homepage.
 
 - **Single Source of Truth**: Pure Obsidian-compatible Markdown notes (`content/papers/*.md`) with YAML metadata, wikilinks, collapsible callouts, and automatic stripping of private `%% ... %%` comments.
-- **4 Interactive Views & Smart Edge Decluttering**:
-  1. **Research Themes (Default)** — 4 dynamically auto-sized overlapping domain circles with 8 cross-disciplinary bridge papers positioned at geometric intersections.
+- **Apple-Style Frosted UI, 4 Interactive Views & Onboarding Tour**: Single-row translucent glass header (~90% full-bleed canvas), `⌘K` Spotlight search, interactive 4-zone spotlight onboarding guide, and a macOS-style `···` popover menu (paper directory, static catalog, iOS edge-mode toggle, and 5 academic profiles). Includes:
+  1. **Research Themes (Default)** — 4 dynamically auto-sized overlapping domain circles with 8 cross-disciplinary bridge papers positioned at geometric intersections, opening at a crisp readable-first zoom with a floating bottom-right `全览 / 阅读` toggle.
   2. **Chronological Timeline** — 83 directed lineage arrows flowing from earlier foundational works to newer advances.
-  3. **Material Systems** & **Core Methods / Architectures** — 5 top-level categories each, expandable on demand into sub-categories (`Major → Sub → Clustered 3-Column Paper Matrix`) with cursor-anchored zoom preservation.
-- **Unified Bottom Badge Filters & Composable FX**: Directly click bottom badges to filter by Group Insights (`✍️`), Undergraduate First-Author (`🎓`), Media/WeChat Features (`📰`), High Citations 50+ (`🔥`, auto-refreshed semi-annually via Crossref/OpenAlex/Semantic Scholar), and Cross-Domain Bridges (`🔀`), with multi-badge iridescent foil card effects.
-- **Zero-CDN & Mobile-Ready**: Self-contained static bundle under `site/` with desktop mouse controls and mobile single-finger pan / two-finger pinch-zoom, automatically built and deployed via GitHub Actions.
+  3. **Material Systems** & **Core Methods / Architectures** — 5 major categories each (`4-Column Landscape Paper Matrix`); clicking a major card directly highlights all its papers, while a prominent stacked-deck **`展开小类`** button expands sub-categories on demand.
+- **Floating Badge Filter Dock, Coexistence & Full Bidirectional Relations**: Click floating bottom badge pills to filter by Group Insights (`✍️`), Undergraduate First-Author (`🎓`), Media/WeChat Features (`📰`), High Citations 50+ (`🔥`, auto-refreshed semi-annually via Crossref/OpenAlex/Semantic Scholar), and Cross-Domain Bridges (`🔀`) — working seamlessly alongside an open selected paper (click an already-selected paper again to deselect). The reading drawer aggregates all bidirectional graph relations (`← Upstream / → Downstream / ↔ Peer`) with a 1-click expand-more toggle.
+- **Zero-CDN & Multi-Device Ready**: Self-contained static bundle under `site/` with desktop mouse/keyboard controls and a mobile half-screen split drawer (simultaneously displaying paper notes and auto-framed lineage arrows), automatically built and deployed via GitHub Actions.
 
 [⬆ 返回顶部导航](#top)
 
@@ -117,9 +117,13 @@
 
 > 查看全部历史详细变更请打开 👉 **[CHANGELOG.md](./CHANGELOG.md)**
 
-- **`v2.2.0` (2026-12-22)** — **笔记本视图舒适倍率升级 & 学生零账号批注弹窗 / Laptop Comfort-Zoom & Zero-Account Student Modal**
-  - 优化笔记本宽屏（≤1420px）上下栏强制单行减负（腾出 ~115px 画布高度）、移除底部不可点击的“多徽章特效”提示、材料/方法右侧升为 4 列宽屏矩阵、详情抽屉自适应收窄（380–520px）；打开与切换 4 个视图均默认以 **1.35× 舒适倍率**展示（时间轴优先聚焦 2022–2026 近 5 年，点右上角「⌖ 全览」可随时退回 100% 全局）。
-  - 论文卡片操作按钮更名为 **`✍️ 导师在 GitHub 提交点评`**、**`✍️ 导师补充点评`** 与 **`🎓 学生写点评 / 改内容`**，新增网页内置零账号学生批注弹窗（一键复制发微信 / 一键邮件给葛老师 / 保留 GitHub Issue 与在线收集表扩展位）。
+- **`v2.3.0` (2026-12-22)** — **苹果风极简界面重构、大屏清晰倍率、大类直连与双向脉络展开 / Apple-Style UI Overhaul, Readable Zoom & Bidirectional Relations**
+  - **界面苹果化减负（画布占比 ~90%）**：合并原两行顶栏为单行半透明毛玻璃顶栏，将论文目录、学术全览、连线降噪（iOS 绿色开关）及 5 大外链收纳进右上角 `···` 磨砂弹出菜单；底部徽章与右下角缩放升级为悬浮毛玻璃胶囊，同时保留顶部 4 按钮与底部徽章的精致彩色描边/光泽特效及全部论文卡片流光特效。
+  - **大屏清晰首屏倍率 + 选中/徽章共存与反选**：大屏初始倍率提升至 `0.90–0.94`（笔记本 `0.68–0.80`），打开即可清晰看清英文标题，右下角支持一键切换「全览 / 阅读」；修复选中论文后点击底部徽章无反馈的问题（命中徽章论文与选中论文同步高亮），并支持再次点击已选论文直接反选关闭。
+  - **大类直接聚焦 + 完整双向关联展开**：材料体系与方法构型视图中点击大类直接高亮全部关联论文（再次点击取消），卡片新增叠层视觉与醒目彩色 **`⊞ 展开 N 个小类 ▸`** 按钮按需展开；右侧详情抽屉自动聚合图谱全部双向关联论文并标注 `← 前序 / → 后续 / ↔ 同期`，默认显示前 2 篇并提供 **`展开查看其余 N 篇关联论文`** 一键展开按钮。
+- **`v2.2.0` (2026-12-22)** — **英文全称品牌标题、游戏式新手指引、手机半屏分栏与学生免账号投稿 / Brand Title, Onboarding Tour, Mobile Split-Sheet & Zero-Account Student Modal**
+  - 左上角主标题升级为 `GRAPH · Ge-group Research Archive & Publication Hub`；新增游戏式 4 区 SVG 镂空新手指引；手机端升级为点击卡片直接展示“上半屏自动聚焦连线 + 下半屏 52% 可拖拽详情抽屉”；全面清理 40 篇笔记中的原始 LaTeX/Markdown 符号。
+  - 新增网页内置零账号学生批注弹窗（一键复制发微信、QQ/163/贵大网页邮箱直达指引、自动带入预填字段的 GitHub Issue 链接），按钮更名为 `✍️ 导师在 GitHub 提交点评` 与 `🎓 学生写点评 / 改内容`。
 - **`v2.1.1` (2026-12-21)** — **批注解析极简化 / Natural-Language Insights Syntax**
   - 升级 `build_site.ps1` 支持直接写 `葛翔：内容` / `杨绿野：内容` / `姓名：内容` 或纯文字批注，并完成 Google / Bing 站点验证。
 - **`v2.1.0` (2026-12-21)** — **搜索引擎 SEO + AI 检索优化 & 媒体报道扩至 9 篇 / SEO & GEO Suite + 9 Media-Featured Papers**

@@ -887,10 +887,10 @@ html, body {
 .major-hub-card {
   width: 100%;
   height: 100%;
-  border-radius: 13px;
+  border-radius: 14px;
   border: 2px solid var(--hub-color, #0d9488);
   background: linear-gradient(155deg, #ffffff 0%, var(--hub-bg, #f0fdfa) 100%);
-  padding: 10px 14px;
+  padding: 10px 13px 9px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -899,9 +899,24 @@ html, body {
   transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
+/* Subtle stacked-folder depth cue signaling there are expandable sub-categories inside! */
+.major-hub-card.collapsed-stack {
+  box-shadow:
+    0 4px 0 -1.5px #ffffff,
+    0 5.5px 0 -1.5px var(--hub-color, #0d9488),
+    0 9px 18px rgba(15, 23, 42, 0.10);
+}
+
 .major-hub-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px var(--hub-glow, rgba(13, 148, 136, 0.24));
+}
+
+.major-hub-card.collapsed-stack:hover {
+  box-shadow:
+    0 4px 0 -1.5px #ffffff,
+    0 5.5px 0 -1.5px var(--hub-color, #0d9488),
+    0 11px 22px var(--hub-glow, rgba(13, 148, 136, 0.28));
 }
 
 .major-hub-card.expanded {
@@ -914,6 +929,14 @@ html, body {
   background: linear-gradient(135deg, var(--hub-color, #0d9488) 0%, var(--hub-dark, #0f766e) 100%);
   color: #ffffff;
   box-shadow: 0 0 0 3px var(--hub-glow, rgba(13, 148, 136, 0.28)), 0 10px 24px var(--hub-glow, rgba(13, 148, 136, 0.36));
+}
+
+.major-hub-card.collapsed-stack.selected {
+  box-shadow:
+    0 4px 0 -1.5px rgba(255, 255, 255, 0.85),
+    0 5.5px 0 -1.5px var(--hub-dark, #0f766e),
+    0 0 0 3px var(--hub-glow, rgba(13, 148, 136, 0.28)),
+    0 12px 26px var(--hub-glow, rgba(13, 148, 136, 0.38));
 }
 
 .mh-top {
@@ -952,52 +975,87 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--hub-color, #0d9488);
-  margin-top: 4px;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  color: #64748b;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.10);
 }
 
 .major-hub-card.selected .mh-bottom {
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.90);
+  border-top-color: rgba(255, 255, 255, 0.24);
 }
 
+.mh-hint {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* High-affordance unmistakable Expand Sub-Categories pill button */
 .mh-expand-btn {
-  border: 1px solid var(--hub-color, #0d9488);
-  background: rgba(255, 255, 255, 0.88);
-  color: var(--hub-color, #0d9488);
-  font-size: 11px;
-  font-weight: 750;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid var(--hub-color, #0d9488);
+  background: var(--hub-color, #0d9488);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3.5px 10px;
   border-radius: 99px;
   cursor: pointer;
   font-family: var(--font-sans);
-  line-height: 1.35;
+  line-height: 1.25;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+  box-shadow: 0 2px 8px var(--hub-glow, rgba(13, 148, 136, 0.30));
+  transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
 }
 
 .mh-expand-btn:hover {
-  background: var(--hub-color, #0d9488);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 10px var(--hub-glow, rgba(13, 148, 136, 0.28));
+  background: var(--hub-dark, #0f766e);
+  border-color: var(--hub-dark, #0f766e);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 5px 14px var(--hub-glow, rgba(13, 148, 136, 0.42));
+}
+
+.mh-exp-ico {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.mh-exp-chev {
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.mh-expand-btn:hover .mh-exp-chev {
+  transform: translateX(2px);
 }
 
 .major-hub-card.expanded .mh-expand-btn {
-  background: var(--hub-color, #0d9488);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--hub-color, #0d9488);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.major-hub-card.expanded .mh-expand-btn:hover {
+  background: var(--hub-bg, #f0fdfa);
 }
 
 .major-hub-card.selected .mh-expand-btn {
-  border-color: rgba(255, 255, 255, 0.65);
-  background: rgba(255, 255, 255, 0.20);
-  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.92);
+  background: #ffffff;
+  color: var(--hub-dark, #0f766e);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
 }
 
 .major-hub-card.selected .mh-expand-btn:hover {
-  background: rgba(255, 255, 255, 0.34);
+  background: #f8fafc;
 }
 
 .sub-hub-card {
@@ -1869,17 +1927,48 @@ html, body {
 .rel-list { display: flex; flex-direction: column; gap: 8px; }
 .rel-card {
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 10px;
   padding: 9px 11px;
   cursor: pointer;
   transition: all 0.15s ease;
-  background: #fafcff;
+  background: #ffffff;
 }
+.rel-card.hidden { display: none; }
 .rel-card:hover { border-color: var(--accent); background: #eff6ff; transform: translateX(2px); }
-.rel-card-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
-.rel-type-pill { font-size: 11px; font-weight: 700; color: var(--accent); background: #dbeafe; padding: 1px 7px; border-radius: 99px; }
+.rel-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 3px; }
+.rel-dir-pill {
+  font-size: 10.5px;
+  font-weight: 750;
+  padding: 1px 6px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.rel-dir-pill.dir-up   { background: #f1f5f9; color: #475569; }
+.rel-dir-pill.dir-down { background: #ecfdf5; color: #047857; }
+.rel-dir-pill.dir-peer { background: #f5f3ff; color: #6d28d9; }
+.rel-type-pill { font-size: 11px; font-weight: 700; color: var(--accent); background: rgba(0, 113, 227, 0.10); padding: 1px 7px; border-radius: 99px; }
 .rel-target-title { font-size: 12.5px; font-weight: 700; color: var(--ink-primary); }
 .rel-note { font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+
+.rel-expand-btn {
+  margin-top: 9px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(0, 113, 227, 0.35);
+  background: rgba(0, 113, 227, 0.05);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.rel-expand-btn:hover {
+  background: rgba(0, 113, 227, 0.11);
+  border-color: var(--accent);
+  border-style: solid;
+}
 
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag-btn {

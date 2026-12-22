@@ -452,18 +452,18 @@
     const majorIndexMap = new Map(majorEntries.map(([name], idx) => [name, idx]));
     const anyExpanded = majorEntries.some(([m]) => expandedSet.has(m));
 
-    const MAJOR_W = 264;
-    const MAJOR_H = 74;
+    const MAJOR_W = 278;
+    const MAJOR_H = 88;
     const SUB_W = 248;
     const SUB_H = 42;
 
     const majorX = 205;
-    const subX = 565;
+    const subX = 582;
     // 4-column landscape matrix for 40 papers -> fits wide laptop screens ~1.35x larger!
     const paperCols = papers.length > 24 ? 4 : (papers.length > 16 ? 3 : (papers.length > 8 ? 2 : 1));
     const paperColGap = 262;
     const paperRowGap = 136;
-    const paperStartX = anyExpanded ? 940 : 685;
+    const paperStartX = anyExpanded ? 956 : 695;
 
     const subNodes = [];
     majorEntries.forEach(([majorName, info], mi) => {
@@ -979,14 +979,18 @@
 
       if (hub.level === 'major') {
         div.innerHTML = `
-          <div class="major-hub-card ${hub.expanded ? 'expanded' : ''} ${isSelected ? 'selected' : ''}" title="点击聚焦关联全部大类论文；点击右下按钮展开或收起细分小类">
+          <div class="major-hub-card ${hub.expanded ? 'expanded' : 'collapsed-stack'} ${isSelected ? 'selected' : ''}" title="点击卡片高亮全部大类论文；点击「展开小类」按钮可按需查看细分小类">
             <div class="mh-top">
               <span class="mh-title">${escapeHtml(hub.label)}</span>
               <span class="mh-count">${hub.count} 篇</span>
             </div>
             <div class="mh-bottom">
-              <span>${isSelected ? '✓ 已聚焦（再点取消）' : `含 ${hub.subCount} 个小类`}</span>
-              <button type="button" class="mh-expand-btn" title="${hub.expanded ? '收起细分小类' : '展开查看细分小类'}">${hub.expanded ? '▼ 收起小类' : '▶ 展开小类'}</button>
+              <span class="mh-hint">${isSelected ? '✓ 已聚焦（再点取消）' : '点卡片聚焦大类论文'}</span>
+              <button type="button" class="mh-expand-btn" title="${hub.expanded ? '收起细分小类' : `展开查看全部 ${hub.subCount} 个细分小类`}">
+                <span class="mh-exp-ico">${hub.expanded ? '⊟' : '⊞'}</span>
+                <span>${hub.expanded ? '收起小类' : `展开 ${hub.subCount} 个小类`}</span>
+                <span class="mh-exp-chev">${hub.expanded ? '▴' : '▸'}</span>
+              </button>
             </div>
           </div>
         `;
@@ -1312,6 +1316,68 @@
     syncUrl();
   }
 
+  // Collect ALL bidirectional relations matching graph arrows (own frontmatter first, then reverse graph edges!)
+  function getAllRelationsForPaper(p) {
+    const list = [];
+    const seen = new Set();
+
+    const makeDirInfo = (otherPaper) => {
+      if (otherPaper.year < p.year) return { dirCls: 'dir-up', dirText: '← 前序' };
+      if (otherPaper.year > p.year) return { dirCls: 'dir-down', dirText: '→ 后续' };
+      return { dirCls: 'dir-peer', dirText: '↔ 同期' };
+    };
+
+    // 1. Primary curated relations written directly in this paper's frontmatter
+    for (const rel of (p.relations || [])) {
+      const targetPaper = papersById.get(rel.target);
+      if (!targetPaper || targetPaper.id === p.id || seen.has(targetPaper.id)) continue;
+      seen.add(targetPaper.id);
+      list.push({
+        paper: targetPaper,
+        type: rel.type || '关联',
+        note: rel.note || '',
+        primary: true,
+        ...makeDirInfo(targetPaper)
+      });
+    }
+
+    // 2. Additional reverse/bidirectional relations drawn on the graph canvas (DATA.edges)
+    const extra = [];
+    for (const e of DATA.edges) {
+      if (e.source !== p.id && e.target !== p.id) continue;
+      const otherId = e.source === p.id ? e.target : e.source;
+      if (otherId === p.id || seen.has(otherId)) continue;
+      const otherPaper = papersById.get(otherId);
+      if (!otherPaper) continue;
+      seen.add(otherId);
+      // Prefer the detailed note written in otherPaper.relations referencing p.id
+      const revRel = (otherPaper.relations || []).find(r => r.target === p.id);
+      extra.push({
+        paper: otherPaper,
+        type: revRel?.type || e.type || '脉络关联',
+        note: revRel?.note || e.note || '',
+        primary: false,
+        ...makeDirInfo(otherPaper)
+      });
+    }
+    extra.sort((a, b) => b.paper.year - a.paper.year);
+    return [...list, ...extra];
+  }
+
+  function renderRelCardHtml(item, extraCls = '') {
+    const tp = item.paper;
+    return `
+      <div class="rel-card ${extraCls}" data-jump-id="${escapeHtml(tp.id)}">
+        <div class="rel-card-top">
+          <span class="rel-dir-pill ${item.dirCls}">${item.dirText}</span>
+          <span class="rel-type-pill">${escapeHtml(item.type)}</span>
+          <span class="rel-target-title">${tp.year} · ${escapeHtml(tp.first_author_zh)} · ${escapeHtml(tp.journal_abbr)}</span>
+        </div>
+        <div class="rel-note">${escapeHtml(tp.title_zh)}${item.note ? ` — ${escapeHtml(item.note)}` : ''}</div>
+      </div>
+    `;
+  }
+
   function openDrawer(p) {
     detailDrawer.classList.remove('hidden');
     stageEl?.classList.add('drawer-open');
@@ -1363,19 +1429,18 @@
 
     const citationText = `${p.authors}, ${p.title}. ${p.journal_abbr}, ${p.year}, ${p.volume_pages}. DOI: ${p.doi}`;
 
-    const relCards = (p.relations || []).map(rel => {
-      const targetPaper = papersById.get(rel.target);
-      if (!targetPaper) return '';
-      return `
-        <div class="rel-card" data-jump-id="${escapeHtml(targetPaper.id)}">
-          <div class="rel-card-top">
-            <span class="rel-type-pill">${escapeHtml(rel.type || '关联')}</span>
-            <span class="rel-target-title">${targetPaper.year} · ${escapeHtml(targetPaper.first_author_zh)} · ${escapeHtml(targetPaper.journal_abbr)}</span>
-          </div>
-          <div class="rel-note">${escapeHtml(targetPaper.title_zh)} — ${escapeHtml(rel.note || '')}</div>
-        </div>
-      `;
-    }).filter(Boolean).join('');
+    const allRels = getAllRelationsForPaper(p);
+    const REL_INITIAL_LIMIT = 2;
+    const hasMoreRels = allRels.length > REL_INITIAL_LIMIT + 1; // Collapse cleanly when 4+ total relations
+    const visibleRels = hasMoreRels ? allRels.slice(0, REL_INITIAL_LIMIT) : allRels;
+    const hiddenRels = hasMoreRels ? allRels.slice(REL_INITIAL_LIMIT) : [];
+    const relCards = [
+      ...visibleRels.map(item => renderRelCardHtml(item)),
+      ...hiddenRels.map(item => renderRelCardHtml(item, 'rel-card-extra hidden'))
+    ].join('');
+    const relExpandBtnHtml = hasMoreRels
+      ? `<button type="button" id="btnToggleMoreRels" class="rel-expand-btn" data-expanded="false" data-extra-count="${hiddenRels.length}" data-total-count="${allRels.length}">展开查看其余 ${hiddenRels.length} 篇关联论文（共 ${allRels.length} 篇）▾</button>`
+      : '';
 
     const detailsHtml = (p.details || []).map(d => `
       <details class="disclosure-card">
@@ -1436,8 +1501,11 @@
 
       ${relCards ? `
         <section class="section-card">
-          <h3 class="section-label">🔗 与课题组其他论文的关系（点击跳转）</h3>
-          <div class="rel-list">${relCards}</div>
+          <h3 class="section-label">
+            <span>🔗 与课题组其他论文的关系（共 ${allRels.length} 篇 · 点击跳转）</span>
+          </h3>
+          <div class="rel-list" id="drawerRelList">${relCards}</div>
+          ${relExpandBtnHtml}
         </section>
       ` : ''}
 
@@ -1482,6 +1550,23 @@
     drawerBody.querySelectorAll('.rel-card').forEach(card => {
       card.addEventListener('click', () => selectPaper(card.dataset.jumpId));
     });
+
+    const btnMoreRels = document.getElementById('btnToggleMoreRels');
+    if (btnMoreRels) {
+      btnMoreRels.addEventListener('click', () => {
+        const isExp = btnMoreRels.dataset.expanded === 'true';
+        const nextExp = !isExp;
+        btnMoreRels.dataset.expanded = String(nextExp);
+        drawerBody.querySelectorAll('.rel-card-extra').forEach(elCard => {
+          elCard.classList.toggle('hidden', !nextExp);
+        });
+        const extraN = btnMoreRels.dataset.extraCount;
+        const totalN = btnMoreRels.dataset.totalCount;
+        btnMoreRels.textContent = nextExp
+          ? `收起部分关联论文（保留前 2 篇）▴`
+          : `展开查看其余 ${extraN} 篇关联论文（共 ${totalN} 篇）▾`;
+      });
+    }
 
     drawerBody.querySelectorAll('.tag-btn').forEach(btn => {
       btn.addEventListener('click', () => {
