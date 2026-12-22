@@ -5,6 +5,11 @@
     return;
   }
 
+  // Optional zero-login external Chinese form URL (e.g. 腾讯问卷 / 金山表单 / 飞书问卷)
+  // Leave empty to use built-in Copy-for-WeChat + Email + GitHub Issue modal directly.
+  const STUDENT_FORM_URL = '';
+  const ADVISOR_EMAIL = 'xge@gzu.edu.cn';
+
   // Card dimensions (center-anchored at node position x, y)
   const CARD_W = 244;
   const CARD_H = 122; // includes 24px top headroom for floating badges
@@ -31,7 +36,10 @@
     },
     transform: { x: 0, y: 0, k: 1 },
     isPanning: false,
+    panDragged: false,
+    panDownPos: { x: 0, y: 0 },
     panStart: { x: 0, y: 0 },
+    suppressSvgClickUntil: 0,
     isTouchDevice: false
   };
 
@@ -61,6 +69,10 @@
   const detailDrawer = document.getElementById('detailDrawer');
   const drawerMetaTop = document.getElementById('drawerMetaTop');
   const drawerBody = document.getElementById('drawerBody');
+  const sheetHandleBar = document.getElementById('sheetHandleBar');
+  const drawerHeaderBar = document.getElementById('drawerHeaderBar');
+  const btnToggleSheetSize = document.getElementById('btnToggleSheetSize');
+  let lastRenderedLayout = null;
   const listSidebar = document.getElementById('listSidebar');
   const paperListBody = document.getElementById('paperListBody');
   const searchInput = document.getElementById('searchInput');
@@ -84,11 +96,36 @@
       .replace(/"/g, '&quot;');
   }
 
+  function renderInlineLatexFallback(expr) {
+    let f = String(expr || '');
+    f = f.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\mathrm\{([^}]+)\}/g, '$1');
+    f = f.replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\pm/g, '±');
+    f = f.replace(/\\ge/g, '≥').replace(/\\le/g, '≤').replace(/\\approx/g, '≈').replace(/\\sim/g, '~');
+    f = f.replace(/\\rightarrow/g, '→').replace(/\\leftarrow/g, '←').replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β');
+    f = f.replace(/\\gamma/g, 'γ').replace(/\\delta/g, 'δ').replace(/\\mu/g, 'μ').replace(/\\lambda/g, 'λ');
+    f = f.replace(/\\eta/g, 'η').replace(/\\pi/g, 'π').replace(/\\Delta/g, 'Δ').replace(/\\partial/g, '∂');
+    f = f.replace(/\\ln\b/g, 'ln').replace(/\\,/g, ' ').replace(/\\%/g, '%').replace(/\\&amp;/g, '&amp;');
+    f = f.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([0-9+\-a-zA-Z])/g, '<sup>$1</sup>');
+    f = f.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>');
+    return f;
+  }
+
   function formatInlineMarkdown(text) {
     let s = escapeHtml(text || '');
+    // Defensive zero-CDN LaTeX fallback in case any future note or comment uses $...$
+    s = s.replace(/\$([^$\n]+?)\$/g, (_, expr) => renderInlineLatexFallback(expr));
+    s = s.replace(/\\\$/g, '$');
     s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[\s（(])\*([^*\s][^*]*?)\*(?=[\s）),.;，。；：]|$)/g, '$1<em>$2</em>');
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     return s;
+  }
+
+  function stripMarkdown(text) {
+    return String(text || '')
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\\\$/g, '$');
   }
 
   function formatAuthorsHighlight(authors) {
@@ -400,12 +437,13 @@
     const SUB_W = 248;
     const SUB_H = 42;
 
-    const majorX = 210;
-    const subX = 585;
-    const paperCols = papers.length > 18 ? 3 : (papers.length > 8 ? 2 : 1);
-    const paperColGap = 268;
-    const paperRowGap = 140;
-    const paperStartX = anyExpanded ? 970 : 710;
+    const majorX = 205;
+    const subX = 565;
+    // 4-column landscape matrix for 40 papers -> fits wide laptop screens ~1.35x larger!
+    const paperCols = papers.length > 24 ? 4 : (papers.length > 16 ? 3 : (papers.length > 8 ? 2 : 1));
+    const paperColGap = 262;
+    const paperRowGap = 136;
+    const paperStartX = anyExpanded ? 940 : 685;
 
     const subNodes = [];
     majorEntries.forEach(([majorName, info], mi) => {
@@ -537,16 +575,45 @@
     viewport.setAttribute('transform', `translate(${x}, ${y}) scale(${k})`);
   }
 
-  function fitToBounds(bounds) {
+  function fitToBounds(bounds, mode = 'comfort') {
     const rect = graphContainer.getBoundingClientRect();
     const cw = Math.max(300, rect.width);
     const ch = Math.max(260, rect.height);
-    const pad = cw < 640 ? 12 : 24;
+    const pad = cw < 640 ? 12 : 20;
     const scaleX = (cw - pad * 2) / bounds.w;
     const scaleY = (ch - pad * 2) / bounds.h;
-    const k = Math.max(0.10, Math.min(1.05, Math.min(scaleX, scaleY)));
-    const x = (cw - bounds.w * k) / 2 - bounds.x * k;
-    const y = (ch - bounds.h * k) / 2 - bounds.y * k;
+    const baseK = Math.max(0.10, Math.min(1.05, Math.min(scaleX, scaleY)));
+
+    let k = baseK;
+    let fx = 0.5;
+    let fy = 0.5;
+
+    if (mode === 'comfort' && cw >= 700) {
+      // Comfort reading zoom (~1.35x-1.44x above strict overview) so cards & top headers stay crisp on laptops!
+      const boost = state.view === 'timeline' ? 1.44 : (state.view === 'themes' ? 1.42 : 1.35);
+      const minK = state.view === 'themes' ? 0.38 : 0.44;
+      k = Math.min(1.05, Math.max(baseK * boost, minK));
+      if (state.view === 'themes') {
+        fx = 0.50;
+        fy = 0.33; // Keep BOTH top domain titles fully inside 1280p+ viewports!
+      } else if (state.view === 'timeline') {
+        fx = 0.74; // Spotlight recent high-output 2022-2026 years on the right!
+        fy = 0.36; // Keep dark year header pills (2022-2026) visible at top!
+      } else {
+        fx = 0.44; // Spotlight Major Categories + left/middle columns of the paper matrix
+        fy = 0.45;
+      }
+    }
+
+    const focusWorldX = bounds.x + bounds.w * fx;
+    const focusWorldY = bounds.y + bounds.h * fy;
+    const x = cw / 2 - focusWorldX * k;
+    let y = ch / 2 - focusWorldY * k;
+    // Never clip top titles / year header pills above the top edge on 720p laptops!
+    if (mode === 'comfort' && (state.view === 'themes' || state.view === 'timeline')) {
+      const topLimit = state.view === 'themes' ? 6 : 10;
+      y = Math.max(y, topLimit - bounds.y * k);
+    }
     state.transform = { x, y, k };
     applyTransform();
   }
@@ -598,7 +665,7 @@
     }
     if (p.undergrad_first) {
       activeKeys.push('undergrad');
-      chips.push({ cls: 'cb-undergrad', html: '🎓 本科生一作' });
+      chips.push({ cls: 'cb-undergrad', html: '🎓 本科一作' });
     }
     if (p.has_wechat) {
       activeKeys.push('wechat');
@@ -632,13 +699,15 @@
 
   function renderGraph(autoFit = false) {
     const layout = computeLayout();
+    lastRenderedLayout = layout;
     layerBackdrop.innerHTML = '';
     layerEdges.innerHTML = '';
     layerNodes.innerHTML = '';
 
     const visibleIds = new Set(DATA.papers.filter(matchesFilter).map(p => p.id));
+    const isLineageView = state.view === 'themes' || state.view === 'timeline';
     const activeSet = state.selectedPaperId
-      ? getConnectedPaperIds(state.selectedPaperId)
+      ? (isLineageView ? getConnectedPaperIds(state.selectedPaperId) : new Set([state.selectedPaperId]))
       : state.selectedHubId
         ? new Set((layout.hubs.find(h => h.id === state.selectedHubId)?.papers) || [])
         : null;
@@ -888,6 +957,7 @@
 
       const { chips, fxClass, styleExtra } = computeCardBadgesAndFx(p);
       const badgesHtml = chips.map(c => `<span class="card-badge-chip ${c.cls}">${c.html}</span>`).join('');
+      const denseCls = chips.length >= 3 ? 'dense' : '';
 
       const fo = el('foreignObject', {
         x: pos.x - CARD_W / 2,
@@ -902,7 +972,7 @@
       wrap.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
       wrap.className = 'paper-card-wrap';
       wrap.innerHTML = `
-        ${badgesHtml ? `<div class="card-badges-top">${badgesHtml}</div>` : ''}
+        ${badgesHtml ? `<div class="card-badges-top ${denseCls}">${badgesHtml}</div>` : ''}
         <div class="paper-card ${fxClass} ${isSelected ? 'selected' : ''}" style="--theme-primary:${primaryColor};--theme-bar:${themeBar};--card-border:${primaryColor}55;${styleExtra}">
           <div class="pc-header">
             <div class="pc-author-journal">
@@ -936,7 +1006,7 @@
     }
 
     renderPaperList();
-    if (autoFit) fitToBounds(layout.bounds);
+    if (autoFit) fitToBounds(layout.bounds, autoFit === 'overview' ? 'overview' : 'comfort');
   }
 
   function showTooltip(p, ev) {
@@ -951,15 +1021,18 @@
     else if (p.citations > 0) badgesHtml.push(`<span class="tt-badge">📈 引用 ${p.citations}</span>`);
     if (p.themes.length >= 2) badgesHtml.push('<span class="tt-badge">🔀 跨领域桥梁</span>');
 
+    const plainThought = p.has_author_thoughts ? stripMarkdown(p.author_thoughts[0].text) : '';
     const thoughtPreview = p.has_author_thoughts
-      ? `<div class="tt-thoughts"><strong>${escapeHtml(p.author_thoughts[0].role)} · ${escapeHtml(p.author_thoughts[0].author)}：</strong>${escapeHtml(p.author_thoughts[0].text.slice(0, 72))}${p.author_thoughts[0].text.length > 72 ? '…' : ''}</div>`
+      ? `<div class="tt-thoughts"><strong>${escapeHtml(p.author_thoughts[0].role)} · ${escapeHtml(p.author_thoughts[0].author)}：</strong>${escapeHtml(plainThought.slice(0, 72))}${plainThought.length > 72 ? '…' : ''}</div>`
       : '';
+    const plainOneLiner = stripMarkdown(p.one_liner || '');
 
     tooltip.innerHTML = `
       <div class="tt-head"><span>${p.year} · ${escapeHtml(p.journal_abbr)}</span><span>${escapeHtml(p.first_author_zh)} (${escapeHtml(p.category)})</span></div>
       <div class="tt-title">${escapeHtml(p.title_zh || p.title)}</div>
+      ${p.title ? `<div class="tt-title-en">${escapeHtml(p.title)}</div>` : ''}
       ${badgesHtml.length ? `<div class="tt-badges">${badgesHtml.join('')}</div>` : ''}
-      <div class="tt-one">${escapeHtml((p.one_liner || '').slice(0, 100))}${(p.one_liner || '').length > 100 ? '…' : ''}</div>
+      <div class="tt-one">${escapeHtml(plainOneLiner.slice(0, 100))}${plainOneLiner.length > 100 ? '…' : ''}</div>
       ${thoughtPreview}
     `;
     tooltip.classList.remove('hidden');
@@ -968,10 +1041,12 @@
 
   function moveTooltip(ev) {
     const rect = graphContainer.getBoundingClientRect();
+    const tw = tooltip.offsetWidth || 390;
+    const th = tooltip.offsetHeight || 240;
     let left = ev.clientX - rect.left + 16;
     let top = ev.clientY - rect.top + 16;
-    if (left + 350 > rect.width) left = Math.max(12, ev.clientX - rect.left - 356);
-    if (top + 220 > rect.height) top = Math.max(12, ev.clientY - rect.top - 180);
+    if (left + tw + 12 > rect.width) left = Math.max(12, ev.clientX - rect.left - tw - 16);
+    if (top + th + 12 > rect.height) top = Math.max(12, rect.height - th - 12);
     tooltip.style.left = `${left}px`;
     tooltip.style.top = `${top}px`;
   }
@@ -991,6 +1066,99 @@
     } catch {}
   }
 
+  function setMobileSheetFull(isFull) {
+    if (!detailDrawer) return;
+    detailDrawer.classList.toggle('sheet-full', Boolean(isFull));
+    if (btnToggleSheetSize) {
+      btnToggleSheetSize.textContent = isFull ? '⤡ 看连线' : '⤢ 全屏';
+    }
+  }
+
+  // On mobile (<=900px), auto-frame the selected paper + its connected lineage arrows right inside the visible TOP 48% strip!
+  function focusSelectedNeighborhoodOnMobile(paperId) {
+    if (window.innerWidth > 900 || !lastRenderedLayout) return;
+    const pos = lastRenderedLayout.positions.get(paperId);
+    if (!pos) return;
+
+    const rect = graphContainer.getBoundingClientRect();
+    const cw = Math.max(280, rect.width);
+    const ch = Math.max(260, rect.height);
+    const topH = ch * 0.48; // Visible top half above the 52% bottom sheet
+    const pad = 16;
+
+    const pts = [{ x: pos.x, y: pos.y, hw: CARD_W / 2 + 12, hh: CARD_H / 2 + 12 }];
+    if (state.view === 'themes' || state.view === 'timeline') {
+      const conn = getConnectedPaperIds(paperId);
+      for (const id of conn) {
+        if (id === paperId) continue;
+        const np = lastRenderedLayout.positions.get(id);
+        if (np) pts.push({ x: np.x, y: np.y, hw: CARD_W / 2 + 8, hh: CARD_H / 2 + 8 });
+      }
+    } else {
+      for (const h of lastRenderedLayout.hubs) {
+        if (h.papers && h.papers.includes(paperId)) {
+          pts.push({ x: h.x, y: h.y, hw: h.w / 2 + 8, hh: h.h / 2 + 8 });
+        }
+      }
+    }
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const pt of pts) {
+      minX = Math.min(minX, pt.x - pt.hw);
+      maxX = Math.max(maxX, pt.x + pt.hw);
+      minY = Math.min(minY, pt.y - pt.hh);
+      maxY = Math.max(maxY, pt.y + pt.hh);
+    }
+
+    const bw = Math.max(CARD_W + 40, maxX - minX);
+    const bh = Math.max(CARD_H + 40, maxY - minY);
+    const fitK = Math.min((cw - pad * 2) / bw, (topH - pad * 2) / bh);
+    // Keep zoom readable even when connected papers span across distant domains
+    const k = Math.max(0.20, Math.min(0.62, fitK));
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    let tx = cw / 2 - cx * k;
+    let ty = topH / 2 - cy * k;
+
+    // Guarantee the clicked paper itself always stays comfortably inside the visible top half!
+    const selScreenX = pos.x * k + tx;
+    const selScreenY = pos.y * k + ty;
+    if (selScreenX < 50 || selScreenX > cw - 50) tx = cw / 2 - pos.x * k;
+    if (selScreenY < 36 || selScreenY > topH - 36) ty = topH / 2 - pos.y * k;
+
+    state.transform = { x: tx, y: ty, k };
+    applyTransform();
+  }
+
+  // On desktop/laptop (>900px), if opening the right drawer covered the clicked card, pan it gently back into view!
+  function ensureSelectedVisibleOnDesktop(paperId) {
+    if (window.innerWidth <= 900 || !lastRenderedLayout) return;
+    const pos = lastRenderedLayout.positions.get(paperId);
+    if (!pos) return;
+    const rect = graphContainer.getBoundingClientRect();
+    const cw = rect.width;
+    const ch = rect.height;
+    if (cw < 160 || ch < 120) return;
+
+    const { x, y, k } = state.transform;
+    const sx = pos.x * k + x;
+    const sy = pos.y * k + y;
+    const marginX = Math.min(110, cw * 0.22);
+    const marginY = Math.min(80, ch * 0.18);
+    let nx = x;
+    let ny = y;
+    if (sx < marginX) nx += (marginX - sx);
+    else if (sx > cw - marginX) nx -= (sx - (cw - marginX));
+    if (sy < marginY) ny += (marginY - sy);
+    else if (sy > ch - marginY) ny -= (sy - (ch - marginY));
+
+    if (nx !== x || ny !== y) {
+      state.transform.x = nx;
+      state.transform.y = ny;
+      applyTransform();
+    }
+  }
+
   function selectPaper(paperId) {
     const p = papersById.get(paperId);
     if (!p) return;
@@ -999,17 +1167,25 @@
     hideTooltip();
     syncUrl();
     renderGraph(false);
+    setMobileSheetFull(false);
     openDrawer(p);
+    if (window.innerWidth <= 900) {
+      focusSelectedNeighborhoodOnMobile(paperId);
+    } else {
+      ensureSelectedVisibleOnDesktop(paperId);
+    }
   }
 
   function closeDrawer() {
     detailDrawer.classList.add('hidden');
+    setMobileSheetFull(false);
     state.selectedPaperId = null;
     syncUrl();
   }
 
   function openDrawer(p) {
     detailDrawer.classList.remove('hidden');
+    drawerBody.scrollTop = 0;
 
     drawerMetaTop.innerHTML = `
       <span class="badge-chip badge-theme">${escapeHtml(p.category)}</span>
@@ -1048,7 +1224,7 @@
         <section class="thoughts-spotlight">
           <div class="thoughts-spotlight-head">
             <div class="thoughts-spotlight-title">✍️ 课题组亲笔思考与批注</div>
-            <a class="action-btn collab" style="padding:3px 9px;font-size:11.5px" href="${escapeHtml(p.github_edit_url)}" target="_blank" rel="noopener">＋ 补充点评</a>
+            <a class="action-btn collab" style="padding:3px 9px;font-size:11.5px" href="${escapeHtml(p.github_edit_url)}" target="_blank" rel="noopener">✍️ 导师补充点评</a>
           </div>
           ${entries}
         </section>
@@ -1101,8 +1277,8 @@
       <div class="action-bar">
         ${p.url ? `<a class="action-btn primary" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">🔗 原文链接 (DOI) ↗</a>` : ''}
         <button class="action-btn" id="btnCopyCite">📋 复制引用</button>
-        <a class="action-btn collab" href="${escapeHtml(p.github_edit_url)}" target="_blank" rel="noopener">✍️ 在 GitHub 写点评</a>
-        <a class="action-btn" href="${escapeHtml(p.github_issue_url)}" target="_blank" rel="noopener">💬 表单提批注</a>
+        <a class="action-btn collab" href="${escapeHtml(p.github_edit_url)}" target="_blank" rel="noopener">✍️ 导师在 GitHub 提交点评</a>
+        <button type="button" class="action-btn" id="btnStudentContribute">🎓 学生写点评 / 改内容</button>
       </div>
 
       <section class="section-card">
@@ -1120,7 +1296,7 @@
           </span>
         </h3>
         <div id="absZhBlock" class="section-text">${formatInlineMarkdown(p.abstract_zh)}</div>
-        <div id="absEnBlock" class="section-text en-text" style="display:none;margin-top:8px">${escapeHtml(p.abstract_en)}</div>
+        <div id="absEnBlock" class="section-text en-text" style="display:none;margin-top:8px">${formatInlineMarkdown(p.abstract_en)}</div>
       </section>
 
       <section class="section-card">
@@ -1151,11 +1327,16 @@
     const copyBtn = document.getElementById('btnCopyCite');
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {
-        navigator.clipboard?.writeText(citationText).then(() => {
+        copyTextSafe(citationText, () => {
           copyBtn.textContent = '✅ 已复制引用';
           setTimeout(() => { copyBtn.textContent = '📋 复制引用'; }, 1800);
         });
       });
+    }
+
+    const stuBtn = document.getElementById('btnStudentContribute');
+    if (stuBtn) {
+      stuBtn.addEventListener('click', () => openStudentModal(p));
     }
 
     drawerBody.querySelectorAll('.tab-mini-btn').forEach(btn => {
@@ -1178,10 +1359,16 @@
         const major = btn.dataset.major;
         const sub = btn.dataset.sub;
         state.expandedMajors[targetView].add(major);
-        switchView(targetView);
-        state.selectedPaperId = null;
-        state.selectedHubId = `sub:${targetView}:${major}>${sub}`;
         closeDrawer();
+        state.view = targetView;
+        document.querySelectorAll('.view-btn').forEach(b => {
+          const active = b.dataset.view === targetView;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        state.selectedHubId = `sub:${targetView}:${major}>${sub}`;
+        updateExpandAllButton();
+        syncUrl();
         renderGraph(true);
       });
     });
@@ -1209,7 +1396,12 @@
     }).join('') || '<div style="padding:20px;color:#64748b;font-size:13px;text-align:center">暂无匹配论文</div>';
 
     paperListBody.querySelectorAll('.list-item').forEach(item => {
-      item.addEventListener('click', () => selectPaper(item.dataset.listId));
+      item.addEventListener('click', () => {
+        if (window.innerWidth <= 900) {
+          listSidebar.classList.add('hidden');
+        }
+        selectPaper(item.dataset.listId);
+      });
     });
   }
 
@@ -1229,7 +1421,10 @@
       const all = getAllMajorsForView(state.view);
       const exp = state.expandedMajors[state.view];
       const isAllExp = all.length > 0 && all.every(m => exp.has(m));
-      btnToggleExpandAll.textContent = isAllExp ? '⊟ 收起全部小类' : '⊞ 展开全部小类';
+      const narrow = window.innerWidth <= 600;
+      btnToggleExpandAll.textContent = narrow
+        ? (isAllExp ? '⊟ 全收起' : '⊞ 全展开')
+        : (isAllExp ? '⊟ 收起全部小类' : '⊞ 展开全部小类');
     } else {
       btnToggleExpandAll.classList.add('hidden');
     }
@@ -1246,6 +1441,13 @@
     updateExpandAllButton();
     syncUrl();
     renderGraph(true);
+    if (state.selectedPaperId) {
+      if (window.innerWidth <= 900 && !detailDrawer.classList.contains('sheet-full')) {
+        focusSelectedNeighborhoodOnMobile(state.selectedPaperId);
+      } else if (window.innerWidth > 900) {
+        ensureSelectedVisibleOnDesktop(state.selectedPaperId);
+      }
+    }
   }
 
   // Initialize counts & links
@@ -1304,6 +1506,58 @@
     renderGraph(false);
   });
 
+  if (btnToggleSheetSize) {
+    btnToggleSheetSize.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const willBeFull = !detailDrawer.classList.contains('sheet-full');
+      setMobileSheetFull(willBeFull);
+      if (!willBeFull && state.selectedPaperId) {
+        setTimeout(() => focusSelectedNeighborhoodOnMobile(state.selectedPaperId), 60);
+      }
+    });
+  }
+
+  // Mobile Bottom Sheet vertical drag gesture on handle/header (swipe up -> full, swipe down -> half / close)
+  [sheetHandleBar, drawerHeaderBar].forEach(elBar => {
+    if (!elBar) return;
+    let dragStartY = null;
+    elBar.addEventListener('touchstart', (ev) => {
+      if (window.innerWidth > 900 || ev.touches.length !== 1) return;
+      dragStartY = ev.touches[0].clientY;
+    }, { passive: true });
+    elBar.addEventListener('touchend', (ev) => {
+      if (dragStartY === null || window.innerWidth > 900) return;
+      const endY = ev.changedTouches[0]?.clientY ?? dragStartY;
+      const dy = endY - dragStartY;
+      dragStartY = null;
+      const isFull = detailDrawer.classList.contains('sheet-full');
+      if (dy < -32) {
+        setMobileSheetFull(true);
+      } else if (dy > 36) {
+        if (isFull) {
+          setMobileSheetFull(false);
+          if (state.selectedPaperId) {
+            setTimeout(() => focusSelectedNeighborhoodOnMobile(state.selectedPaperId), 60);
+          }
+        } else {
+          closeDrawer();
+          renderGraph(false);
+        }
+      }
+    }, { passive: true });
+  });
+
+  if (sheetHandleBar) {
+    sheetHandleBar.addEventListener('click', () => {
+      if (window.innerWidth > 900) return;
+      const willBeFull = !detailDrawer.classList.contains('sheet-full');
+      setMobileSheetFull(willBeFull);
+      if (!willBeFull && state.selectedPaperId) {
+        setTimeout(() => focusSelectedNeighborhoodOnMobile(state.selectedPaperId), 60);
+      }
+    });
+  }
+
   document.getElementById('btnListToggle').addEventListener('click', () => {
     listSidebar.classList.toggle('hidden');
   });
@@ -1311,17 +1565,32 @@
     listSidebar.classList.add('hidden');
   });
 
-  document.getElementById('btnZoomIn').addEventListener('click', () => {
-    state.transform.k = Math.min(2.4, state.transform.k * 1.18);
+  function zoomAroundPoint(factor, anchorX, anchorY) {
+    const nextK = Math.max(0.10, Math.min(2.4, state.transform.k * factor));
+    const ratio = nextK / state.transform.k;
+    state.transform.x = anchorX - (anchorX - state.transform.x) * ratio;
+    state.transform.y = anchorY - (anchorY - state.transform.y) * ratio;
+    state.transform.k = nextK;
     applyTransform();
+  }
+
+  function zoomAroundVisibleCenter(factor) {
+    const rect = graphContainer.getBoundingClientRect();
+    const isMobileSplit = window.innerWidth <= 900 && !detailDrawer.classList.contains('hidden') && !detailDrawer.classList.contains('sheet-full');
+    const cx = rect.width / 2;
+    const cy = isMobileSplit ? rect.height * 0.24 : rect.height / 2;
+    zoomAroundPoint(factor, cx, cy);
+  }
+
+  document.getElementById('btnZoomIn').addEventListener('click', () => {
+    zoomAroundVisibleCenter(1.18);
   });
   document.getElementById('btnZoomOut').addEventListener('click', () => {
-    state.transform.k = Math.max(0.16, state.transform.k / 1.18);
-    applyTransform();
+    zoomAroundVisibleCenter(1 / 1.18);
   });
   document.getElementById('btnResetView').addEventListener('click', () => {
     state.selectedHubId = null;
-    renderGraph(true);
+    renderGraph('overview');
   });
 
   if (btnToggleExpandAll) {
@@ -1343,21 +1612,32 @@
   }
 
   graphContainer.addEventListener('mousedown', (ev) => {
+    if (ev.button !== 0) return;
     if (ev.target.closest('.paper-card-wrap') || ev.target.closest('.major-hub-card') || ev.target.closest('.sub-hub-card')) return;
     state.isPanning = true;
+    state.panDragged = false;
+    state.panDownPos = { x: ev.clientX, y: ev.clientY };
     state.panStart = { x: ev.clientX - state.transform.x, y: ev.clientY - state.transform.y };
     graphContainer.classList.add('panning');
   });
 
   window.addEventListener('mousemove', (ev) => {
     if (!state.isPanning) return;
+    if (!state.panDragged && Math.hypot(ev.clientX - state.panDownPos.x, ev.clientY - state.panDownPos.y) > 4) {
+      state.panDragged = true;
+    }
     state.transform.x = ev.clientX - state.panStart.x;
     state.transform.y = ev.clientY - state.panStart.y;
     applyTransform();
   });
 
   window.addEventListener('mouseup', () => {
+    if (state.isPanning && state.panDragged) {
+      // Prevent the synthetic post-drag click from closing the open paper drawer!
+      state.suppressSvgClickUntil = Date.now() + 260;
+    }
     state.isPanning = false;
+    state.panDragged = false;
     graphContainer.classList.remove('panning');
   });
 
@@ -1367,12 +1647,7 @@
     const mx = ev.clientX - rect.left;
     const my = ev.clientY - rect.top;
     const factor = ev.deltaY < 0 ? 1.1 : 0.91;
-    const nextK = Math.max(0.16, Math.min(2.4, state.transform.k * factor));
-    const ratio = nextK / state.transform.k;
-    state.transform.x = mx - (mx - state.transform.x) * ratio;
-    state.transform.y = my - (my - state.transform.y) * ratio;
-    state.transform.k = nextK;
-    applyTransform();
+    zoomAroundPoint(factor, mx, my);
   }, { passive: false });
 
   // Mobile / WeChat Single-Finger Pan & Two-Finger Pinch-Zoom
@@ -1426,7 +1701,7 @@
       const t1 = ev.touches[0];
       const t2 = ev.touches[1];
       const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
-      const nextK = Math.max(0.16, Math.min(2.4, pinchStartK * (dist / pinchStartDist)));
+      const nextK = Math.max(0.10, Math.min(2.4, pinchStartK * (dist / pinchStartDist)));
       const rect = graphContainer.getBoundingClientRect();
       const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
       const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
@@ -1438,6 +1713,9 @@
   }, { passive: false });
 
   graphContainer.addEventListener('touchend', (ev) => {
+    if (touchMoved) {
+      state.suppressSvgClickUntil = Date.now() + 320;
+    }
     if (ev.touches.length === 0) {
       touchMode = null;
     } else if (ev.touches.length === 1) {
@@ -1452,6 +1730,7 @@
   });
 
   svg.addEventListener('click', () => {
+    if (Date.now() < state.suppressSvgClickUntil) return;
     if (state.selectedPaperId || state.selectedHubId) {
       state.selectedHubId = null;
       closeDrawer();
@@ -1459,17 +1738,187 @@
     }
   });
 
+  // ==================== Zero-GitHub-Account Student Submission Modal ====================
+  const studentModal = document.getElementById('studentModal');
+  const smPaperRef = document.getElementById('smPaperRef');
+  const smName = document.getElementById('smName');
+  const smRole = document.getElementById('smRole');
+  const smContent = document.getElementById('smContent');
+  const smPreview = document.getElementById('smPreview');
+  const btnSmCopy = document.getElementById('btnSmCopy');
+  const btnSmMail = document.getElementById('btnSmMail');
+  const btnSmExtForm = document.getElementById('btnSmExtForm');
+  const btnSmGithubIssue = document.getElementById('btnSmGithubIssue');
+  let activeStudentPaper = null;
+  let activeStudentType = '✍️ 补充亲笔批注 / 实验心得';
+
+  function copyTextSafe(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopyText(text, onDone));
+    } else {
+      fallbackCopyText(text, onDone);
+    }
+  }
+
+  function fallbackCopyText(text, onDone) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+    if (onDone) onDone();
+  }
+
+  function buildStudentPayload() {
+    const p = activeStudentPaper;
+    if (!p) return { line: '', full: '', subject: '' };
+    const name = (smName?.value || '').trim() || '姓名';
+    const role = (smRole?.value || '成员').trim();
+    const content = (smContent?.value || '').trim() || '（请在此填写您的实验心得、点评或修改建议）';
+    const today = new Date().toISOString().slice(0, 10);
+    const isComment = activeStudentType.includes('批注');
+    const line = isComment
+      ? `${name}（${today}）：${content}`
+      : `[${activeStudentType}] ${role} · ${name}（${today}）：${content}`;
+    const full = [
+      `【GRAPH 论文投稿 / 反馈】${activeStudentType}`,
+      `目标论文：[${p.year}] ${p.first_author_zh} · ${p.journal_abbr} — ${p.title_zh || p.title}`,
+      `笔记文件：${p.file_name || p.id}`,
+      `提交人：${role} · ${name}（${today}）`,
+      `---`,
+      isComment ? `可直接粘贴到批注区的一行：` : `具体修改 / 补充说明：`,
+      line
+    ].join('\n');
+    const subject = `[GRAPH 学生批注/纠错] ${p.year} ${p.first_author_zh} - ${p.journal_abbr} (${name})`;
+    return { line, full, subject };
+  }
+
+  function refreshStudentPreview() {
+    if (!smPreview || !activeStudentPaper) return;
+    const { line, full, subject } = buildStudentPayload();
+    smPreview.textContent = line;
+    if (btnSmMail) {
+      btnSmMail.href = `mailto:${ADVISOR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(full)}`;
+    }
+  }
+
+  function openStudentModal(p) {
+    if (!studentModal) return;
+    const isDifferentPaper = !activeStudentPaper || activeStudentPaper.id !== p.id;
+    activeStudentPaper = p;
+    if (isDifferentPaper && smContent) {
+      smContent.value = '';
+    }
+    smPaperRef.innerHTML = `<strong>目标论文：</strong>[${p.year}] ${escapeHtml(p.first_author_zh)} · ${escapeHtml(p.journal_abbr)}<br/>${escapeHtml(p.title_zh || p.title)}`;
+    if (btnSmGithubIssue) btnSmGithubIssue.href = p.github_issue_url || '#';
+    if (btnSmExtForm) {
+      if (STUDENT_FORM_URL) {
+        btnSmExtForm.href = STUDENT_FORM_URL;
+        btnSmExtForm.classList.remove('hidden');
+      } else {
+        btnSmExtForm.classList.add('hidden');
+      }
+    }
+    studentModal.classList.remove('hidden');
+    refreshStudentPreview();
+    if (window.innerWidth > 900 && smName && !smName.value) smName.focus();
+  }
+
+  function closeStudentModal() {
+    if (studentModal) studentModal.classList.add('hidden');
+  }
+
+  if (studentModal) {
+    document.getElementById('btnCloseStudentModal')?.addEventListener('click', closeStudentModal);
+    studentModal.addEventListener('click', (ev) => {
+      if (ev.target === studentModal) closeStudentModal();
+    });
+    document.querySelectorAll('.sm-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sm-type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeStudentType = btn.dataset.type;
+        refreshStudentPreview();
+      });
+    });
+    [smName, smRole, smContent].forEach(inp => {
+      if (inp) inp.addEventListener('input', refreshStudentPreview);
+    });
+    btnSmCopy?.addEventListener('click', () => {
+      const name = (smName?.value || '').trim();
+      const content = (smContent?.value || '').trim();
+      if (!name || !content) {
+        btnSmCopy.textContent = '⚠️ 请先填写您的姓名和内容';
+        setTimeout(() => { btnSmCopy.textContent = '📋 一键复制（发微信 / QQ 给葛老师或杨老师）'; }, 1800);
+        return;
+      }
+      const { full } = buildStudentPayload();
+      copyTextSafe(full, () => {
+        btnSmCopy.textContent = '✅ 已复制！直接粘贴发微信给葛老师/杨老师即可';
+        setTimeout(() => { btnSmCopy.textContent = '📋 一键复制（发微信 / QQ 给葛老师或杨老师）'; }, 2600);
+      });
+    });
+    btnSmMail?.addEventListener('click', (ev) => {
+      const name = (smName?.value || '').trim();
+      const content = (smContent?.value || '').trim();
+      if (!name || !content) {
+        ev.preventDefault();
+        btnSmMail.textContent = '⚠️ 请先填写您的姓名和内容';
+        setTimeout(() => { btnSmMail.textContent = `📧 用邮箱发给葛老师 (${ADVISOR_EMAIL})`; }, 1800);
+      }
+    });
+  }
+
   window.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') {
+      if (studentModal && !studentModal.classList.contains('hidden')) {
+        closeStudentModal();
+        return;
+      }
+      if (!listSidebar.classList.contains('hidden') && detailDrawer.classList.contains('hidden')) {
+        listSidebar.classList.add('hidden');
+        return;
+      }
       state.selectedHubId = null;
       closeDrawer();
       renderGraph(false);
     }
   });
 
+  let lastViewportW = window.innerWidth;
+  let lastViewportH = window.innerHeight;
+  let resizeTimer = null;
   window.addEventListener('resize', () => {
     updateEdgeToggleButton();
-    renderGraph(true);
+    updateExpandAllButton();
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const widthChanged = Math.abs(w - lastViewportW) >= 24;
+    const activeTag = document.activeElement?.tagName || '';
+    const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+    // Ignore mobile soft-keyboard height-only resizes so search/modal typing never resets graph framing!
+    if (!widthChanged && (w <= 900 || isTyping)) {
+      return;
+    }
+    if (!widthChanged && Math.abs(h - lastViewportH) < 40) {
+      return;
+    }
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      lastViewportW = window.innerWidth;
+      lastViewportH = window.innerHeight;
+      renderGraph(true);
+      if (state.selectedPaperId) {
+        if (window.innerWidth <= 900 && !detailDrawer.classList.contains('sheet-full')) {
+          focusSelectedNeighborhoodOnMobile(state.selectedPaperId);
+        } else if (window.innerWidth > 900) {
+          ensureSelectedVisibleOnDesktop(state.selectedPaperId);
+        }
+      }
+    }, 120);
   });
 
   const initParams = new URLSearchParams(window.location.search);

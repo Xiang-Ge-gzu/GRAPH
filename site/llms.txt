@@ -18,7 +18,7 @@
 - **废旧锂电池绿色回收与浸出液循环**（涉及 10 篇论文）
 - **离子热与DES纳米材料合成**（涉及 11 篇论文）
 
-## 全部 40 篇学术论文 / Complete Publications List (2026-12-21)
+## 全部 40 篇学术论文 / Complete Publications List (2026-12-22)
 
 ### [40] (2026) 基于共轭构型超级电容器平台定量揭示碳包覆复合材料的自放电协同效应 [媒体报道×1]
 - **English Title**: Revealing the synergy effect on self-discharge of carbon-coated composite materials based on a conjugatedly configured supercapacitor platform
@@ -134,7 +134,7 @@
 - **Journal**: Green Chemistry (*Green Chem.*), 2024, 26, 2653-2660 | **DOI**: 10.1039/d3gc04166b
 - **Themes**: 废旧锂电池绿色回收与浸出液循环
 - **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2024-hu-gc-ksp-lco
-- **Core Contribution**: 提出通过改变配位反应路径与温度**动态调控溶度积常数（$K_{\text{sp}}$）**替代传统加碱沉淀的普适闭环回收策略，在氯化胆碱-草酸（ChCl:OA）DES 中不添加任何沉淀剂即实现废旧 LCO 中 Co（加水配位转化析出草酸钴）与 Li（−30 °C 降温析出草酸锂，回收率 80%）的分步提取，最大程度保留浸出液结构实现多轮稳定复用及 LCO 闭环再生。
+- **Core Contribution**: 提出通过改变配位反应路径与温度**动态调控溶度积常数（Ksp）**替代传统加碱沉淀的普适闭环回收策略，在氯化胆碱-草酸（ChCl:OA）DES 中不添加任何沉淀剂即实现废旧 LCO 中 Co（加水配位转化析出草酸钴）与 Li（−30 °C 降温析出草酸锂，回收率 80%）的分步提取，最大程度保留浸出液结构实现多轮稳定复用及 LCO 闭环再生。
 
 ### [26] (2024) 动态稳定空穴介导扩散动力学实现废旧镍酸锂贫液回收 [引用 4]
 - **English Title**: Realizing Lean-Leachate Recycling of Spent Lithium Nickel Oxides by Dynamically Stabilizing the Hole-Mediated Diffusion Kinetics
@@ -166,7 +166,7 @@
 - **Journal**: Journal of Energy Chemistry (*J. Energy Chem.*), 2023, 84, 34-40 | **DOI**: 10.1016/j.jechem.2023.05.019
 - **Themes**: 共轭构型与超级电容器自放电调控
 - **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2023-jing-jec-synergy-coeff
-- **Core Contribution**: 首次提出用于定量表征二元复合材料抗自放电协同效应的普适指标——**协同系数（$\mu$）**，借助单一载流子穿梭的预锂化 Nb₂O₅ 共轭对称超电平台，在组分比例相近的前提下揭示复合构型的决定性影响：以 TiO₂ 为壳层的核壳 **Nb₂O₅@TiO₂** 协同系数最高（**$\mu = +0.61$**，100 h 能量保持率 **63%**），远超机械混合 Nb₂O₅/TiO₂（$\mu = +0.03$）与反核壳 TiO₂@Nb₂O₅（$\mu = -0.31$）。
+- **Core Contribution**: 首次提出用于定量表征二元复合材料抗自放电协同效应的普适指标——**协同系数（μ）**，借助单一载流子穿梭的预锂化 Nb₂O₅ 共轭对称超电平台，在组分比例相近的前提下揭示复合构型的决定性影响：以 TiO₂ 为壳层的核壳 **Nb₂O₅@TiO₂** 协同系数最高（**μ = +0.61**，100 h 能量保持率 **63%**），远超机械混合 Nb₂O₅/TiO₂（μ = +0.03）与反核壳 TiO₂@Nb₂O₅（μ = −0.31）。
 
 ### [22] (2023) 面向柔性器件的高能量密度与外露功能集流体微无极耳软包电池（MTPC） [引用 17]
 - **English Title**: Micro-tabless-pouch-cell (MTPC) with high energy density and exposed functional current collector for flexible device
@@ -201,6 +201,7 @@
 - **Themes**: 柔性储能器件与凝胶电解质
 - **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-ge-am-mechano-graded
 - **Core Contribution**: 基于弯曲应变沿厚度方向“底小顶大”的力学规律，提出工业兼容的**力学上梯度电极（Up-graded）**设计——在平均粘结剂占比低于 5% 的前提下，将高耐受应变层定向富集于电极顶表层，使工业级高载量 NMC 正极（~15 mg cm⁻²）和石墨负极（~8 mg cm⁻²）可分别耐受 **400 μm** 和 **600 μm** 极限弯曲半径，60 mAh 可折叠软包电池实现创纪录的 **121.3 mWh cm⁻³** 优值（FOM）。
+- **Group Insight (导师 · 葛翔)**: 2018年的一个夜晚产生了这个idea，整夜没睡着，发表的时间是2022，历时四年，用梯度电极试图解决能量密度和力学性能难兼顾的问题。有两个印象深刻的点，彼时对力学性能的表征似乎没有个统一的标准和设备，于是把电极弯折在不同厚度的双面胶下直接拿显微镜肉眼看是否有裂痕。二是发现这个论文的理论对正极比较有效，负极更厚时，界面剪切比顶部拉伸更加主导了电极破裂的过程，这种情况下反倒应该选择性的加强底部，不过时间不够，回贵大工作以后转向了其他研究方向无法继续发表这个结论了。
 - **Media Coverage**: [贵州大学新闻网：我校教师葛翔在 Advanced Materials 发表柔性电池研究成果](https://news.gzu.edu.cn/2022/0924/c11066a177551/page.htm) ; [贵州大学材料与冶金学院：我院葛翔在《Advanced Materials》发表柔性电池研究成果](http://mm.gzu.edu.cn/2022/0924/c20821a230397/page.htm) ; [材料牛（公众号同步）：力学梯度电极解决机械柔性-高能量密度不匹配难题](http://www.cailiaoniu.com/?p=242805) ; [高分子科学前沿（网易同步）：力学梯度电极缓解机械可靠性和能量密度失配](https://c.m.163.com/news/a/HHUEP5GI05329TW8.html)
 
 ### [18] (2022) 调控决速步的三元低共熔溶剂用于高效回收钴酸锂 [本科生一作 | 被引 112+]
@@ -210,6 +211,7 @@
 - **Themes**: 废旧锂电池绿色回收与浸出液循环; 离子热与DES纳米材料合成
 - **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-huang-ao-ternary-des-lco
 - **Core Contribution**: 剖析传统二元低共熔溶剂（DES）受单一决速步（化学反应或传质扩散）制约的本质瓶颈，设计氯化胆碱/丁二酸/乙二醇（ChCl/SA/EG = 1:1:1）三元 DES 协同降低表观浸出活化能至 11.77 kJ/mol，实现 99.62% LCO 浸出与免碱中和草酸钠直接提钴再生。
+- **Group Insight (导师 · 葛翔)**: 除了ESM那篇很多数据是以前做的外，这是来贵大工作的第一篇本土输出的论文，第一作者是本科生，虽然是奔着带本科生做着玩的态度发了篇ACS Omega灌水，引用却以外的不错。
 
 ### [17] (2022) 基于预锂化 Nb₂O₅/TiO₂ 共轭构型抑制自放电并优化老化剩余能量的超级电容器 [引用 14]
 - **English Title**: A conjugately configured supercapacitor based on pairs of pre-lithiated Nb2O5/TiO2 with optimized retained energy upon aging enabled by suppressed self-discharge
@@ -217,7 +219,7 @@
 - **Journal**: Journal of Power Sources (*J. Power Sources*), 2022, 549, 232141 | **DOI**: 10.1016/j.jpowsour.2022.232141
 - **Themes**: 共轭构型与超级电容器自放电调控
 - **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2022-jing-jps-nb2o5-tio2
-- **Core Contribution**: 利用正交相 T-Nb₂O₅ 兼具“电容式线性斜坡电压曲线 + 电池式体相可逆嵌锂”的独特优势，构筑预锂化 $\text{Li}_x[(\text{Nb}_2\text{O}_5):(\text{TiO}_2)_a]$ vs. $\text{Li}_{2-x}[(\text{Nb}_2\text{O}_5):(\text{TiO}_2)_a]$ 共轭对称超级电容器；通过精确调控纳米 TiO₂ 稳定相比例（9–30 at%，最优 $a = 0.16$）权衡初始容量与抗自放电能力，使器件静置 **48 h** 后仍保留 **74%** 初始能量（**7.60 mWh g⁻¹**，电压保持 **0.55 V**），彻底超越传统活性炭 EDLC（48 h 几无能量残余）。
+- **Core Contribution**: 利用正交相 T-Nb₂O₅ 兼具“电容式线性斜坡电压曲线 + 电池式体相可逆嵌锂”的独特优势，构筑预锂化 Liₓ[(Nb₂O₅):(TiO₂)ₐ] vs. Li₂₋ₓ[(Nb₂O₅):(TiO₂)ₐ] 共轭对称超级电容器；通过精确调控纳米 TiO₂ 稳定相比例（9–30 at%，最优 a = 0.16）权衡初始容量与抗自放电能力，使器件静置 **48 h** 后仍保留 **74%** 初始能量（**7.60 mWh g⁻¹**，电压保持 **0.55 V**），彻底超越传统活性炭 EDLC（48 h 几无能量残余）。
 
 ### [16] (2022) 基于易回收低共熔溶剂的废旧锂离子电池钴元素闭环回收 [被引 159+ | 媒体报道×1]
 - **English Title**: Closed-loop cobalt recycling from spent lithium-ion batteries based on a deep eutectic solvent (DES) with easy solvent recovery
@@ -284,6 +286,7 @@
 - **Themes**: 离子热与DES纳米材料合成; 废旧锂电池绿色回收与浸出液循环
 - **Graph Link**: https://xiang-ge-gzu.github.io/GRAPH/?paper=2017-ge-jmca-des-review
 - **Core Contribution**: 从材料科学视角系统总结了低共熔溶剂（DESs）在湿化学合成与能源环境应用中的**三大核心角色**（惰性结构导向介质、自反应性多功能试剂、直接功能材料），重点阐明了独创的 ChCl/urea“热注入”与加压 DES 离子热合成机制及热分解化学，是该领域高被引奠基性综述（被引 >350 次）。
+- **Group Insight (导师 · 葛翔)**: 大概是直博第四年开始写DES综述，抱着将自己的知识载入知识库的想法仔细的注入了博士那几年用DES做材料合成这个方向，随着AI时代的到来，这辈子应该不会再写综述了，或许期刊也不爱再收综述，谁能抵得过AI的深度调研呢，这个网站的诞生，本身也是希望借助AI辅助解决知识链接的问题。
 
 ### [8] (2016) 二维带电片层的周期堆叠：Ni–Al 层状双氢氧化物（LDH）与还原氧化石墨烯的自组装超晶格 [被引 221+]
 - **English Title**: Periodic stacking of 2D charged sheets: Self-assembled superlattice of Ni–Al layered double hydroxide (LDH) and reduced graphene oxide

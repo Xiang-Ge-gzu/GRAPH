@@ -449,6 +449,21 @@ function Html-Enc([string]$s) {
     return [System.Net.WebUtility]::HtmlEncode($s)
 }
 
+function Strip-Md([string]$s) {
+    if ([string]::IsNullOrEmpty($s)) { return "" }
+    $r = [regex]::Replace($s, '\*\*(.+?)\*\*', '$1')
+    $r = [regex]::Replace($r, '`([^`]+)`', '$1')
+    return $r
+}
+
+function Format-MdHtml([string]$s) {
+    if ([string]::IsNullOrEmpty($s)) { return "" }
+    $e = Html-Enc $s
+    $e = [regex]::Replace($e, '\*\*(.+?)\*\*', '<strong>$1</strong>')
+    $e = [regex]::Replace($e, '`([^`]+)`', '<code>$1</code>')
+    return $e
+}
+
 function Splice-MarkerBlock([string]$text, [string]$startMarker, [string]$endMarker, [string]$innerContent) {
     $i1 = $text.IndexOf($startMarker)
     $i2 = $text.IndexOf($endMarker)
@@ -488,7 +503,7 @@ foreach ($p in $papersSortedDesc) {
             url = $paperDeepUrl
             sameAs = $p.url
             keywords = (@($p.themes) + @($p.materials) + @($p.methods)) -join ", "
-            abstract = $(if ($p.abstract_zh) { $p.abstract_zh } else { $p.one_liner })
+            abstract = Strip-Md $(if ($p.abstract_zh) { $p.abstract_zh } else { $p.one_liner })
         }
     }
     $articleItems += $artObj
@@ -615,6 +630,8 @@ $catSb = New-Object System.Text.StringBuilder
 [void]$catSb.AppendLine('    .abs-en{font-family:Georgia,"Times New Roman",serif;font-size:12.5px;color:#64748b;margin:6px 0;}')
 [void]$catSb.AppendLine('    .p-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12.5px;}')
 [void]$catSb.AppendLine('    .p-links a{color:#1d4ed8;text-decoration:none;font-weight:700;} .p-links a:hover{text-decoration:underline;}')
+[void]$catSb.AppendLine('    .paper,.cite,.abs,.abs-en,.one,.thoughts{overflow-wrap:anywhere;word-break:break-word;}')
+[void]$catSb.AppendLine('    @media (max-width:600px){.wrap{padding:12px 10px 40px;}.hero{padding:15px 14px;border-radius:12px;}.hero h1{font-size:18px;line-height:1.35;}.btn{padding:6px 10px;font-size:12px;}.paper{padding:14px 13px;}.paper h2{font-size:15.5px;}.en-title{font-size:13.5px;}.cite,.one,.thoughts,.abs{font-size:13px;}}')
 [void]$catSb.AppendLine('  </style>')
 [void]$catSb.AppendLine('</head>')
 [void]$catSb.AppendLine('<body>')
@@ -660,13 +677,14 @@ foreach ($p in $papersSortedDesc) {
     if ($p.has_author_thoughts) {
         [void]$catSb.AppendLine('        <div class="thoughts"><strong>✍️ 课题组亲笔思考：</strong>')
         foreach ($t in $p.author_thoughts) {
-            [void]$catSb.AppendLine("          <div><strong>$(Html-Enc $t.role) · $(Html-Enc $t.author)</strong>（$(Html-Enc $t.date)）：$(Html-Enc $t.text)</div>")
+            $dateSuffix = if (-not [string]::IsNullOrWhiteSpace($t.date)) { "（$(Html-Enc $t.date)）" } else { "" }
+            [void]$catSb.AppendLine("          <div><strong>$(Html-Enc $t.role) · $(Html-Enc $t.author)</strong>${dateSuffix}：$(Format-MdHtml $t.text)</div>")
         }
         [void]$catSb.AppendLine('        </div>')
     }
-    if ($p.one_liner) { [void]$catSb.AppendLine("        <div class=`"one`"><strong>📌 核心贡献：</strong>$(Html-Enc $p.one_liner)</div>") }
-    if ($p.abstract_zh) { [void]$catSb.AppendLine("        <p class=`"abs`"><strong>中文摘要：</strong>$(Html-Enc $p.abstract_zh)</p>") }
-    if ($p.abstract_en) { [void]$catSb.AppendLine("        <p class=`"abs-en`"><strong>Abstract:</strong> $(Html-Enc $p.abstract_en)</p>") }
+    if ($p.one_liner) { [void]$catSb.AppendLine("        <div class=`"one`"><strong>📌 核心贡献：</strong>$(Format-MdHtml $p.one_liner)</div>") }
+    if ($p.abstract_zh) { [void]$catSb.AppendLine("        <p class=`"abs`"><strong>中文摘要：</strong>$(Format-MdHtml $p.abstract_zh)</p>") }
+    if ($p.abstract_en) { [void]$catSb.AppendLine("        <p class=`"abs-en`"><strong>Abstract:</strong> $(Format-MdHtml $p.abstract_en)</p>") }
     [void]$catSb.AppendLine('        <div class="p-links">')
     [void]$catSb.AppendLine("          <a href=`"$deepUrl`">🎯 在交互图谱中定位此论文 ↗</a>")
     if ($p.url) { [void]$catSb.AppendLine("          <a href=`"$(Html-Enc $p.url)`" target=`"_blank`" rel=`"noopener`">🔗 原文 DOI ↗</a>") }

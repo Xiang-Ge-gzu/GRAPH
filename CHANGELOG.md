@@ -5,6 +5,29 @@
 
 ---
 
+## [v2.2.0] - 2026-12-22（笔记本舒适放大体验升级 + 学生零 GitHub 账号批注弹窗）
+
+### 中文更新摘要
+- **笔记本大视野减负**：在 `≤1420px` 笔记本屏幕下自动隐藏英文长副标题、压缩顶栏/工具栏/底栏严格保持单行不折行（立刻腾出约 115px 中间画布高度），并移除底部不可点击的“✨ 多徽章 = 复合流光特效”提示；右侧详情抽屉改为 `380–520px` 自适应宽度。
+- **全视图 1.35× 舒适初始放大 + 4 列宽屏矩阵**：打开网页及点击顶部 4 个分类卡片切换视图时，均自动采用约 **1.35× 舒适阅读倍率**（其中时间轴优先聚焦右侧 2022–2026 近 5 年高产区，材料与方法视图右侧升级为更贴合宽屏的 **4 列矩阵**）；点击工具栏 **`⌖ 全览`** 随时可退回 100% 全局鸟瞰视图。
+- **手机端“上下分屏 + 自动聚焦连线”半屏抽屉**：手机端（≤900px）单击论文卡片不再全屏遮挡图谱，而是以类地图软件的 **52% 底部可上拉抽屉**立刻展示全文详情（**零额外点击**），同时**上半屏 48% 实时自动居中框选该论文及其高亮蓝色关联连线**；上滑顶部把手或点 **`⤢ 全屏`** 可随时展开 92% 全屏沉浸阅读，下滑或点 **`⤡ 看连线`** 即回分屏。
+- **按钮微调、英文标题悬停与化学式规范化**：将工具栏 **`☰ 目录`** 调整至 **`📄 学术全览`** 之前；悬停论文卡片预览窗新增完整原版英文标题，悬停左上角 `GRAPH` 标题弹出完整英文缩写浮窗；全量排查并清理了 13 篇笔记中的原始 LaTeX 公式（统一为标准 Unicode 化学/数学符号），并在前端新增零 CDN LaTeX 兜底渲染。
+- **更清晰的角色按钮与学生零账号批注弹窗**：
+  - 详情页操作按钮更名为 **`✍️ 导师在 GitHub 提交点评`**、**`✍️ 导师补充点评`** 与 **`🎓 学生写点评 / 改内容`**。
+  - 点击 **`🎓 学生写点评 / 改内容`** 直接在网页内弹出免账号投稿卡片（自动锁定当前论文），支持一键复制标准 `姓名：内容` 格式发微信/QQ 给葛老师或杨老师、一键打开邮箱发给 `xge@gzu.edu.cn`，同时保留 GitHub Issue 入口及腾讯问卷/金山表单一键接入配置位。
+- **全端（大屏 / 笔记本 / 手机）交互深度体检与修复**：
+  - 修复拖拽画布查看关联连线时误触发背景点击导致详情抽屉关闭的交互问题（桌面与手机双端均支持边看详情边自由拖动画布）；
+  - 修复手机端弹出软键盘搜索/写批注触发 `resize` 重置缩放位置的问题，修复 `＋`/`－` 按钮按左上角缩放漂移的问题（改为围绕可视中心平稳缩放）；
+  - 桌面/笔记本端点击靠右论文时自动左移画布避开抽屉遮挡，切换论文自动将详情页滚动回顶部；手机端从 `☰ 目录` 选论文自动收起目录、目录底部新增 `📄 学术全览` 入口、切换视图自动重新框选当前论文连线；
+  - 紧凑顶栏适配延伸至 `1560px`（兼容 Windows 1080p @ 125% 缩放并预留线上实时访客数徽章宽度）；清除悬停预览窗与 `papers.html` 中残留的 `**` 原始 Markdown 符号及无日期点评的空括号 `（）`，并补齐 `papers.html` 手机端自适应排版。
+
+### English Summary
+- **Laptop Ergonomics & Reclaimed Canvas**: Enforced single-row compact top/bottom bars below `1560px` (reclaiming ~115px height even with the live visitor pill), removed the non-clickable bottom combo-FX hint, switched Materials/Methods paper matrix to 4-column landscape, and made the detail drawer responsive (`380–520px`).
+- **1.35× Comfort Initial Zoom & Multi-Device Polish**: Opening the site or switching views defaults to a readable ~1.35× comfort zoom (Timeline spotlights recent 2022–2026 years; toolbar **`⌖ 全览`** restores 100% overview). Fixed drag-vs-click drawer closing, center-anchored zoom buttons, mobile soft-keyboard resize reset, mobile half-screen split bottom sheet (52% details + 48% auto-framed lineage), raw `**` Markdown in tooltips/`papers.html`, and empty date parentheses.
+- **Zero-GitHub-Account Student Submission Modal**: Renamed action buttons to distinguish Advisor GitHub editing vs. Student contribution and added an in-page zero-account modal with 1-click WeChat/QQ formatted copy, pre-filled email (`xge@gzu.edu.cn`), GitHub Issue link, and optional external Chinese form URL hook.
+
+---
+
 ## [v2.1.1] - 2026-12-21（批注解析升级为极简免符号自然写法）
 
 ### 中文更新摘要

@@ -34,7 +34,7 @@
 > 只要为某篇论文添加了亲笔思考或批注，网页会自动在**该论文详情页最顶部以醒目的金色 / 青蓝色焦点卡片优先展示**，并在关系图谱上**自动点亮 `✍️ 课题组亲笔点评` 徽章与光晕特效**！
 
 #### 👨‍🏫 方式一：导师 / 仓库协作者直编（推荐葛老师、杨绿野老师使用，无需安装任何软件）
-1. **打开目标论文源码**：在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)中点击目标论文卡片 → 点击详情页右上角 **`✍️ 在 GitHub 写点评`** 按钮（或在本仓库 `content/papers/` 目录点开对应 `.md` 文件并点右上角铅笔图标 ✏️）。
+1. **打开目标论文源码**：在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)中点击目标论文卡片 → 点击详情页 **`✍️ 导师在 GitHub 提交点评`**（已有批注时也可点金色卡右上角 **`✍️ 导师补充点评`**）。
 2. **写入亲笔点评（极简免记语法！）**：找到 `<!-- AUTHOR_THOUGHTS_START -->` 与 `<!-- AUTHOR_THOUGHTS_END -->` 之间，**直接像微信聊天一样写 `姓名：内容` 即可**（日期、星号、方括号全都不必敲；保留已有他人的行，每人一行）：
    ```markdown
    葛翔：这是课题组在共轭构型解耦自放电机理上的关键一步……
@@ -44,13 +44,13 @@
 3. **保存自动上线**：点击右上角绿色 **`Commit changes...`** → 再次点击 **`Commit changes`**。
    - **GitHub Actions 会在约 30 秒内自动重新编译并更新公网网页**，全程无需手动操作。
 
-#### 🎓 方式二：第一作者 / 在读学生提交批注（两种零门槛方式）
-- **方法 A：在线填表（最简单，不会 Markdown 也能 1 分钟搞定）**
-  1. 在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)点开对应论文卡片 → 点击 **`💬 表单提批注`**（或点仓库顶部 **Issues → New issue → ✍️ 课题组论文点评 / 批注投稿**）。
-  2. 填写论文名称、身份（`一作` / `共同作者` / `课题组成员`）、姓名以及实验心得 / 避坑记录 / 延伸思考，点击 **`Submit new issue`** 等待导师审阅合入（学生身份渲染为**青蓝色批注卡**）。
-- **方法 B：网页在线编辑提交 Pull Request（推荐熟悉 GitHub 的同学）**
-  1. 点击论文卡片上的 **`✍️ 在 GitHub 写点评`**，在 `<!-- AUTHOR_THOUGHTS_START -->` 下直接写一行 `姓名：内容`（例如 `郭启会：分享本篇实验最关键的工艺细节或踩坑经验……`）。
-  2. 点击右上角绿色 **`Commit changes...`** → **`Propose changes`** → **`Create pull request`**，导师审阅点击 **`Merge pull request`** 后约 30 秒自动上线。
+#### 🎓 方式二：第一作者 / 在读学生提交批注或纠错（无需 GitHub 账号也能提交！）
+- **方法 A：零账号网页弹窗一键提交（最推荐，完全无需 GitHub 账号！）**
+  1. 在[图谱网页](https://xiang-ge-gzu.github.io/GRAPH/)点开目标论文卡片 → 点击 **`🎓 学生写点评 / 改内容`**。
+  2. 在弹出的窗口中选择类型（写点评 / 改内容 / 补公众号链接），填好姓名与内容。
+  3. 点击 **`📋 一键复制`** 直接粘贴发微信/QQ 给葛老师或杨老师，或点 **`📧 用邮箱发给葛老师 (xge@gzu.edu.cn)`**；导师复制那一行粘入 GitHub 约 30 秒自动上线（学生身份自动渲染为**青蓝色批注卡**）。
+- **方法 B：有 GitHub 账号的同学直接提 Issue 或 Pull Request**
+  1. 在弹窗底部点击 **`直接在线提交 GitHub 表单（Issue）`**，或点 **`✍️ 导师在 GitHub 提交点评`** 在 `<!-- AUTHOR_THOUGHTS_START -->` 下写一行 `姓名：内容` 并点 **`Propose changes → Create pull request`**，导师审阅点 **`Merge pull request`** 后约 30 秒自动上线。
 
 #### 🔒 本地隐私说明
 - 在本地 Obsidian 中用 `%% ... %%` 包裹的私人思考、基金号备注等仅本地可见，编译脚本会在生成公开网页数据时**自动彻底剥离**，绝不会发布到公网。
@@ -79,16 +79,16 @@
 > Any added insight is automatically spotlighted at the very top of the paper's reading drawer and lights up the **`✍️` badge & golden aura** on the interactive knowledge graph.
 
 #### Option 1: Direct Web Edit for Advisors / Collaborators (Zero Local Setup)
-1. Click a paper card on the [Live Site](https://xiang-ge-gzu.github.io/GRAPH/) → click **`✍️ 在 GitHub 写点评`** (or open any `.md` note in `content/papers/` and click the pencil icon ✏️).
+1. Click a paper card on the [Live Site](https://xiang-ge-gzu.github.io/GRAPH/) → click **`✍️ 导师在 GitHub 提交点评`** (or open any `.md` note in `content/papers/` and click the pencil icon ✏️).
 2. Under `## ✍️ 课题组亲笔思考与批注`, add one simple line between `<!-- AUTHOR_THOUGHTS_START -->` and `<!-- AUTHOR_THOUGHTS_END -->` (outside `<!-- ... -->` comments; no Markdown syntax needed):
    ```markdown
    杨绿野：Key takeaway or follow-up reflection...
    ```
 3. Click **`Commit changes...`** → **`Commit changes`**. GitHub Actions automatically rebuilds and publishes the live site within ~30 seconds.
 
-#### Option 2: For First Authors & Students (Two Easy Ways)
-- **Method A (No-Code Issue Form)**: Click **`💬 表单提批注`** on the paper card (or open **Issues → New issue → ✍️ 课题组论文点评 / 批注投稿**), fill in your role, name, and experimental takeaways, and submit for advisor review.
-- **Method B (Web Pull Request)**: Click **`✍️ 在 GitHub 写点评`**, append `- **[一作 · Your Name]**（YYYY-MM-DD）：...`, then click **`Commit changes...`** → **`Propose changes`** → **`Create pull request`**. Once merged by an advisor, the site updates automatically in ~30 seconds.
+#### Option 2: For First Authors & Students (No GitHub Account Needed!)
+- **Method A (Built-in Zero-Account Modal — Recommended)**: Click **`🎓 学生写点评 / 改内容`** on any paper card, fill in your name and insight/correction, then click **Copy for WeChat/QQ** or **Send via Email (`xge@gzu.edu.cn`)** — no GitHub login required!
+- **Method B (GitHub Issue / Pull Request)**: Students with a GitHub account can click the GitHub Issue link inside the modal or submit a web Pull Request adding `YourName：...` under `<!-- AUTHOR_THOUGHTS_START -->`.
 
 #### 🔒 Privacy Note
 - Notes wrapped in `%% ... %%` are local-only Obsidian comments and are automatically stripped at build time before publishing.
@@ -117,6 +117,11 @@
 
 > 查看全部历史详细变更请打开 👉 **[CHANGELOG.md](./CHANGELOG.md)**
 
+- **`v2.2.0` (2026-12-22)** — **笔记本视图舒适倍率升级 & 学生零账号批注弹窗 / Laptop Comfort-Zoom & Zero-Account Student Modal**
+  - 优化笔记本宽屏（≤1420px）上下栏强制单行减负（腾出 ~115px 画布高度）、移除底部不可点击的“多徽章特效”提示、材料/方法右侧升为 4 列宽屏矩阵、详情抽屉自适应收窄（380–520px）；打开与切换 4 个视图均默认以 **1.35× 舒适倍率**展示（时间轴优先聚焦 2022–2026 近 5 年，点右上角「⌖ 全览」可随时退回 100% 全局）。
+  - 论文卡片操作按钮更名为 **`✍️ 导师在 GitHub 提交点评`**、**`✍️ 导师补充点评`** 与 **`🎓 学生写点评 / 改内容`**，新增网页内置零账号学生批注弹窗（一键复制发微信 / 一键邮件给葛老师 / 保留 GitHub Issue 与在线收集表扩展位）。
+- **`v2.1.1` (2026-12-21)** — **批注解析极简化 / Natural-Language Insights Syntax**
+  - 升级 `build_site.ps1` 支持直接写 `葛翔：内容` / `杨绿野：内容` / `姓名：内容` 或纯文字批注，并完成 Google / Bing 站点验证。
 - **`v2.1.0` (2026-12-21)** — **搜索引擎 SEO + AI 检索优化 & 媒体报道扩至 9 篇 / SEO & GEO Suite + 9 Media-Featured Papers**
   - 编译脚本全自动生成 **Schema.org JSON-LD 学者与 40 篇论文结构化图谱**、纯静态 **`papers.html`（顶栏新增「学术全览」）**、面向 AI 搜索的 **`llms.txt`**、`sitemap.xml` 与 `robots.txt`；再补齐 `2022 J. Energy Chem.` AAAS EurekAlert! 与 `2026 J. Power Sources` 生物通报道（累计 **9 篇、19 条报道直链**）；访客计数器升级为含 `cn.vercount.one` 国内优先的三源接力。
 - **`v2.0.1` (2026-12-21)** — **媒体报道扩容 & 自动防缓存 / Expanded Media Links & Cache-Busting**
