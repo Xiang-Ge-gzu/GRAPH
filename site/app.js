@@ -40,7 +40,8 @@
     panDownPos: { x: 0, y: 0 },
     panStart: { x: 0, y: 0 },
     suppressSvgClickUntil: 0,
-    isTouchDevice: false
+    isTouchDevice: false,
+    zoomViewMode: 'comfort' // 'comfort' | 'overview' | 'custom'
   };
 
   // Color palette for the 5 Major Categories in Materials & Methods views
@@ -53,6 +54,20 @@
     { color: '#e11d48', dark: '#be123c', bg: '#fff1f2', glow: 'rgba(225, 29, 72, 0.28)' }
   ];
 
+  const appShell = document.getElementById('app');
+  const stageEl = document.querySelector('.stage');
+  const topbarEl = document.getElementById('topbar');
+  const floatingFilterDock = document.getElementById('floatingFilterDock');
+  const floatingZoomDock = document.getElementById('floatingZoomDock');
+  const btnMoreMenu = document.getElementById('btnMoreMenu');
+  const moreMenuPopover = document.getElementById('moreMenuPopover');
+  const btnMenuExpandAll = document.getElementById('btnMenuExpandAll');
+  const menuExpandLabel = document.getElementById('menuExpandLabel');
+  const edgeModeSub = document.getElementById('edgeModeSub');
+  const edgeSwitchTrack = document.getElementById('edgeSwitchTrack');
+  const btnResetView = document.getElementById('btnResetView');
+  const menuPaperCount = document.getElementById('menuPaperCount');
+  const searchBoxEl = document.querySelector('.search-box');
   const btnToggleExpandAll = document.getElementById('btnToggleExpandAll');
   const btnToggleEdges = document.getElementById('btnToggleEdges');
   const btnOnboardingTour = document.getElementById('btnOnboardingTour');
@@ -508,10 +523,10 @@
       subX: anyExpanded ? subX : null,
       paperX: paperCenterX,
       majorLabel: kind === 'materials'
-        ? `🧪 材料体系大类（${majorEntries.length} 类 · 点击展开小类）`
-        : `⚙️ 核心方法 / 构型大类（${majorEntries.length} 类 · 点击展开小类）`,
-      subLabel: kind === 'materials' ? '🔬 已展开细分材料小类（悬停/点击聚焦）' : '🔧 已展开细分方法小类（悬停/点击聚焦）',
-      paperLabel: `📄 课题组论文矩阵（${sortedPapers.length} 篇 · 悬停高亮连线）`
+        ? `🧪 材料体系大类（${majorEntries.length} 类 · 点击聚焦）`
+        : `⚙️ 核心方法大类（${majorEntries.length} 类 · 点击聚焦）`,
+      subLabel: kind === 'materials' ? '🔬 细分材料小类（点击聚焦）' : '🔧 细分方法小类（点击聚焦）',
+      paperLabel: `📄 课题组论文矩阵（${sortedPapers.length} 篇）`
     });
 
     const majorPosMap = new Map();
@@ -575,52 +590,118 @@
     return { positions, hubs, hubEdges, backdrops, bounds: { x: 45, y: 15, w: rightEdgeX - 45, h: maxH + 230 } };
   }
 
+  function syncChromeInsets() {
+    if (!topbarEl || !appShell) return;
+    const h = Math.ceil(topbarEl.getBoundingClientRect().height || 56);
+    appShell.style.setProperty('--topbar-h', `${h}px`);
+  }
+
+  function getCanvasInsets() {
+    const topH = topbarEl ? topbarEl.getBoundingClientRect().height : 56;
+    const dockH = floatingFilterDock ? floatingFilterDock.getBoundingClientRect().height : 48;
+    const isMob = window.innerWidth <= 900;
+    return {
+      top: Math.round(topH + (isMob ? 8 : 12)),
+      bottom: Math.round(dockH + (isMob ? 24 : 26))
+    };
+  }
+
+  function updateZoomResetLabel() {
+    if (!btnResetView) return;
+    if (state.zoomViewMode === 'overview') {
+      btnResetView.textContent = '阅读';
+      btnResetView.title = '切换回舒适阅读放大视图';
+    } else {
+      btnResetView.textContent = '全览';
+      btnResetView.title = '一键缩小为 100% 全览居中视图';
+    }
+  }
+
   function applyTransform() {
     const { x, y, k } = state.transform;
     viewport.setAttribute('transform', `translate(${x}, ${y}) scale(${k})`);
   }
 
   function fitToBounds(bounds, mode = 'comfort') {
+    syncChromeInsets();
     const rect = graphContainer.getBoundingClientRect();
     const cw = Math.max(300, rect.width);
     const ch = Math.max(260, rect.height);
-    const pad = cw < 640 ? 12 : 20;
-    const scaleX = (cw - pad * 2) / bounds.w;
-    const scaleY = (ch - pad * 2) / bounds.h;
-    const baseK = Math.max(0.10, Math.min(1.05, Math.min(scaleX, scaleY)));
+    const insets = getCanvasInsets();
+    const usableH = Math.max(200, ch - insets.top - insets.bottom);
+    const padX = cw < 640 ? 12 : 28;
+    const padY = cw < 640 ? 10 : 14;
+    const scaleX = (cw - padX * 2) / bounds.w;
+    const scaleY = (usableH - padY * 2) / bounds.h;
+    const overviewK = Math.max(0.10, Math.min(1.10, Math.min(scaleX, scaleY)));
 
-    let k = baseK;
-    let fx = 0.5;
-    let fy = 0.5;
+    if (mode === 'overview') {
+      state.zoomViewMode = 'overview';
+      const focusWorldX = bounds.x + bounds.w * 0.5;
+      const focusWorldY = bounds.y + bounds.h * 0.5;
+      const x = cw / 2 - focusWorldX * overviewK;
+      const y = insets.top + usableH / 2 - focusWorldY * overviewK;
+      state.transform = { x, y, k: overviewK };
+      applyTransform();
+      updateZoomResetLabel();
+      return;
+    }
 
-    if (mode === 'comfort' && cw >= 700) {
-      // Comfort reading zoom (~1.35x-1.44x above strict overview) so cards & top headers stay crisp on laptops!
-      const boost = state.view === 'timeline' ? 1.44 : (state.view === 'themes' ? 1.42 : 1.35);
-      const minK = state.view === 'themes' ? 0.38 : 0.44;
-      k = Math.min(1.05, Math.max(baseK * boost, minK));
+    // Readable-first initial zoom: crisp, effortless reading on large desktops & laptops!
+    state.zoomViewMode = 'comfort';
+    let k = overviewK;
+    let fx = 0.50;
+    let anchorTop = true;
+
+    if (cw >= 1600) {
+      // Large desktop (1920x1080, 2K, 4K): fill wide canvas cleanly so card titles read effortlessly
       if (state.view === 'themes') {
+        k = Math.min(1.08, Math.max(0.90, scaleX * 1.03));
         fx = 0.50;
-        fy = 0.33; // Keep BOTH top domain titles fully inside 1280p+ viewports!
       } else if (state.view === 'timeline') {
-        fx = 0.74; // Spotlight recent high-output 2022-2026 years on the right!
-        fy = 0.36; // Keep dark year header pills (2022-2026) visible at top!
+        k = Math.min(1.08, Math.max(0.92, overviewK * 1.72));
+        fx = 0.80; // Spotlight recent high-output 2021-2026 years
       } else {
-        fx = 0.44; // Spotlight Major Categories + left/middle columns of the paper matrix
-        fy = 0.45;
+        k = Math.min(1.05, Math.max(0.90, scaleX * 0.96));
+        fx = 0.48;
       }
+    } else if (cw >= 1200) {
+      // Mainstream laptop (1280x720, 1440x900, 1536x864 @125% DPI)
+      if (state.view === 'themes') {
+        k = Math.min(0.94, Math.max(0.68, scaleX * 1.02));
+        fx = 0.50;
+      } else if (state.view === 'timeline') {
+        k = Math.min(0.96, Math.max(0.74, overviewK * 1.65));
+        fx = 0.82;
+      } else {
+        k = Math.min(0.92, Math.max(0.68, scaleX * 0.96));
+        fx = 0.45;
+      }
+    } else if (cw >= 700) {
+      // Tablet / compact desktop
+      k = Math.min(0.84, Math.max(0.56, overviewK * 1.55));
+      fx = state.view === 'timeline' ? 0.82 : 0.50;
+    } else {
+      // Mobile (<700px): gentle readable boost while keeping clear domain geography
+      k = Math.min(0.58, overviewK * 1.24);
+      fx = state.view === 'timeline' ? 0.84 : 0.50;
+      anchorTop = true;
     }
 
     const focusWorldX = bounds.x + bounds.w * fx;
-    const focusWorldY = bounds.y + bounds.h * fy;
     const x = cw / 2 - focusWorldX * k;
-    let y = ch / 2 - focusWorldY * k;
-    // Never clip top titles / year header pills above the top edge on 720p laptops!
-    if (mode === 'comfort' && (state.view === 'themes' || state.view === 'timeline')) {
-      const topLimit = state.view === 'themes' ? 6 : 10;
-      y = Math.max(y, topLimit - bounds.y * k);
+    let y;
+    if (anchorTop) {
+      const topOffset = state.view === 'themes' ? 14 : 6;
+      y = insets.top + 4 - (bounds.y + topOffset) * k;
+    } else {
+      const focusWorldY = bounds.y + bounds.h * 0.5;
+      y = insets.top + usableH / 2 - focusWorldY * k;
     }
+
     state.transform = { x, y, k };
     applyTransform();
+    updateZoomResetLabel();
   }
 
   // Zero-lag SVG hover edge highlighter (keeps 40-paper canvas clean & responsive!)
@@ -640,7 +721,7 @@
     layerEdges.querySelectorAll('.hover-hi').forEach(n => n.classList.remove('hover-hi'));
     if (!hubId) return;
     for (const node of layerEdges.children) {
-      if (node.getAttribute('data-hub') === hubId) {
+      if (node.getAttribute('data-hub') === hubId || node.getAttribute('data-major-hub') === hubId) {
         node.classList.add('hover-hi');
       }
     }
@@ -710,6 +791,7 @@
     layerNodes.innerHTML = '';
 
     const visibleIds = new Set(DATA.papers.filter(matchesFilter).map(p => p.id));
+    const hasActiveFilter = state.filter !== 'all' || state.search.trim().length > 0;
     const isLineageView = state.view === 'themes' || state.view === 'timeline';
     const activeSet = state.selectedPaperId
       ? (isLineageView ? getConnectedPaperIds(state.selectedPaperId) : new Set([state.selectedPaperId]))
@@ -757,19 +839,19 @@
         }, layerBackdrop);
         yt.textContent = String(b.year);
       } else if (b.kind === 'hierarchy-headers') {
-        const l1 = el('text', { x: b.majorX, y: 56, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 23, 'font-weight': 800 }, layerBackdrop);
+        const l1 = el('text', { x: b.majorX, y: 56, 'text-anchor': 'middle', fill: '#1d1d1f', 'font-size': 19, 'font-weight': 800 }, layerBackdrop);
         l1.textContent = b.majorLabel;
         if (b.subX) {
-          const l2 = el('text', { x: b.subX, y: 56, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 23, 'font-weight': 800 }, layerBackdrop);
+          const l2 = el('text', { x: b.subX, y: 56, 'text-anchor': 'middle', fill: '#1d1d1f', 'font-size': 19, 'font-weight': 800 }, layerBackdrop);
           l2.textContent = b.subLabel;
         }
-        const l3 = el('text', { x: b.paperX, y: 56, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 23, 'font-weight': 800 }, layerBackdrop);
+        const l3 = el('text', { x: b.paperX, y: 56, 'text-anchor': 'middle', fill: '#1d1d1f', 'font-size': 19, 'font-weight': 800 }, layerBackdrop);
         l3.textContent = b.paperLabel;
       }
     }
 
     // 2. Edges (connecting rectangular borders cleanly, with smart noise-reduction!)
-    const useQuiet = state.edgeMode === 'smart' && !activeSet;
+    const useQuiet = state.edgeMode === 'smart' && (!activeSet || hasActiveFilter);
     if (state.view === 'themes' || state.view === 'timeline') {
       const halfW = CARD_W / 2 + 4;
       const halfH = (CARD_H - 24) / 2 + 4;
@@ -783,8 +865,10 @@
         const t = rectAnchor(tCenter, sCenter, halfW, halfH);
 
         const bothVisible = visibleIds.has(e.source) && visibleIds.has(e.target);
-        const isHi = state.selectedPaperId && (e.source === state.selectedPaperId || e.target === state.selectedPaperId);
-        const isDim = !bothVisible || (activeSet && !isHi);
+        const isHi = Boolean(state.selectedPaperId && (e.source === state.selectedPaperId || e.target === state.selectedPaperId));
+        const isDim = hasActiveFilter
+          ? (!isHi && !bothVisible)
+          : (!bothVisible || (activeSet && !isHi));
         const isQuiet = useQuiet && !isDim && !isHi;
 
         const mx = (s.x + t.x) / 2;
@@ -830,11 +914,15 @@
           const tx = s.x - s.w / 2;
           const ty = s.y;
           const midX = (sx + tx) / 2;
-          const isHi = (state.selectedHubId === s.id) || (state.selectedPaperId && s.papers.includes(state.selectedPaperId));
-          const isDim = activeSet && !isHi;
+          const subHasVisible = s.papers.some(pid => visibleIds.has(pid));
+          const isHi = Boolean((state.selectedHubId === m.id) || (state.selectedHubId === s.id) || (state.selectedPaperId && s.papers.includes(state.selectedPaperId)));
+          const isDim = hasActiveFilter
+            ? (!isHi && !subHasVisible)
+            : Boolean(activeSet && !isHi);
           const pathEl = el('path', {
             d: `M ${sx} ${sy} C ${midX} ${sy}, ${midX} ${ty}, ${tx} ${ty}`,
             'data-hub': s.id,
+            'data-major-hub': m.id,
             class: `edge-path branch-edge ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''}`
           }, layerEdges);
           if (!isDim) pathEl.style.stroke = he.color;
@@ -843,8 +931,11 @@
           const p = layout.positions.get(he.target);
           if (!h || !p) continue;
           const vis = visibleIds.has(he.target);
-          const isHi = (state.selectedHubId === he.source) || (state.selectedPaperId === he.target);
-          const isDim = !vis || (activeSet && !isHi);
+          const parentMajorId = h.level === 'sub' ? `major:${h.kind}:${h.majorName}` : h.id;
+          const isHi = (state.selectedHubId === he.source) || (state.selectedHubId === parentMajorId) || (state.selectedPaperId === he.target);
+          const isDim = hasActiveFilter
+            ? (!isHi && !vis)
+            : (!vis || (activeSet && !isHi));
           const isQuiet = useQuiet && !isDim && !isHi;
           const sx = h.x + h.w / 2;
           const sy = h.y;
@@ -854,6 +945,7 @@
           const pathEl = el('path', {
             d: `M ${sx} ${sy} C ${midX} ${sy}, ${midX} ${ty}, ${tx} ${ty}`,
             'data-hub': he.source,
+            'data-major-hub': parentMajorId,
             'data-paper': he.target,
             class: `edge-path ${isHi ? 'highlighted' : ''} ${isDim ? 'dimmed' : ''} ${isQuiet ? 'quiet' : ''}`
           }, layerEdges);
@@ -866,9 +958,12 @@
     for (const hub of layout.hubs) {
       const hasVisiblePaper = hub.papers.some(pid => visibleIds.has(pid));
       const isSelected = state.selectedHubId === hub.id;
-      const isRelatedToPaper = state.selectedPaperId && hub.papers.includes(state.selectedPaperId);
-      const isParentOfSelectedSub = state.selectedHubId && hub.level === 'major' && state.selectedHubId.startsWith(`sub:${hub.kind}:${hub.majorName}>`);
-      const isDim = !hasVisiblePaper || (activeSet && !isSelected && !isRelatedToPaper && !isParentOfSelectedSub);
+      const isRelatedToPaper = Boolean(state.selectedPaperId && hub.papers.includes(state.selectedPaperId));
+      const isParentOfSelectedSub = Boolean(state.selectedHubId && hub.level === 'major' && state.selectedHubId.startsWith(`sub:${hub.kind}:${hub.majorName}>`));
+      const isChildOfSelectedMajor = Boolean(state.selectedHubId && hub.level === 'sub' && state.selectedHubId === `major:${hub.kind}:${hub.majorName}`);
+      const isDim = hasActiveFilter
+        ? (!hasVisiblePaper && !isSelected && !isRelatedToPaper && !isParentOfSelectedSub && !isChildOfSelectedMajor)
+        : (!hasVisiblePaper || (activeSet && !isSelected && !isRelatedToPaper && !isParentOfSelectedSub && !isChildOfSelectedMajor));
 
       const fo = el('foreignObject', {
         x: hub.x - hub.w / 2,
@@ -884,19 +979,31 @@
 
       if (hub.level === 'major') {
         div.innerHTML = `
-          <div class="major-hub-card ${hub.expanded ? 'expanded' : ''}">
+          <div class="major-hub-card ${hub.expanded ? 'expanded' : ''} ${isSelected ? 'selected' : ''}" title="点击聚焦关联全部大类论文；点击右下按钮展开或收起细分小类">
             <div class="mh-top">
               <span class="mh-title">${escapeHtml(hub.label)}</span>
               <span class="mh-count">${hub.count} 篇</span>
             </div>
             <div class="mh-bottom">
-              <span>含 ${hub.subCount} 个细分小类</span>
-              <span>${hub.expanded ? '▼ 收起小类' : '▶ 点开看小类'}</span>
+              <span>${isSelected ? '✓ 已聚焦（再点取消）' : `含 ${hub.subCount} 个小类`}</span>
+              <button type="button" class="mh-expand-btn" title="${hub.expanded ? '收起细分小类' : '展开查看细分小类'}">${hub.expanded ? '▼ 收起小类' : '▶ 展开小类'}</button>
             </div>
           </div>
         `;
+        // Clicking the Major Category card directly highlights all papers in this Major Category (click again to deselect!)
         div.addEventListener('click', (ev) => {
           ev.stopPropagation();
+          closeMoreMenu();
+          state.selectedPaperId = null;
+          closeDrawer();
+          state.selectedHubId = state.selectedHubId === hub.id ? null : hub.id;
+          renderGraph(false);
+        });
+        // Dedicated explicit button to expand/collapse Sub-Categories ONLY when needed!
+        const expBtn = div.querySelector('.mh-expand-btn');
+        expBtn?.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          closeMoreMenu();
           const prevY = hub.y;
           const prevX = hub.x;
           const clickedId = hub.id;
@@ -909,8 +1016,6 @@
           } else {
             set.add(hub.majorName);
           }
-          state.selectedPaperId = null;
-          closeDrawer();
           updateExpandAllButton();
           // Keep current zoom & anchor the clicked Major Category right under the user's cursor!
           const nextLayout = computeLayout();
@@ -952,7 +1057,10 @@
       if (!pos) continue;
       const isVisible = visibleIds.has(p.id);
       const isSelected = state.selectedPaperId === p.id;
-      const isDim = !isVisible || (activeSet && !activeSet.has(p.id));
+      // When a badge filter or search is active, BOTH matching papers AND the selected paper stay brightly visible!
+      const isDim = hasActiveFilter
+        ? (!isVisible && !isSelected)
+        : (!isVisible || (activeSet && !activeSet.has(p.id)));
 
       const primaryColor = getThemeColor(p.themes[0]);
       const secondaryColor = p.themes.length >= 2 ? getThemeColor(p.themes[1]) : null;
@@ -1079,7 +1187,7 @@
     }
   }
 
-  // On mobile (<=900px), auto-frame the selected paper + its connected lineage arrows right inside the visible TOP 48% strip!
+  // On mobile (<=900px), auto-frame the selected paper + its connected lineage arrows right inside the visible TOP strip above the 52% bottom sheet!
   function focusSelectedNeighborhoodOnMobile(paperId) {
     if (window.innerWidth > 900 || !lastRenderedLayout) return;
     const pos = lastRenderedLayout.positions.get(paperId);
@@ -1088,8 +1196,12 @@
     const rect = graphContainer.getBoundingClientRect();
     const cw = Math.max(280, rect.width);
     const ch = Math.max(260, rect.height);
-    const topH = ch * 0.48; // Visible top half above the 52% bottom sheet
-    const pad = 16;
+    const insets = getCanvasInsets();
+    const stripTop = insets.top;
+    const stripBottom = ch * 0.48;
+    const stripH = Math.max(110, stripBottom - stripTop);
+    const stripMidY = stripTop + stripH / 2;
+    const pad = 14;
 
     const pts = [{ x: pos.x, y: pos.y, hw: CARD_W / 2 + 12, hh: CARD_H / 2 + 12 }];
     if (state.view === 'themes' || state.view === 'timeline') {
@@ -1117,22 +1229,24 @@
 
     const bw = Math.max(CARD_W + 40, maxX - minX);
     const bh = Math.max(CARD_H + 40, maxY - minY);
-    const fitK = Math.min((cw - pad * 2) / bw, (topH - pad * 2) / bh);
+    const fitK = Math.min((cw - pad * 2) / bw, (stripH - pad * 2) / bh);
     // Keep zoom readable even when connected papers span across distant domains
     const k = Math.max(0.20, Math.min(0.62, fitK));
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     let tx = cw / 2 - cx * k;
-    let ty = topH / 2 - cy * k;
+    let ty = stripMidY - cy * k;
 
-    // Guarantee the clicked paper itself always stays comfortably inside the visible top half!
+    // Guarantee the clicked paper itself always stays comfortably inside the visible top strip!
     const selScreenX = pos.x * k + tx;
     const selScreenY = pos.y * k + ty;
     if (selScreenX < 50 || selScreenX > cw - 50) tx = cw / 2 - pos.x * k;
-    if (selScreenY < 36 || selScreenY > topH - 36) ty = topH / 2 - pos.y * k;
+    if (selScreenY < stripTop + 26 || selScreenY > stripBottom - 26) ty = stripMidY - pos.y * k;
 
     state.transform = { x: tx, y: ty, k };
+    state.zoomViewMode = 'custom';
     applyTransform();
+    updateZoomResetLabel();
   }
 
   // On desktop/laptop (>900px), if opening the right drawer covered the clicked card, pan it gently back into view!
@@ -1145,17 +1259,19 @@
     const ch = rect.height;
     if (cw < 160 || ch < 120) return;
 
+    const insets = getCanvasInsets();
     const { x, y, k } = state.transform;
     const sx = pos.x * k + x;
     const sy = pos.y * k + y;
-    const marginX = Math.min(110, cw * 0.22);
-    const marginY = Math.min(80, ch * 0.18);
+    const marginX = Math.min(130, cw * 0.22);
+    const minScreenY = insets.top + 56;
+    const maxScreenY = ch - insets.bottom - 56;
     let nx = x;
     let ny = y;
     if (sx < marginX) nx += (marginX - sx);
     else if (sx > cw - marginX) nx -= (sx - (cw - marginX));
-    if (sy < marginY) ny += (marginY - sy);
-    else if (sy > ch - marginY) ny -= (sy - (ch - marginY));
+    if (sy < minScreenY) ny += (minScreenY - sy);
+    else if (sy > maxScreenY) ny -= (sy - maxScreenY);
 
     if (nx !== x || ny !== y) {
       state.transform.x = nx;
@@ -1164,9 +1280,16 @@
     }
   }
 
-  function selectPaper(paperId) {
+  function selectPaper(paperId, opts = {}) {
     const p = papersById.get(paperId);
     if (!p) return;
+    closeMoreMenu();
+    // Clicking the already-selected paper again cleanly deselects it and closes the drawer!
+    if (!opts.forceOpen && state.selectedPaperId === paperId) {
+      closeDrawer();
+      renderGraph(false);
+      return;
+    }
     state.selectedPaperId = paperId;
     state.selectedHubId = null;
     hideTooltip();
@@ -1183,6 +1306,7 @@
 
   function closeDrawer() {
     detailDrawer.classList.add('hidden');
+    stageEl?.classList.remove('drawer-open');
     setMobileSheetFull(false);
     state.selectedPaperId = null;
     syncUrl();
@@ -1190,6 +1314,7 @@
 
   function openDrawer(p) {
     detailDrawer.classList.remove('hidden');
+    stageEl?.classList.add('drawer-open');
     drawerBody.scrollTop = 0;
 
     drawerMetaTop.innerHTML = `
@@ -1420,19 +1545,42 @@
   }
 
   function updateExpandAllButton() {
-    if (!btnToggleExpandAll) return;
-    if (state.view === 'materials' || state.view === 'methods') {
-      btnToggleExpandAll.classList.remove('hidden');
-      const all = getAllMajorsForView(state.view);
-      const exp = state.expandedMajors[state.view];
-      const isAllExp = all.length > 0 && all.every(m => exp.has(m));
-      const narrow = window.innerWidth <= 600;
-      btnToggleExpandAll.textContent = narrow
-        ? (isAllExp ? '⊟ 全收起' : '⊞ 全展开')
-        : (isAllExp ? '⊟ 收起全部小类' : '⊞ 展开全部小类');
-    } else {
-      btnToggleExpandAll.classList.add('hidden');
+    const isHier = state.view === 'materials' || state.view === 'methods';
+    const all = isHier ? getAllMajorsForView(state.view) : [];
+    const exp = isHier ? state.expandedMajors[state.view] : null;
+    const isAllExp = isHier && all.length > 0 && all.every(m => exp.has(m));
+    const narrow = window.innerWidth <= 600;
+
+    if (btnToggleExpandAll) {
+      btnToggleExpandAll.classList.toggle('hidden', !isHier);
+      if (isHier) {
+        btnToggleExpandAll.textContent = narrow
+          ? (isAllExp ? '全收起' : '全展开')
+          : (isAllExp ? '收起全部小类' : '展开全部小类');
+      }
     }
+    if (btnMenuExpandAll) {
+      btnMenuExpandAll.classList.toggle('hidden', !isHier);
+      if (menuExpandLabel && isHier) {
+        menuExpandLabel.textContent = isAllExp ? '收起全部细分小类' : '展开全部细分小类';
+      }
+    }
+  }
+
+  function toggleExpandAllCurrentView() {
+    if (state.view !== 'materials' && state.view !== 'methods') return;
+    const all = getAllMajorsForView(state.view);
+    const exp = state.expandedMajors[state.view];
+    const isAllExp = all.length > 0 && all.every(m => exp.has(m));
+    if (isAllExp) {
+      exp.clear();
+      state.selectedHubId = null;
+    } else {
+      all.forEach(m => exp.add(m));
+    }
+    updateExpandAllButton();
+    // Preserve user's current zoom & pan (no zoom-out reset!)
+    renderGraph(false);
   }
 
   function switchView(newView) {
@@ -1457,6 +1605,7 @@
 
   // Initialize counts & links
   document.getElementById('paperCountBadge').textContent = `已收录 ${DATA.stats.total} 篇`;
+  if (menuPaperCount) menuPaperCount.textContent = `${DATA.stats.total} 篇`;
   document.getElementById('cntAll').textContent = DATA.stats.total;
   document.getElementById('cntThoughts').textContent = DATA.stats.thoughts_count;
   document.getElementById('cntUndergrad').textContent = DATA.stats.undergrad_count;
@@ -1466,21 +1615,49 @@
   if (DATA.repo_url) document.getElementById('linkGitHub').href = DATA.repo_url;
 
   document.querySelectorAll('.view-btn').forEach(btn => {
-    btn.addEventListener('click', () => switchView(btn.dataset.view));
+    btn.addEventListener('click', () => {
+      closeMoreMenu();
+      switchView(btn.dataset.view);
+    });
+  });
+
+  // macOS Popover More Menu Controls
+  function openMoreMenu() {
+    if (!moreMenuPopover || !btnMoreMenu) return;
+    moreMenuPopover.classList.remove('hidden');
+    btnMoreMenu.classList.add('open');
+    btnMoreMenu.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMoreMenu() {
+    if (!moreMenuPopover || !btnMoreMenu) return;
+    moreMenuPopover.classList.add('hidden');
+    btnMoreMenu.classList.remove('open');
+    btnMoreMenu.setAttribute('aria-expanded', 'false');
+  }
+
+  btnMoreMenu?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    if (moreMenuPopover?.classList.contains('hidden')) openMoreMenu();
+    else closeMoreMenu();
+  });
+
+  document.addEventListener('click', (ev) => {
+    if (!moreMenuPopover || moreMenuPopover.classList.contains('hidden')) return;
+    if (!ev.target.closest('.more-menu-wrap')) closeMoreMenu();
   });
 
   function updateEdgeToggleButton() {
     if (!btnToggleEdges) return;
     const isAll = state.edgeMode === 'all';
-    const narrow = window.innerWidth <= 600;
-    btnToggleEdges.textContent = narrow
-      ? (isAll ? '🔗 全线' : '🔗 降噪')
-      : (isAll ? '🔗 连线：全部显示' : '🔗 连线：智能降噪');
-    btnToggleEdges.classList.toggle('all-on', isAll);
+    btnToggleEdges.setAttribute('aria-checked', String(isAll));
+    if (edgeSwitchTrack) edgeSwitchTrack.classList.toggle('on', isAll);
+    if (edgeModeSub) edgeModeSub.textContent = isAll ? '当前：全部显示' : '当前：智能降噪';
   }
 
   if (btnToggleEdges) {
-    btnToggleEdges.addEventListener('click', () => {
+    btnToggleEdges.addEventListener('click', (ev) => {
+      ev.stopPropagation();
       state.edgeMode = state.edgeMode === 'smart' ? 'all' : 'smart';
       updateEdgeToggleButton();
       renderGraph(false);
@@ -1488,21 +1665,30 @@
     updateEdgeToggleButton();
   }
 
+  function applyFilterSelection(targetFilter) {
+    if (!state.selectedPaperId && targetFilter !== 'all') {
+      state.selectedHubId = null;
+    }
+    state.filter = targetFilter;
+    document.querySelectorAll('.filter-pill').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === targetFilter);
+    });
+    renderGraph(false);
+  }
+
   document.querySelectorAll('.filter-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
       const targetFilter = btn.dataset.filter;
       // Clicking an active badge again conveniently toggles back to 'all'!
       const nextFilter = (targetFilter !== 'all' && state.filter === targetFilter) ? 'all' : targetFilter;
-      state.filter = nextFilter;
-      document.querySelectorAll('.filter-pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.filter === nextFilter);
-      });
-      renderGraph(false);
+      applyFilterSelection(nextFilter);
     });
   });
 
   searchInput.addEventListener('input', () => {
     state.search = searchInput.value;
+    searchBoxEl?.classList.toggle('has-value', state.search.trim().length > 0);
     renderGraph(false);
   });
 
@@ -1563,7 +1749,8 @@
     });
   }
 
-  document.getElementById('btnListToggle').addEventListener('click', () => {
+  document.getElementById('btnListToggle')?.addEventListener('click', () => {
+    closeMoreMenu();
     listSidebar.classList.toggle('hidden');
   });
   document.getElementById('btnCloseList').addEventListener('click', () => {
@@ -1576,49 +1763,50 @@
     state.transform.x = anchorX - (anchorX - state.transform.x) * ratio;
     state.transform.y = anchorY - (anchorY - state.transform.y) * ratio;
     state.transform.k = nextK;
+    state.zoomViewMode = 'custom';
     applyTransform();
+    updateZoomResetLabel();
   }
 
   function zoomAroundVisibleCenter(factor) {
     const rect = graphContainer.getBoundingClientRect();
+    const insets = getCanvasInsets();
     const isMobileSplit = window.innerWidth <= 900 && !detailDrawer.classList.contains('hidden') && !detailDrawer.classList.contains('sheet-full');
     const cx = rect.width / 2;
-    const cy = isMobileSplit ? rect.height * 0.24 : rect.height / 2;
+    const cy = isMobileSplit
+      ? (insets.top + rect.height * 0.48) / 2
+      : insets.top + (rect.height - insets.top - insets.bottom) / 2;
     zoomAroundPoint(factor, cx, cy);
   }
 
-  document.getElementById('btnZoomIn').addEventListener('click', () => {
+  document.getElementById('btnZoomIn')?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
     zoomAroundVisibleCenter(1.18);
   });
-  document.getElementById('btnZoomOut').addEventListener('click', () => {
+  document.getElementById('btnZoomOut')?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
     zoomAroundVisibleCenter(1 / 1.18);
   });
-  document.getElementById('btnResetView').addEventListener('click', () => {
+  btnResetView?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
     state.selectedHubId = null;
-    renderGraph('overview');
+    const targetMode = state.zoomViewMode === 'overview' ? 'comfort' : 'overview';
+    renderGraph(targetMode);
   });
 
-  if (btnToggleExpandAll) {
-    btnToggleExpandAll.addEventListener('click', () => {
-      if (state.view !== 'materials' && state.view !== 'methods') return;
-      const all = getAllMajorsForView(state.view);
-      const exp = state.expandedMajors[state.view];
-      const isAllExp = all.length > 0 && all.every(m => exp.has(m));
-      if (isAllExp) {
-        exp.clear();
-        state.selectedHubId = null;
-      } else {
-        all.forEach(m => exp.add(m));
-      }
-      updateExpandAllButton();
-      // Preserve user's current zoom & pan (no zoom-out reset!)
-      renderGraph(false);
-    });
-  }
+  btnToggleExpandAll?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    toggleExpandAllCurrentView();
+  });
+  btnMenuExpandAll?.addEventListener('click', () => {
+    closeMoreMenu();
+    toggleExpandAllCurrentView();
+  });
 
   graphContainer.addEventListener('mousedown', (ev) => {
     if (ev.button !== 0) return;
-    if (ev.target.closest('.paper-card-wrap') || ev.target.closest('.major-hub-card') || ev.target.closest('.sub-hub-card')) return;
+    if (ev.target.closest('.paper-card-wrap') || ev.target.closest('.major-hub-card') || ev.target.closest('.sub-hub-card') || ev.target.closest('.floating-filter-dock') || ev.target.closest('.floating-zoom-dock')) return;
+    closeMoreMenu();
     state.isPanning = true;
     state.panDragged = false;
     state.panDownPos = { x: ev.clientX, y: ev.clientY };
@@ -1665,6 +1853,7 @@
   let pinchMidCanvas = { x: 0, y: 0 };
 
   graphContainer.addEventListener('touchstart', (ev) => {
+    if (ev.target.closest('.floating-filter-dock') || ev.target.closest('.floating-zoom-dock')) return;
     state.isTouchDevice = true;
     hideTooltip();
     if (ev.touches.length === 1) {
@@ -1942,7 +2131,7 @@
   function updateTourButtonLabel() {
     if (!btnOnboardingTour) return;
     const lbl = btnOnboardingTour.querySelector('.tour-btn-txt');
-    if (lbl) lbl.textContent = window.innerWidth <= 600 ? '引导' : '新手引导';
+    if (lbl) lbl.textContent = window.innerWidth <= 1440 ? '引导' : '新手引导';
   }
 
   try {
@@ -1958,14 +2147,14 @@
       num: '1',
       color: '#38bdf8',
       title: '四大知识图谱视图',
-      bodyHtml: '点击上方卡片一键切换视角：<strong>研究主题</strong>、<strong>发表时间轴</strong>、<strong>研究材料体系</strong>与<strong>核心方法/构型</strong>（材料与方法视图点开大类可展开细分小类）。'
+      bodyHtml: '点击上方按钮一键切换视角：<strong>研究主题</strong>、<strong>时间轴</strong>、<strong>材料体系</strong>与<strong>方法构型</strong>（材料与方法视图点击大类直接高亮全部关联论文，点卡片右下按钮可按需展开细分小类）。'
     },
     {
       key: 'tools',
       num: '2',
       color: '#34d399',
-      title: '学术主页与画布工具',
-      bodyHtml: '顶栏直达 <strong>X-MOL、Scholar、ORCID、GitHub</strong>；下方工具栏可打开目录、切换连线降噪、浏览纯文本全览或缩放居中（左侧框支持关键词搜索）。'
+      title: '搜索、目录与学术主页',
+      bodyHtml: '支持关键词即时检索（<code>⌘K</code>）；点击右上角 <strong>···</strong> 可打开<strong>论文索引目录</strong>、切换<strong>连线降噪开关</strong>、访问纯文本全览及直达 <strong>X-MOL / Scholar / RG / ORCID / GitHub</strong>。'
     },
     {
       key: 'canvas',
@@ -1974,9 +2163,9 @@
       title: '交互式论文知识画布（核心玩法）',
       bodyHtml: `
         <ul class="tour-card-list">
-          <li><strong>浏览</strong>：滚轮/双指缩放、拖拽平移；鼠标悬停卡片可看<strong>完整英文标题</strong>并点亮关联连线。</li>
-          <li><strong>点击任意论文卡片</strong>展开渐进式详情：置顶看<strong>导师亲笔点评</strong>、中英摘要、实验方法与折叠细节。</li>
-          <li>直达 <strong>DOI 原文</strong>、一键复制引用，点击关联卡片可顺脉络跳转上下游论文。</li>
+          <li><strong>缩放与漫游</strong>：滚轮/双指缩放、拖拽平移，右下角可一键切换<strong>全览 / 阅读</strong>；悬停卡片看完整英文标题并点亮关联连线。</li>
+          <li><strong>点击论文卡片</strong>展开渐进式详情（<strong>再次点击已选论文即可反选关闭</strong>），置顶查看<strong>导师亲笔点评</strong>、中英摘要与折叠细节。</li>
+          <li>直达 <strong>DOI 原文</strong>、一键复制引用，点击关联卡片顺脉络跳转上下游论文。</li>
           <li>导师可在 GitHub 补充点评，学生可<strong>免账号一键提交批注 / 纠错</strong>。</li>
         </ul>
       `
@@ -1985,8 +2174,8 @@
       key: 'badges',
       num: '4',
       color: '#c084fc',
-      title: '徽章图例与一键筛选',
-      bodyHtml: '卡片顶部徽章与流光特效对应不同学术亮点；点击下方任意徽章即可一键筛选，再次点击还原全部论文。'
+      title: '悬浮徽章图例与筛选',
+      bodyHtml: '卡片顶部徽章与复合流光特效对应学术亮点；点击底部任意徽章一键筛选（选中论文时仍可自由切换徽章筛选），再次点击还原全部。'
     }
   ];
 
@@ -2009,21 +2198,20 @@
   function getTourZoneRects(mode) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const gRect = graphContainer.getBoundingClientRect();
-    const stageTop = gRect.top;
-    const stageH = Math.max(200, gRect.height);
+    const insets = getCanvasInsets();
+    const stageTop = insets.top;
+    const stageH = Math.max(200, vh - insets.top - insets.bottom);
 
     const viewsR = rectFromEl('.view-switcher', 6, 4);
-    const linksR = rectFromEl('.header-links', 6, 4);
-    const actionsR = rectFromEl('.canvas-actions', 6, 4);
-    const badgesR = rectFromEl('.bottom-badge-bar', -6, -2);
+    const utilsR = rectFromEl('.topbar-utils', 6, 4);
+    const badgesR = rectFromEl('.floating-filter-dock', 6, 4);
 
     let canvasR;
     if (mode === 'overview') {
-      const cx = Math.round(vw * 0.27);
-      const cw = Math.round(vw * 0.295);
-      const cy = Math.round(stageTop + Math.max(115, stageH * 0.20));
-      const ch = Math.round(Math.min(285, Math.max(170, stageH * 0.45)));
+      const cx = Math.round(vw * 0.19);
+      const cw = Math.round(vw * 0.29);
+      const cy = Math.round(stageTop + Math.max(128, stageH * 0.25));
+      const ch = Math.round(Math.min(285, Math.max(175, stageH * 0.44)));
       canvasR = clampBox(cx, cy, cw, ch, vw, vh);
     } else {
       const mx = vw <= 600 ? 12 : Math.round(vw * 0.14);
@@ -2034,7 +2222,7 @@
 
     return {
       views: viewsR ? [viewsR] : [],
-      tools: [linksR, actionsR].filter(Boolean),
+      tools: utilsR ? [utilsR] : [],
       canvas: [canvasR],
       badges: badgesR ? [badgesR] : []
     };
@@ -2120,9 +2308,9 @@
     tourCardsLayer.innerHTML = '';
 
     if (effectiveMode === 'overview') {
-      const gRect = graphContainer.getBoundingClientRect();
-      const stageTop = gRect.top;
-      const stageBottom = gRect.bottom;
+      const insets = getCanvasInsets();
+      const stageTop = insets.top;
+      const stageBottom = vh - insets.bottom;
       const padEdge = 18;
 
       const cardEls = {};
@@ -2167,11 +2355,11 @@
         cardEls.canvas.style.top = `${Math.max(Math.round(c2Rect.bottom + 10), Math.round(stageBottom - 62 - c3RectCheck.height))}px`;
       }
 
-      // Position Card 4 (bottom-left of canvas, pointing down to .bottom-badge-bar)
+      // Position Card 4 (bottom-left of canvas, pointing down-right to .floating-filter-dock)
       const w4 = Math.min(315, Math.max(250, z3.x - padEdge - 14));
       cardEls.badges.style.width = `${w4}px`;
       cardEls.badges.style.left = `${padEdge}px`;
-      cardEls.badges.style.bottom = `${Math.round(vh - stageBottom + 14)}px`;
+      cardEls.badges.style.bottom = `${Math.round(vh - stageBottom + 18)}px`;
 
       // Build crisp connectors from actual measured card boxes to target frames
       const connectors = [];
@@ -2190,7 +2378,8 @@
       const r4 = cardEls.badges.getBoundingClientRect();
       const t4 = zoneRects.badges[0];
       if (t4) {
-        connectors.push({ x1: r4.left + r4.width * 0.45, y1: r4.bottom, x2: r4.left + r4.width * 0.45, y2: t4.y, color: '#c084fc', curve: 'v' });
+        const tx4 = Math.max(t4.x + 24, Math.min(t4.x + t4.w - 24, r4.right - 24));
+        connectors.push({ x1: r4.right - 24, y1: r4.bottom, x2: tx4, y2: t4.y, color: '#c084fc', curve: 'v' });
       }
 
       drawTourMaskAndFrames(TOUR_ZONES, zoneRects, connectors);
@@ -2290,7 +2479,8 @@
 
   function openOnboardingTour(forceMode = null, forceStep = 0) {
     if (!tourOverlay) return;
-    // Close obstructing drawers/modals so all 4 UI zones stay unobstructed
+    // Close obstructing drawers/modals/popovers so all 4 UI zones stay unobstructed
+    closeMoreMenu();
     closeStudentModal();
     listSidebar.classList.add('hidden');
     if (state.selectedPaperId) {
@@ -2324,6 +2514,14 @@
   });
 
   window.addEventListener('keydown', (ev) => {
+    // Spotlight shortcut: Cmd+K / Ctrl+K focuses search pill
+    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+      ev.preventDefault();
+      closeMoreMenu();
+      searchInput?.focus();
+      searchInput?.select();
+      return;
+    }
     if (tourState.open) {
       if (ev.key === 'Escape') {
         closeOnboardingTour();
@@ -2344,6 +2542,10 @@
       return;
     }
     if (ev.key === 'Escape') {
+      if (moreMenuPopover && !moreMenuPopover.classList.contains('hidden')) {
+        closeMoreMenu();
+        return;
+      }
       if (studentModal && !studentModal.classList.contains('hidden')) {
         closeStudentModal();
         return;
@@ -2362,6 +2564,7 @@
   let lastViewportH = window.innerHeight;
   let resizeTimer = null;
   window.addEventListener('resize', () => {
+    syncChromeInsets();
     updateEdgeToggleButton();
     updateExpandAllButton();
     updateTourButtonLabel();
@@ -2382,6 +2585,7 @@
     }
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      syncChromeInsets();
       lastViewportW = window.innerWidth;
       lastViewportH = window.innerHeight;
       renderGraph(true);
@@ -2396,6 +2600,7 @@
     }, 120);
   });
 
+  syncChromeInsets();
   const initParams = new URLSearchParams(window.location.search);
   const initView = initParams.get('view');
   if (initView && ['themes', 'timeline', 'materials', 'methods'].includes(initView)) {
@@ -2410,11 +2615,25 @@
   if (initExpand && (state.view === 'materials' || state.view === 'methods')) {
     initExpand.split(',').map(x => x.trim()).filter(Boolean).forEach(m => state.expandedMajors[state.view].add(m));
   }
+  const initFilter = initParams.get('filter');
+  if (initFilter && ['all', 'thoughts', 'undergrad', 'wechat', 'cited50', 'cross'].includes(initFilter)) {
+    state.filter = initFilter;
+    document.querySelectorAll('.filter-pill').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === initFilter);
+    });
+  }
   updateExpandAllButton();
+  const initHub = initParams.get('hub');
+  if (initHub) {
+    state.selectedHubId = initHub;
+  }
   const initPaper = initParams.get('paper');
   renderGraph(true);
   if (initPaper && papersById.has(initPaper)) {
-    selectPaper(initPaper);
+    selectPaper(initPaper, { forceOpen: true });
+  }
+  if (initParams.get('menu') === '1') {
+    openMoreMenu();
   }
   const initTour = initParams.get('tour');
   if (initTour) {

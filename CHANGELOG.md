@@ -5,6 +5,30 @@
 
 ---
 
+## [v2.3.0] - 2026-12-22（界面“苹果化”极简重构 + 首屏清晰放大 + 选中论文/徽章筛选共存与点击反选）
+
+### 中文更新摘要
+- **苹果 HIG 风格极简界面重构（画布占比跃升至 ~90%）**：
+  - 将原上下三栏、22+ 个彩色边框按钮重构为 **单行半透明毛玻璃顶栏**（`backdrop-filter: blur(22px)`）+ **居中苹果分段控制器（Segmented Control）** + **画布内悬浮毛玻璃控件**，彻底移除第二行工具栏与底部不透明长栏，释放超 `100px` 垂直画布视野；
+  - 顶栏右侧精简为仅 3 个克制控件：**Spotlight 胶囊搜索框（支持 `⌘K` / `Ctrl+K`）**、**`? 引导`** 与 **`···` macOS 磨砂弹出菜单**；将不常用的**论文索引目录、纯文本学术全览、连线智能降噪 iOS 滑动开关**以及 **X-MOL / Scholar / ResearchGate / ORCID / GitHub** 五大外链统一收纳进 `···` 菜单，零功能削减、零视觉噪点；
+  - **顶部四大视图按钮与底部悬浮徽章胶囊**：保留极简中文标签与悬浮毛玻璃结构，同时恢复精致彩色边框、悬停光泽与流光阴影动效；**100% 保留**所有论文卡片的 5 种徽章与多徽章复合流光特效。
+- **材料体系与方法构型大类交互升级**：
+  - 点击大类卡片本体直接**锁定并高亮关联该大类下的全部论文与连线**（再次点击即可反选取消），不再强制自动展开所有细分小类导致画布拉长；
+  - 大类卡片右下角新增独立的 **`▶ 展开小类 / ▼ 收起小类`** 按钮，需要深入细分小类查找时按需点开即可。
+- **首屏“清晰阅读优先”大倍率升级**：
+  - 重新标定初始舒适缩放比：大屏电脑（`≥1600px`）初始倍率跃升至 **`0.90–0.94`**（较此前放大约 **1.75×**），笔记本（`1280–1536px`）跃升至 **`0.68–0.80`**，打开即能轻松看清论文英文标题、作者与期刊名，告别大屏左右大面积留白；需要鸟瞰全部 40 篇时，随时滚轮缩小或一键点右下角 **`全览`**（再点切回 **`阅读`**）。
+- **修复选中论文与徽章筛选冲突 + 新增再次点击反选**：
+  - 修复此前选中某篇论文后点击底部徽章筛选无视觉反馈的问题：现在**选中论文**与**徽章筛选 / 关键词搜索**和谐共存——点击任意徽章（如 `🔥 被引 50+`、`✍️ 亲笔点评`）时，所有命中徽章的论文立刻清晰高亮，**当前选中的论文及其蓝色关联脉络与详情抽屉同步保持完整显示**；先筛徽章再逐篇点击论文浏览同样丝滑不丢高亮；
+  - 新增**点击反选**：在画布卡片或目录侧栏中**再次点击已选中的论文**，即可直接取消选中并收起详情抽屉；
+  - 同步更新游戏式新手引导 4 区聚光灯，精准适配苹果化新布局。
+
+### English Summary
+- **Apple HIG UI Overhaul (~90% Canvas-First Layout)**: Consolidated 3 stacked bars and 22+ competing buttons into a single frosted-glass top bar with an Apple Segmented Control, compact `⌘K` Spotlight search, `?` guide trigger, and a macOS frosted `···` popover menu housing the paper directory, static catalog, iOS-style edge-mode toggle, and all 5 academic profile links; moved badge filtering and zoom controls into sleek floating glass canvas docks while preserving all composable paper-card badge FX unchanged.
+- **Readable-First Initial Zoom**: Increased initial desktop zoom to `~0.90–0.94` (~1.75× larger than before) and laptop zoom to `~0.68–0.80` so English paper titles are crisp immediately on load, with 1-click `全览 / 阅读` toggle in the bottom-right zoom pill.
+- **Badge Filter × Selection Coexistence & Click-Again Deselect**: Fixed badge filtering being masked while a paper is selected (matching badge papers and the selected paper + its edges now stay brightly visible together) and enabled clicking an already-selected paper again to deselect and close the drawer.
+
+---
+
 ## [v2.2.0] - 2026-12-22（英文全称品牌标题 + 游戏式新手指引 + 笔记本/手机多端升级）
 
 ### 中文更新摘要
