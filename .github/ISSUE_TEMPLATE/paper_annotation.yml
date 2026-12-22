@@ -23,6 +23,7 @@ body:
         - 一作
         - 共同作者
         - 课题组成员
+        - 本科生
     validations:
       required: true
   - type: input

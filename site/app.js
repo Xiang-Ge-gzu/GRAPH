@@ -1803,10 +1803,31 @@
 
   function refreshStudentPreview() {
     if (!smPreview || !activeStudentPaper) return;
+    const p = activeStudentPaper;
     const { line, full, subject } = buildStudentPayload();
     smPreview.textContent = line;
     if (btnSmMailtoNative) {
       btnSmMailtoNative.href = `mailto:${ADVISOR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(full)}`;
+    }
+    if (btnSmGithubIssue) {
+      const rawName = (smName?.value || '').trim();
+      const rawRole = (smRole?.value || '课题组成员').trim();
+      const rawContent = (smContent?.value || '').trim();
+      const repoBase = (DATA.repo_url || 'https://github.com/Xiang-Ge-gzu/GRAPH').replace(/\/$/, '');
+      const issueTitle = `[${activeStudentType.includes('修正') ? '内容纠错' : activeStudentType.includes('公众号') ? '补充报道' : '论文批注'}] ${p.year} ${p.first_author_zh} - ${p.journal_abbr}${rawName ? ` (${rawName})` : ''}`;
+      const paperNameVal = `[${p.year}] ${p.first_author_zh} · ${p.journal_abbr} — ${p.title_zh || p.title}`;
+      const bodyVal = rawContent
+        ? (activeStudentType.includes('批注') ? rawContent : `[${activeStudentType}]\n${rawContent}`)
+        : '';
+      const q = new URLSearchParams({
+        template: 'paper_annotation.yml',
+        title: issueTitle,
+        paper_name: paperNameVal,
+        role: rawRole
+      });
+      if (rawName) q.set('author_name', rawName);
+      if (bodyVal) q.set('comment_body', bodyVal);
+      btnSmGithubIssue.href = `${repoBase}/issues/new?${q.toString()}`;
     }
   }
 
