@@ -1747,6 +1747,11 @@
   const smPreview = document.getElementById('smPreview');
   const btnSmCopy = document.getElementById('btnSmCopy');
   const btnSmMail = document.getElementById('btnSmMail');
+  const smMailPanel = document.getElementById('smMailPanel');
+  const btnSmCopyEmail = document.getElementById('btnSmCopyEmail');
+  const btnSmCopySubj = document.getElementById('btnSmCopySubj');
+  const btnSmCopyBody = document.getElementById('btnSmCopyBody');
+  const btnSmMailtoNative = document.getElementById('btnSmMailtoNative');
   const btnSmExtForm = document.getElementById('btnSmExtForm');
   const btnSmGithubIssue = document.getElementById('btnSmGithubIssue');
   let activeStudentPaper = null;
@@ -1800,8 +1805,8 @@
     if (!smPreview || !activeStudentPaper) return;
     const { line, full, subject } = buildStudentPayload();
     smPreview.textContent = line;
-    if (btnSmMail) {
-      btnSmMail.href = `mailto:${ADVISOR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(full)}`;
+    if (btnSmMailtoNative) {
+      btnSmMailtoNative.href = `mailto:${ADVISOR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(full)}`;
     }
   }
 
@@ -1812,6 +1817,7 @@
     if (isDifferentPaper && smContent) {
       smContent.value = '';
     }
+    if (smMailPanel) smMailPanel.classList.add('hidden');
     smPaperRef.innerHTML = `<strong>目标论文：</strong>[${p.year}] ${escapeHtml(p.first_author_zh)} · ${escapeHtml(p.journal_abbr)}<br/>${escapeHtml(p.title_zh || p.title)}`;
     if (btnSmGithubIssue) btnSmGithubIssue.href = p.github_issue_url || '#';
     if (btnSmExtForm) {
@@ -1861,14 +1867,41 @@
         setTimeout(() => { btnSmCopy.textContent = '📋 一键复制（发微信 / QQ 给葛老师或杨老师）'; }, 2600);
       });
     });
-    btnSmMail?.addEventListener('click', (ev) => {
+    btnSmMail?.addEventListener('click', () => {
       const name = (smName?.value || '').trim();
       const content = (smContent?.value || '').trim();
       if (!name || !content) {
-        ev.preventDefault();
         btnSmMail.textContent = '⚠️ 请先填写您的姓名和内容';
-        setTimeout(() => { btnSmMail.textContent = `📧 用邮箱发给葛老师 (${ADVISOR_EMAIL})`; }, 1800);
+        setTimeout(() => { btnSmMail.textContent = '📧 邮件发给葛老师 (网页邮箱 / 客户端)'; }, 1800);
+        return;
       }
+      refreshStudentPreview();
+      const { full } = buildStudentPayload();
+      copyTextSafe(full, () => {
+        if (smMailPanel) smMailPanel.classList.remove('hidden');
+        btnSmMail.textContent = '✅ 已复制正文，请选择下方网页邮箱';
+        setTimeout(() => { btnSmMail.textContent = '📧 邮件发给葛老师 (网页邮箱 / 客户端)'; }, 2600);
+      });
+    });
+    btnSmCopyEmail?.addEventListener('click', () => {
+      copyTextSafe(ADVISOR_EMAIL, () => {
+        btnSmCopyEmail.textContent = '✅ 已复制';
+        setTimeout(() => { btnSmCopyEmail.textContent = '📋 复制邮箱'; }, 1600);
+      });
+    });
+    btnSmCopySubj?.addEventListener('click', () => {
+      const { subject } = buildStudentPayload();
+      copyTextSafe(subject, () => {
+        btnSmCopySubj.textContent = '✅ 已复制';
+        setTimeout(() => { btnSmCopySubj.textContent = '📋 复制主题'; }, 1600);
+      });
+    });
+    btnSmCopyBody?.addEventListener('click', () => {
+      const { full } = buildStudentPayload();
+      copyTextSafe(full, () => {
+        btnSmCopyBody.textContent = '✅ 已复制';
+        setTimeout(() => { btnSmCopyBody.textContent = '📋 复制正文'; }, 1600);
+      });
     });
   }
 

@@ -1721,6 +1721,121 @@ html, body {
   display: none;
 }
 
+.sm-mail-panel {
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-mail-panel.hidden {
+  display: none;
+}
+
+.sm-mail-tip {
+  font-size: 12px;
+  font-weight: 700;
+  color: #92400e;
+  line-height: 1.45;
+}
+
+.sm-mail-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: #78350f;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+
+.sm-mail-copy-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.sm-mini-btn {
+  border: 1px solid #f59e0b;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.sm-mini-btn:hover {
+  background: #fef3c7;
+}
+
+.sm-webmail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sm-webmail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+
+.sm-webmail-btn:hover {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.sm-webmail-btn.native {
+  border-color: var(--border-strong);
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.sm-webmail-btn.native:hover {
+  background: #f1f5f9;
+  color: var(--ink-primary);
+}
+
+.sm-mail-other-guide {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed #fcd34d;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.sm-mail-other-guide strong {
+  color: #92400e;
+}
+
+.sm-mail-other-guide code {
+  background: #fef3c7;
+  color: #78350f;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+}
+
 .sm-foot-note {
   display: flex;
   align-items: center;

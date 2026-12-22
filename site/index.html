@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="GRAPH · 贵州大学葛翔课题组论文知识图谱 (Xiang Ge, GZU)" />
   <meta name="twitter:description" content="Interactive publication knowledge graph of Prof. Xiang Ge's group at Guizhou University (40 papers across supercapacitor self-discharge, battery recycling, flexible storage &amp; DES synthesis)." />
-  <link rel="stylesheet" href="./style.css?v=20261222110814" />
+  <link rel="stylesheet" href="./style.css?v=20261222112558" />
   <!-- SEO_JSONLD_START -->
   <script type="application/ld+json">
 {
@@ -2274,7 +2274,29 @@
         <div class="sm-actions">
           <a id="btnSmExtForm" class="action-btn primary hidden" target="_blank" rel="noopener">📝 免登录直达在线收集表 ↗</a>
           <button type="button" id="btnSmCopy" class="action-btn primary">📋 一键复制（发微信 / QQ 给葛老师或杨老师）</button>
-          <a id="btnSmMail" class="action-btn collab" href="#">📧 用邮箱发给葛老师 (xge@gzu.edu.cn)</a>
+          <button type="button" id="btnSmMail" class="action-btn collab">📧 邮件发给葛老师 (网页邮箱 / 客户端)</button>
+        </div>
+
+        <div id="smMailPanel" class="sm-mail-panel hidden">
+          <div class="sm-mail-tip">✅ 邮件正文已自动复制！点下方常用网页邮箱登录粘贴即可（也可按需分别复制收件人、主题与正文）：</div>
+          <div class="sm-mail-meta">
+            <span>收件人：<strong>xge@gzu.edu.cn</strong></span>
+            <div class="sm-mail-copy-btns">
+              <button type="button" id="btnSmCopyEmail" class="sm-mini-btn">📋 复制邮箱</button>
+              <button type="button" id="btnSmCopySubj" class="sm-mini-btn">📋 复制主题</button>
+              <button type="button" id="btnSmCopyBody" class="sm-mini-btn">📋 复制正文</button>
+            </div>
+          </div>
+          <div class="sm-webmail-links">
+            <a class="sm-webmail-btn" href="https://mail.qq.com/" target="_blank" rel="noopener">📨 打开 QQ 邮箱 ↗</a>
+            <a class="sm-webmail-btn" href="https://mail.163.com/" target="_blank" rel="noopener">📨 打开 163 邮箱 ↗</a>
+            <a class="sm-webmail-btn" href="https://webmail.gzu.edu.cn/" target="_blank" rel="noopener">🏫 打开贵大邮箱 ↗</a>
+            <a id="btnSmMailtoNative" class="sm-webmail-btn native" href="#">💻 本机客户端 (Foxmail/Outlook/苹果邮件)</a>
+          </div>
+          <div class="sm-mail-other-guide">
+            <strong>📮 使用其他邮箱（如高校邮箱 / Outlook 网页版 / Gmail / 手机邮箱 App 等）？</strong><br/>
+            打开您的常用邮箱点击“写信”，依次点击上方 <strong>① 复制邮箱</strong>（填收件人 <code>xge@gzu.edu.cn</code>）→ <strong>② 复制主题</strong>（填标题）→ <strong>③ 复制正文</strong>（粘入信件内容）即可发送。
+          </div>
         </div>
         <div class="sm-foot-note">
           <span>有 GitHub 账号？也可</span>
@@ -2285,8 +2307,8 @@
   </div>
 
   <!-- Local zero-CDN generated data -->
-  <script src="./data/graph_data.js?v=20261222110814"></script>
-  <script src="./app.js?v=20261222110814"></script>
+  <script src="./data/graph_data.js?v=20261222112558"></script>
+  <script src="./app.js?v=20261222112558"></script>
   <!-- SEO_NOSCRIPT_START -->
   <noscript>
     <main style="max-width:960px;margin:24px auto;padding:0 18px;font-family:sans-serif;line-height:1.7;color:#0f172a">
