@@ -1,5 +1,5 @@
 window.PAPER_GRAPH_DATA = {
-    "generated_at":  "2026-12-22 20:16:32",
+    "generated_at":  "2026-12-24 21:30:36",
     "repo_url":  "https://github.com/Xiang-Ge-gzu/GRAPH",
     "group_name":  "贵州大学 · 葛翔课题组",
     "xmol_url":  "https://www.x-mol.com/groups/Ge_Xiang/publications",
@@ -41,7 +41,7 @@ window.PAPER_GRAPH_DATA = {
                   "undergrad_count":  4,
                   "wechat_count":  9,
                   "cited_50_count":  9,
-                  "thoughts_count":  3,
+                  "thoughts_count":  5,
                   "cross_domain_count":  8
               },
     "papers":  [
@@ -437,9 +437,15 @@ window.PAPER_GRAPH_DATA = {
 
                                         ],
                        "author_thoughts":  [
-
+                                               {
+                                                   "author":  "刘雄",
+                                                   "role":  "一作",
+                                                   "role_type":  "member",
+                                                   "date":  "2026-12-22",
+                                                   "text":  "实验核心体会：做好关键工艺参数的稳定性控制，优先关注环境因素对实验可重复性的影响。避坑心得：提前严谨设计对照实验（如半电池与 AC 全电池基准），及时规范留存原始数据。此外，值得投入时间系统学习 DFT 等计算模拟软件，既能补强机理证据，也能磨炼心智、拓宽知识储备。"
+                                               }
                                            ],
-                       "has_author_thoughts":  false,
+                       "has_author_thoughts":  true,
                        "relations":  [
                                          {
                                              "target":  "2025-guo-jac-na-conjugated",
@@ -460,17 +466,17 @@ window.PAPER_GRAPH_DATA = {
                        "one_liner":  "以一对经电化学预钠化调控的层状 V₂O₅ 电极配对构筑 NaₓV₂O₅ vs. Na₁₋ₓV₂O₅ 共轭构型钠离子超级电容器，即便单电极半电池自放电表现不优于活性炭，整池依托单一 Na⁺ 载流子双向穿梭与恒定电解液浓度，仍实现低至 2.70–5.03 mV/h 的自放电速率与 1.8–2.2 μA 的稳态漏电流。",
                        "abstract_en":  "Among various efficient and rapid energy storage devices, vanadium-based Na-supercapacitors have emerged as highly competitive candidates. However, severe self-discharge behavior has critically restricted their practical implementation. Currently, despite various strategies based on optimizing the component (such as electrode and electrolyte optimization), it still remain difficult to fundamentally resolve this challenge. Herein, we propose a conjugatedly configured device fabricated by coupling pairs of pre-sodiated vanadium pentoxide as both the positive and negative, forming a pre-sodium vanadium pentoxide (NaxV2O5) vs. pre-sodium vanadium pentoxide (Na(1-x)V2O5) configuration. Unlike conventional electric double-layer capacitors (EDLCs), the working process of such device involves the insertion/extraction of single type of charge carrier on both electrodes, thus simplifying the reaction condition and stabilize the concentration of charge carrier in the electrolyte. As a result, conjugated supercapacitor displays a lower self-discharge rate (2.7–5.0 mV/h at 1.4, 1.8, and 2.2 V) and a smaller leakage current (1.8–2.2 μA after stabilization at 2.2 V). Such strategy for alleviating self-discharge is not limited to specific materials system, thus providing a general solution strategy for various supercapacitors that are currently limited by self-discharge issues.",
                        "abstract_zh":  "钒基钠离子超级电容器因资源丰富、成本低廉与优异的快速储能潜力而备受关注，但严重的自放电行为极大制约了其实用化进程。尽管已有大量围绕电极材料或电解液组分优化的改进手段，但从根本上解决自放电问题仍具挑战。本文提出了一种基于预钠化五氧化二钒配对的共轭构型钠离子超级电容器，以不同预钠化态的电极分别作为正负极，构建 NaₓV₂O₅ vs. Na₁₋ₓV₂O₅（0 \u003c x \u003c 1）器件结构。区别于传统双电层电容器（EDLC）在充放电过程中正负极分别吸附阴、阳离子导致的电解液离子耗竭与高浓度梯度，该共轭器件在两极仅涉及单一载流子（Na⁺）的同步脱出与嵌入，显著简化了界面反应环境并维持体相电解液载流子浓度恒定。实验结果表明，尽管 V₂O₅ 半电池的静置稳定性并不优于活性炭半电池，但组装为共轭全电池后在 1.4、1.8 与 2.2 V 初始电压下的自放电速率低至 2.70–5.03 mV/h（显著低于活性炭 EDLC 的 5.22–6.86 mV/h），在 2.2 V 恒压下的稳态漏电流仅为 1.8–2.2 μA。该工作证明了器件级共轭构型对抑制超级电容器自放电具有跨材料体系的普适性。",
-                       "methods_conclusions":  "- **实验方法**：将商业 V₂O₅ 在 2 M NaCl 水溶液中室温搅拌 36 h 制备高结晶度 V₂O₅ 粉体，与导电炭黑、PVDF 按 7:2:1 涂覆于石墨纸制备工作电极；在 1 M NaClO₄（EC:DMC = 1:1）半电池中经 1.5–4.0 V 活化 5 圈后，分别恒压 4.0 V（脱钠态 NaₓV₂O₅）与 1.5 V（满钠态 Na₁₋ₓV₂O₅）预钠化 2 h，拆解配对组装共轭全电池；结合 VASP CI-NEB 计算对比 Na⁺ 在 α-V₂O₅ 晶体与活性炭表面的迁移能垒，并同步测试多电压自放电、恒压漏电流、EIS 与 LED 老化点亮演示。\n- **主要结论**：\n  1. **DFT 扩散能垒与半电池对照**：Na⁺ 在正交相 α-V₂O₅ 层间（层间距 ~4.4 Å）沿层内 O-T-O 路径的迁移能垒为 1.413 eV（跨通道路径 ~3.000 eV），显著高于活性炭表面迁移能垒（0.055–0.360 eV）；但在半电池测试中（4.0 V 恒压），V₂O₅ 稳态漏电流（~7.0 μA）与压降仍高于活性炭（~4.0 μA）；\n  2. **器件级共轭构型的决定性作用**：一旦组装为 NaₓV₂O₅ vs. Na₁₋ₓV₂O₅ 共轭全电池，其稳定性反超活性炭 EDLC，可在 2.2 V 宽电压窗口稳定循环 500 圈，在 1.4、1.8、2.2 V 下的自放电速率分别为 2.70、3.99、5.03 mV/h，全面优于 AC vs. AC 对照组（5.22、6.30、6.86 mV/h）；\n  3. **低漏电流与实用验证**：2.2 V 恒压稳态漏电流降至 1.8–2.2 μA（AC 对照组 2.3–2.6 μA），电荷转移阻抗 Rct 更小；老化 15 min 与 30 min 后驱动 LED 的亮度明显高于同等条件下的活性炭超级电容器。",
+                       "methods_conclusions":  "- **实验方法**：将商业 V₂O₅ 在 2 M NaCl 水溶液中室温搅拌 36 h 制备高结晶度 V₂O₅ 粉体，与导电炭黑、PVDF 按 7:2:1 涂覆于石墨纸制备工作电极；在 1 M NaClO₄（EC:DMC = 1:1）半电池中经 1.5–4.0 V 活化 5 圈后，分别恒压 4.0 V 制备正极（脱钠态 NaₓV₂O₅）与 1.5 V 制备负极（满钠态 Na₁₋ₓV₂O₅）预钠化 2 h，避免直接组装引发 SOC 失配，随后拆解配对组装共轭全电池；结合 VASP CI-NEB 计算对比 Na⁺ 在 α-V₂O₅ 晶体与活性炭表面的迁移能垒，并同步测试多电压自放电、恒压漏电流、EIS 与 LED 老化点亮演示。\r\n- **主要结论**：\r\n  1. **DFT 扩散能垒与半电池对照**：Na⁺ 在正交相 α-V₂O₅ 层间（层间距 ~4.4 Å）沿层内 O-T-O 路径的迁移能垒为 1.413 eV（跨通道路径 ~3.000 eV），显著高于活性炭表面迁移能垒（0.055–0.360 eV）；但在半电池测试中（4.0 V 恒压），V₂O₅ 稳态漏电流（~7.0 μA）与压降仍高于活性炭（~4.0 μA）；\r\n  2. **器件级共轭构型的决定性作用**：一旦组装为 NaₓV₂O₅ vs. Na₁₋ₓV₂O₅ 共轭全电池，其稳定性反超活性炭 EDLC，可在 2.2 V 宽电压窗口稳定循环 500 圈，在 1.4、1.8、2.2 V 下的自放电速率分别为 2.70、3.99、5.03 mV/h，全面优于 AC vs. AC 对照组（5.22、6.30、6.86 mV/h）；\r\n  3. **低漏电流与实用验证**：2.2 V 恒压稳态漏电流降至 1.8–2.2 μA（AC 对照组 2.3–2.6 μA），电荷转移阻抗 Rct 更小；老化 15 min 与 30 min 后驱动 LED 的亮度明显高于同等条件下的活性炭超级电容器。",
                        "details":  [
                                        {
                                            "kind":  "info",
                                            "title":  "🔬 更多细节：详细实验路线与表征参数（点击展开）",
-                                           "body":  "- **材料制备**：称取 0.3 g V₂O₅（99.99%，Macklin）分散于 10 mL 2 M NaCl 水溶液中持续搅拌 36 h 形成橙红色悬浊液，经去离子水与乙醇离心洗涤 5–8 次去除残盐，60 °C 真空干燥 48 h 并研磨，得到粒径 0.1–1.0 μm（二次颗粒 0.5–1 μm）的高结晶度 V₂O₅。\n- **电极与电化学预钠化**：活性材料:导电炭黑:PVDF = 7:2:1（NMP 溶剂）涂覆于石墨纸（GP），110 °C 真空干燥 12 h，冲裁为 Ø12 mm 极片，活性物质面载量约 1.5 mg cm⁻²。半电池以金属钠为对电极、Whatman GF/D 玻纤为隔膜、1 M NaClO₄ in EC:DMC (1:1 v/v) 为电解液，静置 12 h 后于 1.5–4.0 V 循环 5 圈，再分别于 1.5 V（满钠态 Na₁₋ₓV₂O₅）或 4.0 V（脱钠态 NaₓV₂O₅）恒压 2 h，拆解后配对组装共轭扣式全电池。\n- **DFT 计算参数**：采用 VASP（PAW + GGA-PBE，ISPIN = 2），V₂O₅ 截断能 520 eV、k 点 5 × 8 × 1，AC 模型截断能 600 eV、Gamma 点 1 × 1 × 1，电子/离子收敛标准 1 × 10⁻⁶ eV 与 −0.05 eV/Å；利用 CI-NEB 与 IDPP（5 个插值构型）搜索 Na⁺ 最小能量迁移路径。"
+                                           "body":  "- **材料制备**：称取 0.3 g V₂O₅（99.99%，Macklin）分散于 10 mL 2 M NaCl 水溶液中持续搅拌 36 h 形成橙红色悬浊液，经去离子水与乙醇离心洗涤 5–8 次去除残盐，60 °C 真空干燥 48 h 并研磨，得到粒径 0.1–1.0 μm（二次颗粒 0.5–1 μm）的高结晶度 V₂O₅。\n- **电极与电化学预钠化**：活性材料:导电炭黑:PVDF = 7:2:1（NMP 溶剂）涂覆于石墨纸（GP），110 °C 真空干燥 12 h，冲裁为 Ø12 mm 极片，活性物质面载量约 1.5 mg cm⁻²。半电池以金属钠为对电极、Whatman GF/D 玻纤为隔膜、1 M NaClO₄ in EC:DMC (1:1 v/v) 为电解液，静置 12 h 后于 1.5–4.0 V 循环 5 圈，再分别于 4.0 V（正极，脱钠态 NaₓV₂O₅）与 1.5 V（负极，满钠态 Na₁₋ₓV₂O₅）恒压 2 h（避免 SOC 失配与局部过充/过放），拆解配对组装共轭扣式全电池；循环、自放电与漏电流测试采用 LAND CT3001A（漏电流分辨率 0.1 μA），CV/EIS 采用 CHI660E。\n- **DFT 计算参数**：采用 VASP（PAW + GGA-PBE，ISPIN = 2），V₂O₅ 截断能 520 eV、k 点 5 × 8 × 1，AC 模型截断能 600 eV、Gamma 点 1 × 1 × 1，电子/离子收敛标准 1 × 10⁻⁶ eV 与 −0.05 eV/Å；利用 CI-NEB 与 IDPP（5 个插值构型）搜索 Na⁺ 最小能量迁移路径。"
                                        },
                                        {
                                            "kind":  "tip",
                                            "title":  "📊 更多细节：关键性能指标与机理分析（点击展开）",
-                                           "body":  "- **半电池基准数据**：V₂O₅ vs. Na/Na⁺ 在 1.5–4.0 V 呈现典型准线性赝电容充放电曲线与对称倾斜准矩形 CV（高扫速 100 mV/s），200 圈容量保持率约 42%；4.0 V 恒压稳态漏电流约 7.0 μA（同期 AC 半电池约 4.0 μA），且首小时压降快于 AC 半电池。\n- **共轭全电池关键指标**：NaₓV₂O₅ vs. Na₁₋ₓV₂O₅ 在 0–2.2 V 呈现高度对称准矩形 CV 且可稳定循环 500 圈；在 1.4、1.8、2.2 V 初始电压下的自放电速率分别为 2.70、3.99、5.03 mV/h（AC vs. AC 为 5.22、6.30、6.86 mV/h）；2.2 V 恒压下前 20 min 漏电流迅速衰减，稳态漏电流保持在 1.8–2.2 μA（AC vs. AC 为 2.3–2.6 μA）。\n- **共轭稳态机理**：传统 EDLC 充电时正负极分别吸附阴/阳离子造成电解液离子耗竭与高浓度梯度（C_g ↑），驱动载流子在开路静置时快速脱附；而共轭器件充电时正极脱出 Na⁺ 与负极嵌入 Na⁺ 等量同步发生，维持体相电解液 Na⁺ 浓度恒定（C_g ↓）并简化界面反应变量，配合 Conway 拟合与 LED 实物老化对比（15/30 min 后明显更亮）直观验证了优异的抗自放电性能。"
+                                           "body":  "- **半电池基准数据**：V₂O₅ vs. Na/Na⁺ 在 1.5–4.0 V 呈现典型准线性赝电容充放电曲线与对称倾斜准矩形 CV（高扫速 100 mV/s），200 圈容量保持率约 42%；4.0 V 恒压稳态漏电流约 7.0 μA（同期 AC 半电池约 4.0 μA），且首小时压降快于 AC 半电池。\n- **共轭全电池关键指标**：NaₓV₂O₅ vs. Na₁₋ₓV₂O₅ 理论工作窗口 0–2.5 V，实测在 0–2.2 V 呈现高度对称准矩形 CV 并稳定循环 500 圈（AC vs. AC 对照组 200 圈容量保持率与库仑效率均近 100%，验证基线可靠）；在 1.4、1.8、2.2 V 初始电压下的自放电速率分别为 2.70、3.99、5.03 mV/h（AC vs. AC 为 5.22、6.30、6.86 mV/h），优于近期文献对标器件（Fig. S7）；2.2 V 恒压下前 20 min 漏电流迅速衰减，稳态漏电流保持在 1.8–2.2 μA（AC vs. AC 为 2.3–2.6 μA）。\n- **共轭稳态机理**：传统 EDLC 充电时正负极分别吸附阴/阳离子造成电解液离子耗竭与高浓度梯度（C_g ↑），驱动载流子在开路静置时快速脱附；而共轭器件充电时正极脱出 Na⁺ 与负极嵌入 Na⁺ 等量同步发生，维持体相电解液 Na⁺ 浓度恒定（C_g ↓）并简化界面反应变量，配合 Conway 拟合与 LED 实物老化对比（15/30 min 后明显更亮）直观验证了优异的抗自放电性能。"
                                        }
                                    ]
                    },
@@ -4352,9 +4358,15 @@ window.PAPER_GRAPH_DATA = {
 
                                         ],
                        "author_thoughts":  [
-
+                                               {
+                                                   "author":  "葛翔",
+                                                   "role":  "导师",
+                                                   "role_type":  "advisor",
+                                                   "date":  "2026-12-24",
+                                                   "text":  "2012年刚读研时，谷老师说不定课题，自己先掌握实验室有的仪器，结合师兄师姐的方向积累，以及自己的兴趣找方向，第一年试了十来个方向都没有突破，尤其是当时根据文献资料判断做尝试锂空气电池，更是一朝被蛇咬十年怕井绳，从此对新鲜技术成为了保守派，对技术突破新闻一概抱持怀疑态度。卡在瓶颈期快一年时，老师也比较着急，让去先重现一下师姐的方向，即在氯化胆碱：尿素的DES体系里合成镍磷。据师姐论文描述，先用两组溶剂加热下分别溶解了镍盐和磷盐再混合，一做实验发现也不是那么回事，加热还没完全溶解盐呢，就产生各种副反应，有趣的是副反应生成的化合物往往结构很奇特，于是我的博士生生涯，就是试着把这个副反应讲清楚，陆陆续续写了一堆论文毕业了。这篇论文应该说非常有开拓性，2013年，DES主要还是化学家在研究，而利用其分解副反应，尤其是热注入水或者溶剂热这一手法生长新材料还是很独特。最早这个工作做这个反应时现象也很多，比如在烧瓶里做反应，是否用木塞把瓶口盖一下都极大的不同，于是索性把体系直接封起来放在水热釜里做，尽然长出了一种中心逐层剥离的八面体镍氨氯络合物，相当奇妙。做这个体系很多年来，唯一的结论就是不要预设结论，跑出来的反应跟分子溶剂理论预测的完全不一样，于是从研究的角度讲，直接多设置极端条件下的反应，按实验结果说话而不预做假设是比较合适的探索范式。"
+                                               }
                                            ],
-                       "has_author_thoughts":  false,
+                       "has_author_thoughts":  true,
                        "relations":  [
                                          {
                                              "target":  "2014-ge-jpcc-co3o4-ionothermal",
@@ -4375,7 +4387,7 @@ window.PAPER_GRAPH_DATA = {
                        "one_liner":  "首次以绿色廉价的生物相容性氯化胆碱/尿素（ChCl/urea, CU）低共熔离子液体溶解 NiCl₂·6H₂O 为单一母液，仅通过切换“密闭加压”与“敞口常压高温注水”两种模式及 300 °C 热解，即可无表面活性剂可控合成开放八面体 Ni(NH₃)₆Cl₂（储氢）、多孔纳米片 NiCl₂（钠电 ZEBRA 电池）、~100 nm 纳米花状 α-Ni(OH)₂ 与高比表介孔 NF-NiO（72.9 m² g⁻¹），其中 NF-NiO 仅需 5 圈即完成活化、2 A g⁻¹ 比电容达 555 F g⁻¹ 且 3000 圈无衰减。",
                        "abstract_en":  "A versatile ionothermal strategy is proposed to synthesize nanostructured nickel compounds as energy storage materials, such as Ni(NH3)6Cl2 crystals, nanosheet-like NiCl2, nanoflower-like (NF) α-Ni(OH)2, and mesoporous NF-NiO. The primal solution is a choline chloride (ChCl)–urea mixture-based ionic liquid with nickel chloride hexahydrate (NiCl2·6H2O) dissolved. The proposed ionothermal protocol is attractive and environmental friendly because ChCl and urea are naturally biocompatible compounds. It has been reported that Ni(NH3)6Cl2 is an indirect and reversible hydrogen storage material for fuel cells. Herein, we demonstrate that Ni(NH3)6Cl2 crystals with octahedral geometry and an open structure can be obtained by maintaining the primal solution in a sealed vessel at 150 °C for 4 hours. A kinetic-to-dynamic growth mechanism is proposed to elucidate the formation of the interesting Ni(NH3)6Cl2 structure. Further annealing of the Ni(NH3)6Cl2 crystals at 300 °C produces sheet-like NiCl2, which can be utilized as an active material in sodium-ion batteries. Interestingly, with the addition of a small amount of water into the primal solution which has been kept at 150 °C and open to the air for 40 minutes, NF α-Ni(OH)2 can be obtained. Further annealing of the NF α-Ni(OH)2 at 300 °C leads to the formation of NF-NiO with a mesoporous structure, which is demonstrated to be a promising pseudo-capacitive electrode material in a KOH aqueous solution. The rapid activation process, good cycling performance, and high specific capacitance of the NF-NiO electrode are attributed to its high surface area (72.9 m2 g−1) and the mesoporous structure. We expect that the ionothermal method will have implications for the use of ChCl–urea mixture-based ionic liquids in the large-scale synthesis of advanced functional materials.",
                        "abstract_zh":  "开发绿色低成本溶剂体系以规模化可控合成储能纳米材料是可持续发展的重要需求。本文提出一种基于氯化胆碱–尿素（ChCl–urea, CU）生物相容性低共熔离子液体（DES）的普适离子热合成协议，仅以溶解 NiCl₂·6H₂O 的 CU 溶液为母液，无需任何表面活性剂即可一举合成四类特色纳米镍基储能材料：（1）**密闭加压模式**：将 0.5 M NiCl₂:CU 溶液于聚四氟乙烯高压釜 150 °C 密闭反应 4 h，尿素分解原位释放 NH₃ 直接析出具有 (110) 择优取向与 (111) 三角晶面剥离开放结构的紫色八面体 f.c.c. Ni(NH₃)₆Cl₂ 储氢/储氨晶体，并提出“动力学控制 Bravais 八面体成核 → (111) 面内应力剥离 → 边棱活性位热力学优先生长”的演化机理；（2）将开放八面体 Ni(NH₃)₆Cl₂ 于 300 °C 退火 3 h 释氨造孔，拓扑制得可用于钠离子（ZEBRA）电池的多孔纳米片状 NiCl₂；（3）**敞口常压高温注水模式**：将 0.1 M NiCl₂:CU 于敞口三口瓶 150 °C 加热 40 min 维持适量氨浓度而不沉淀，随后在剧烈搅拌下注入少量去离子水（10 mL），利用瞬时均匀成核与 CU 强氢键网络防团聚效应，直接将传统水相微米级花状 α-Ni(OH)₂ 尺度降至 ~100 nm 均匀纳米花（NF-α-Ni(OH)₂，且添加 0.5%–1% PVP 表面活性剂对其尺寸相貌无影响）；（4）300 °C 空气退火 4 h 继承花状骨架得到由 4–6 nm 超细晶粒构筑、具 2.8 nm 与 10–30 nm 双峰介孔及 72.9 m² g⁻¹ 高比表面积的 NF-NiO。作为 2 M KOH 超级电容器正极，NF-NiO 仅需约 5 圈即迅速完成活化（远快于文献 \u003e1000 圈的 NiO 电极），在 2、4、8、20 A g⁻¹ 下比电容达 555、491、422 与 311 F g⁻¹，并在 3000 次循环中稳定于 ~460 F g⁻¹ 无明显衰减。",
-                       "methods_conclusions":  "- **实验方法**：1:2 摩尔比 ChCl 与尿素 80 °C 搅拌制备无色 CU 低共熔溶剂，分别溶解 NiCl₂·6H₂O 配制 0.5 M（密闭路线）与 0.1 M（敞口注水路线）NiCl₂:CU 母液。密闭路线：50 mL 0.5 M 母液 150 °C 反应 4 h 得紫色 Ni(NH₃)₆Cl₂，甲醇洗净后 300 °C 退火 3 h 得 NiCl₂；敞口注水路线：50 mL 0.1 M 母液于 150 °C（对比 120 °C 及添加 0.5%/1% PVP 对照）敞口加热 40 min 后快速移液注入 10 mL 去离子水再反应 20 min、冰浴骤冷得绿色 NF-α-Ni(OH)₂，300 °C 退火 4 h 得 NF-NiO，于 2 M KOH 三电极体系评估赝电容性能。\n- **主要结论**：\n  1. **一液多产的活性 DES 双模式范式**：首次利用 ChCl/urea 中尿素 \u003e100 °C 热解产氨与高沸点零蒸气压特性，通过密闭（保留高 NH₃ 分压）与敞口高温注水（解耦高温蓄积与瞬时成核）分别精准导向氨络合物（Ni(NH₃)₆Cl₂ → NiCl₂）与亚稳 α 相氢氧化物（α-Ni(OH)₂ → 介孔 NiO）；\n  2. **开放八面体 Ni(NH₃)₆Cl₂ 应力剥离机理**：基于 f.c.c. 晶面表面能顺序 E(111) \u003c E(100) \u003c E(110)，初期受动力学控制暴露 (111) 面长成八面体，随晶粒长大 (111) 面内应力累积引发三角晶面剥离，随后转为热力学主导的棱边优先生长，最终形成 (110) 择优取向开放八面体，退火脱氨直接产生纳米片状多孔 NiCl₂；\n  3. **强氢键防团聚实现无表活剂 ~100 nm 纳米花与超快活化 NiO**：150 °C 热注水绕开了传统水相尿素缓慢升温导致的连续成核宽分布，且 CU 强氢键使注入水分子均匀分散防团聚（0.5%–1% PVP 对照证实无需任何表面活性剂即可稳定在 ~100 nm）；衍生 NF-NiO 晶粒仅 4–6 nm、比表面积 72.9 m² g⁻¹，显著缩短离子/电子扩散距离，实现 5 圈极速活化、555 F g⁻¹ 高比电容与 \u003e3000 圈长寿命。",
+                       "methods_conclusions":  "- **实验方法**：1:2 摩尔比 ChCl 与尿素 80 °C 搅拌制备无色 CU 低共熔溶剂，分别溶解 NiCl₂·6H₂O 配制 0.5 M（密闭路线）与 0.1 M（敞口注水路线）NiCl₂:CU 母液。密闭路线：50 mL 0.5 M 母液 150 °C 反应 4 h 得紫色 Ni(NH₃)₆Cl₂，甲醇洗净后 300 °C 退火 3 h 得 NiCl₂；敞口注水路线：50 mL 0.1 M 母液于 150 °C（对比 120 °C 及添加 0.5%/1% PVP 对照）敞口加热 40 min 后快速移液注入 10 mL 去离子水再反应 20 min、冰浴骤冷得绿色 NF-α-Ni(OH)₂，300 °C 退火 4 h 得 NF-NiO，于 2 M KOH 三电极体系评估赝电容性能。\r\n- **主要结论**：\r\n  1. **一液多产的活性 DES 双模式范式**：首次利用 ChCl/urea 中尿素 \u003e100 °C 热解产氨与高沸点零蒸气压特性，通过密闭（保留高 NH₃ 分压）与敞口高温注水（解耦高温蓄积与瞬时成核）分别精准导向氨络合物（Ni(NH₃)₆Cl₂ → NiCl₂）与亚稳 α 相氢氧化物（α-Ni(OH)₂ → 介孔 NiO）；\r\n  2. **开放八面体 Ni(NH₃)₆Cl₂ 应力剥离机理**：基于 f.c.c. 晶面表面能顺序 E(111) \u003c E(100) \u003c E(110)，初期受动力学控制暴露 (111) 面长成八面体，随晶粒长大 (111) 面内应力累积引发三角晶面剥离，随后转为热力学主导的棱边优先生长，最终形成 (110) 择优取向开放八面体，退火脱氨直接产生纳米片状多孔 NiCl₂；\r\n  3. **强氢键防团聚实现无表活剂 ~100 nm 纳米花与超快活化 NiO**：150 °C 热注水绕开了传统水相尿素缓慢升温导致的连续成核宽分布，且 CU 强氢键使注入水分子均匀分散防团聚（0.5%–1% PVP 对照证实无需任何表面活性剂即可稳定在 ~100 nm）；衍生 NF-NiO 晶粒仅 4–6 nm、比表面积 72.9 m² g⁻¹，显著缩短离子/电子扩散距离，实现 5 圈极速活化、555 F g⁻¹ 高比电容与 \u003e3000 圈长寿命。",
                        "details":  [
                                        {
                                            "kind":  "info",

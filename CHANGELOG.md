@@ -5,6 +5,16 @@
 
 ---
 
+## [v2.3.1] - 2026-12-24（修复 GitHub Pages 自动部署偶发 `Found 0 artifact(s)` 失败问题）
+
+### 中文更新摘要
+- **修复 GitHub Actions 自动部署竞态问题**：将 `.github/workflows/build-and-deploy.yml` 与 `refresh-citations.yml` 按 GitHub 官方 Pages 规范拆分为独立的 **`build`** 与 **`deploy`（`needs: build`）** 两个 Job，彻底消除单 Job 内 `upload-pages-artifact` 刚结束即立刻调用 `deploy-pages` 引发的 `No artifacts named "github-pages" were found` 偶发部署失败问题。
+
+### English Summary
+- **Fixed GitHub Pages Deployment Artifact Race**: Split `build-and-deploy.yml` and `refresh-citations.yml` into separate `build` and `deploy` (`needs: build`) jobs per GitHub Pages best practices, preventing transient `Found 0 artifact(s)` failures during `actions/deploy-pages@v4`.
+
+---
+
 ## [v2.3.0] - 2026-12-22（界面“苹果化”极简重构 + 首屏清晰放大 + 选中论文/徽章筛选共存与点击反选）
 
 ### 中文更新摘要

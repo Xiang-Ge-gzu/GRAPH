@@ -13,9 +13,6 @@ permissions:
 
 jobs:
   refresh-citations:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -44,6 +41,13 @@ jobs:
         with:
           path: './site'
 
+  deploy:
+    needs: refresh-citations
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy refreshed site to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
